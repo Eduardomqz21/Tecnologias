@@ -21,24 +21,29 @@
       :root {
         --brand-a: #0f172a;
         --brand-b: #0b3b63;
-        --brand-c: #14b8a6;
+        --brand-c: #0f766e;
+        --brand-d: #d97706;
+        --ink: #111827;
+        --line: rgba(100, 116, 139, 0.28);
       }
 
       body {
         font-family: "Outfit", "Segoe UI", sans-serif;
+        color: var(--ink);
         background:
-          radial-gradient(circle at 20% 15%, rgba(20, 184, 166, 0.22), transparent 42%),
-          radial-gradient(circle at 85% 5%, rgba(59, 130, 246, 0.2), transparent 36%),
-          linear-gradient(120deg, #ecfeff, #f8fafc 45%, #ecfeff);
+          radial-gradient(circle at 18% 10%, rgba(217, 119, 6, 0.2), transparent 36%),
+          radial-gradient(circle at 86% 2%, rgba(15, 118, 110, 0.2), transparent 34%),
+          radial-gradient(circle at 78% 86%, rgba(37, 99, 235, 0.14), transparent 30%),
+          linear-gradient(130deg, #fffbeb, #f8fafc 42%, #ecfeff);
         min-height: 100vh;
       }
 
       .hero {
-        border: 1px solid rgba(14, 116, 144, 0.2);
+        border: 1px solid var(--line);
         border-radius: 1.25rem;
-        box-shadow: 0 18px 50px rgba(2, 8, 23, 0.12);
+        box-shadow: 0 20px 54px rgba(2, 8, 23, 0.14);
         background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(5px);
+        backdrop-filter: blur(8px);
       }
 
       .hero h1 {
@@ -46,11 +51,11 @@
       }
 
       .badge-signal {
-        background: linear-gradient(90deg, var(--brand-b), var(--brand-c));
+        background: linear-gradient(90deg, var(--brand-b), var(--brand-c), var(--brand-d));
       }
 
       .quick-card {
-        border: 1px solid rgba(100, 116, 139, 0.25);
+        border: 1px solid var(--line);
         border-radius: 1rem;
         background: #ffffff;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -60,16 +65,33 @@
         transform: translateY(-4px);
         box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
       }
+
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(10px);
+        animation: fadeInUp 0.5s ease forwards;
+      }
+
+      .fade-in-up.delay-1 {
+        animation-delay: 0.08s;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
     </style>
   </head>
   <body>
     <main class="container py-4 py-md-5">
-      <section class="hero p-4 p-md-5 mb-4">
+      <section class="hero p-4 p-md-5 mb-4 fade-in-up">
         <span class="badge badge-signal rounded-pill mb-3">Tecnologias Web 2026</span>
-        <h1 class="display-5 fw-bold mb-3">Tecnologías Web: HTML, Bootstrap, SweetAlert2 y Node.js</h1>
+        <h1 class="display-5 fw-bold mb-3">Tecnologías Web: HTML, Bootstrap, SweetAlert2, Node.js y MySQL</h1>
         <p class="lead mb-4">
           Un recorrido claro y ordenado para aprender desde la estructura básica de una página hasta
-          la interacción visual y la conexión con el servidor.
+          la interacción visual, la API y la conexión real a base de datos.
         </p>
 
         <div class="d-flex flex-wrap gap-2 mb-4">
@@ -77,6 +99,7 @@
           <a href="/html5-seleccion.html" class="btn btn-outline-secondary">Guia interactiva HTML5</a>
           <a href="/bootstrap-seleccion.html" class="btn btn-outline-dark">Guia interactiva Bootstrap</a>
           <a href="/sweetalert2-seleccion.html" class="btn btn-outline-warning">Guia interactiva SweetAlert2</a>
+          <a href="/bd-relacional-seleccion.html" class="btn btn-outline-success">Guia de bases de datos relacionales</a>
         </div>
 
         <div class="row g-3">
@@ -97,14 +120,15 @@
                 <li>Guía de HTML y CSS</li>
                 <li>Guía de Bootstrap 5</li>
                 <li>Guía de SweetAlert2</li>
-                <li>Servidor Node.js con endpoint JSON</li>
+                <li>Guía de bases de datos relacionales</li>
+                <li>Servidor Node.js conectado a MySQL</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="row g-3">
+      <section class="row g-3 mb-4 fade-in-up delay-1">
         <article class="col-12 col-md-6 col-xl-4">
           <div class="quick-card h-100 p-3">
             <h2 class="h5">01. HTML + CSS</h2>
@@ -129,7 +153,15 @@
             </div>
           </div>
         </article>
+        <article class="col-12 col-md-6 col-xl-4">
+          <div class="quick-card h-100 p-3">
+            <h2 class="h5">04. Bases de Datos Relacionales</h2>
+            <p class="mb-2">Modelado, script SQL completo y conexión real Node.js + MySQL.</p>
+            <a href="/bd-relacional-seleccion.html" class="btn btn-sm btn-outline-success">Abrir módulo</a>
+          </div>
+        </article>
       </section>
+
     </main>
 
     <script

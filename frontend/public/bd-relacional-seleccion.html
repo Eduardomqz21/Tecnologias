@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia Profesional de Bases de Datos Relacionales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      :root {
+        --ink: #111827;
+        --muted: #4b5563;
+        --line: #d1d5db;
+        --paper: rgba(255, 255, 255, 0.9);
+        --accent-a: #0f766e;
+        --accent-b: #f59e0b;
+        --accent-c: #0b3b63;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 8% 12%, rgba(245, 158, 11, 0.26), transparent 28%),
+          radial-gradient(circle at 92% 0%, rgba(15, 118, 110, 0.22), transparent 32%),
+          radial-gradient(circle at 80% 85%, rgba(11, 59, 99, 0.18), transparent 30%),
+          linear-gradient(160deg, #fffef7 0%, #f8fafc 46%, #ecfeff 100%);
+        min-height: 100vh;
+      }
+
+      h1,
+      h2,
+      h3,
+      .display-font {
+        font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      }
+
+      .app-shell {
+        max-width: 1280px;
+      }
+
+      .hero,
+      .panel {
+        background: var(--paper);
+        border: 1px solid rgba(75, 85, 99, 0.25);
+        border-radius: 1.1rem;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 16px 42px rgba(17, 24, 39, 0.12);
+      }
+
+      .hero {
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -18% -40% auto;
+        width: 320px;
+        height: 320px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.25), transparent 65%);
+      }
+
+      .badge-live {
+        background: linear-gradient(90deg, var(--accent-c), var(--accent-a));
+      }
+
+      .sticky-menu {
+        position: sticky;
+        top: 1rem;
+      }
+
+      .step-card,
+      .endpoint-card,
+      .query-card {
+        border: 1px solid var(--line);
+        border-radius: 0.9rem;
+        background: #ffffff;
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .step-card:hover,
+      .endpoint-card:hover,
+      .query-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+      }
+
+      .codebox {
+        background: #0b1220;
+        color: #dbeafe;
+        border-radius: 0.75rem;
+        padding: 0.9rem;
+        margin-bottom: 0;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        overflow-x: auto;
+        font-family: Consolas, "Courier New", monospace;
+      }
+
+      .timeline {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .timeline li {
+        padding-left: 1.2rem;
+        position: relative;
+        margin-bottom: 0.55rem;
+        color: var(--muted);
+      }
+
+      .timeline li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.48rem;
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent-b), var(--accent-a));
+      }
+
+      .kbd {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.78rem;
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+        padding: 0.1rem 0.4rem;
+        background: #f8fafc;
+      }
+
+      .query-toolbar button {
+        border-radius: 0.8rem;
+      }
+
+      .output-box {
+        background: #0b1220;
+        color: #e2e8f0;
+        border: 1px solid #1e293b;
+        border-radius: 0.8rem;
+        padding: 0.95rem;
+        min-height: 220px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.85rem;
+        margin: 0;
+        overflow: auto;
+      }
+
+      .fade-lift {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: fadeLift 0.55s ease forwards;
+      }
+
+      .fade-lift.delay-1 {
+        animation-delay: 0.08s;
+      }
+
+      .fade-lift.delay-2 {
+        animation-delay: 0.16s;
+      }
+
+      .fade-lift.delay-3 {
+        animation-delay: 0.24s;
+      }
+
+      @keyframes fadeLift {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 991px) {
+        .sticky-menu {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container app-shell py-4 py-md-5">
+      <header class="hero p-4 p-md-5 mb-4 fade-lift">
+        <span class="badge badge-live rounded-pill mb-3">Nuevo modulo profesional</span>
+        <h1 class="display-5 fw-bold mb-3">Bases de datos relacionales: de modelo a conexion real</h1>
+        <p class="lead mb-4">
+          Esta guia te enseña una ruta completa para clase: conceptos clave, script SQL de ejemplo,
+          conexion con Node.js y pruebas en endpoints para validar todo en vivo.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/" class="btn btn-dark">Volver al inicio</a>
+          <button class="btn btn-outline-success query-action" data-query="health">Probar estado DB</button>
+          <button class="btn btn-outline-primary query-action" data-query="cursos">Cargar cursos</button>
+        </div>
+      </header>
+
+      <div class="row g-4">
+        <aside class="col-12 col-xl-3 fade-lift delay-1">
+          <nav class="panel sticky-menu p-3">
+            <h2 class="h5 mb-3">Indice</h2>
+            <ul class="mb-3">
+              <li><a href="#conceptos">1. Conceptos base</a></li>
+              <li><a href="#tutorial">2. Tutorial paso a paso</a></li>
+              <li><a href="#conexion">3. Conexion en Node.js</a></li>
+              <li><a href="#endpoints">4. Endpoints de prueba</a></li>
+              <li><a href="#consultas">5. Consultas utiles</a></li>
+            </ul>
+            <p class="small mb-0 text-secondary">
+              Recomendado para exposición: 20 a 30 minutos con demo en vivo.
+            </p>
+          </nav>
+        </aside>
+
+        <section class="col-12 col-xl-9">
+          <article id="conceptos" class="panel p-3 p-md-4 mb-3 fade-lift delay-1">
+            <h2 class="h4 mb-3">1) Conceptos base de una BD relacional</h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <div class="step-card h-100 p-3">
+                  <h3 class="h6">Entidades y tablas</h3>
+                  <p class="mb-0">Cada entidad del negocio se representa como una tabla: usuarios, cursos, pagos, matriculas.</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="step-card h-100 p-3">
+                  <h3 class="h6">PK y FK</h3>
+                  <p class="mb-0">La llave primaria identifica cada fila y las llaves foraneas conectan tablas con integridad referencial.</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="step-card h-100 p-3">
+                  <h3 class="h6">Normalizacion</h3>
+                  <p class="mb-0">Separa datos para evitar duplicados, reducir errores y mantener consistencia a largo plazo.</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="step-card h-100 p-3">
+                  <h3 class="h6">Indices y rendimiento</h3>
+                  <p class="mb-0">Crea indices en columnas de filtros y joins para mejorar tiempos de respuesta en consultas reales.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="tutorial" class="panel p-3 p-md-4 mb-3 fade-lift delay-2">
+            <h2 class="h4 mb-3">2) Tutorial: crear la base de datos en MySQL</h2>
+            <ol class="timeline mb-3">
+              <li>Abre MySQL Workbench o tu cliente SQL favorito.</li>
+              <li>Ejecuta el script completo del proyecto para crear esquema, tablas, vistas y datos semilla.</li>
+              <li>Verifica que exista la base <strong>plataforma_cursos</strong>.</li>
+              <li>Prueba la vista <strong>vw_resumen_cursos</strong> con un SELECT.</li>
+            </ol>
+            <pre class="codebox"><code>-- 1) Crear base y poblarla
+SOURCE docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql;
+
+-- 2) Validar tablas principales
+SHOW TABLES;
+
+-- 3) Ver resumen de cursos
+SELECT * FROM vw_resumen_cursos;</code></pre>
+          </article>
+
+          <article id="conexion" class="panel p-3 p-md-4 mb-3 fade-lift delay-2">
+            <h2 class="h4 mb-3">3) Conexion con Node.js (backend actual)</h2>
+            <p class="mb-2">El proyecto ya usa un pool con <strong>mysql2/promise</strong> y variables de entorno con <strong>dotenv</strong>.</p>
+            <div class="row g-3">
+              <div class="col-12 col-lg-6">
+                <div class="query-card p-3 h-100">
+                  <h3 class="h6">Archivo .env</h3>
+                  <pre class="codebox"><code>PORT=3000
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=tu_password
+DB_NAME=plataforma_cursos</code></pre>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="query-card p-3 h-100">
+                  <h3 class="h6">Comandos rapidos</h3>
+                  <pre class="codebox"><code>copy .env.example .env
+npm install
+npm start</code></pre>
+                  <p class="small text-secondary mb-0 mt-2">En PowerShell puedes usar <span class="kbd">copy .env.example .env</span>.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="endpoints" class="panel p-3 p-md-4 mb-3 fade-lift delay-3">
+            <h2 class="h4 mb-3">4) Endpoints para demostrar la conexion</h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="endpoint-card p-3 h-100">
+                  <h3 class="h6">Estado DB</h3>
+                  <p class="small mb-2">Confirma si MySQL responde desde Node.</p>
+                  <p class="mb-0"><strong>GET</strong> /api/db/health</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="endpoint-card p-3 h-100">
+                  <h3 class="h6">Cursos</h3>
+                  <p class="small mb-2">Consulta la vista con métricas de negocio.</p>
+                  <p class="mb-0"><strong>GET</strong> /api/db/cursos</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="endpoint-card p-3 h-100">
+                  <h3 class="h6">Top estudiantes</h3>
+                  <p class="small mb-2">Muestra progreso por curso.</p>
+                  <p class="mb-0"><strong>GET</strong> /api/db/estudiantes-top</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="endpoint-card p-3 h-100">
+                  <h3 class="h6">Ingresos aprobados</h3>
+                  <p class="small mb-2">Suma pagos aprobados y cuenta transacciones.</p>
+                  <p class="mb-0"><strong>GET</strong> /api/db/ingresos</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="query-card p-3 mt-3">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                  <h3 class="h6 mb-1">Consultas en vivo</h3>
+                  <p class="small mb-0 text-secondary">Pulsa un botón para ejecutar el endpoint y ver resultado + query asociada.</p>
+                </div>
+                <span class="badge text-bg-dark" id="query-status">Sin ejecutar</span>
+              </div>
+
+              <div class="row g-2 query-toolbar mb-3">
+                <div class="col-12 col-md-6 col-lg-3">
+                  <button class="btn btn-outline-success w-100 query-action" data-query="health">Estado DB</button>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                  <button class="btn btn-outline-primary w-100 query-action" data-query="cursos">Cursos</button>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                  <button class="btn btn-outline-secondary w-100 query-action" data-query="top">Estudiantes Top</button>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                  <button class="btn btn-outline-dark w-100 query-action" data-query="ingresos">Ingresos</button>
+                </div>
+              </div>
+
+              <div class="mb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <h4 class="h6 mb-0" id="query-title">Query seleccionada</h4>
+                <small class="text-secondary" id="query-meta">Sin datos</small>
+              </div>
+              <pre id="query-sql" class="codebox mb-3">Selecciona una consulta para ver el SQL de referencia.</pre>
+
+              <div class="mb-2 d-flex justify-content-between align-items-center">
+                <h4 class="h6 mb-0">Resultado del backend</h4>
+              </div>
+              <pre id="output" class="output-box">Haz clic en un botón para mostrar aquí la respuesta JSON de la BD.</pre>
+            </div>
+          </article>
+
+          <article id="consultas" class="panel p-3 p-md-4 fade-lift delay-3">
+            <h2 class="h4 mb-3">5) Consultas SQL útiles para clase</h2>
+            <div class="row g-3">
+              <div class="col-12 col-lg-6">
+                <div class="query-card p-3 h-100">
+                  <h3 class="h6">Cursos por categoria</h3>
+                  <pre class="codebox"><code>SELECT cat.nombre AS categoria, COUNT(*) AS total
+FROM cursos c
+JOIN categorias cat ON cat.id_categoria = c.id_categoria
+GROUP BY cat.nombre
+ORDER BY total DESC;</code></pre>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="query-card p-3 h-100">
+                  <h3 class="h6">Ingreso total aprobado</h3>
+                  <pre class="codebox"><code>SELECT ROUND(SUM(monto), 2) AS ingresos
+FROM pagos
+WHERE estado = 'aprobado';</code></pre>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="query-card p-3">
+                  <h3 class="h6">Invocar procedimiento de matricula</h3>
+                  <pre class="codebox"><code>CALL sp_matricular_usuario(5, 2);
+SELECT * FROM matriculas WHERE id_usuario = 5;</code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const output = document.getElementById("output");
+      const querySql = document.getElementById("query-sql");
+      const queryStatus = document.getElementById("query-status");
+      const queryTitle = document.getElementById("query-title");
+      const queryMeta = document.getElementById("query-meta");
+      const queryButtons = document.querySelectorAll(".query-action");
+
+      const queryMap = {
+        health: {
+          title: "Estado de conexion",
+          endpoint: "/api/db/health",
+          sql: "-- Verifica conectividad del pool\nSELECT 1 AS ok;"
+        },
+        cursos: {
+          title: "Resumen de cursos",
+          endpoint: "/api/db/cursos",
+          sql: "SELECT id_curso, titulo, nivel, precio, estado, instructor, categoria, total_matriculas, progreso_promedio, ingresos_aprobados\nFROM vw_resumen_cursos\nORDER BY id_curso;"
+        },
+        top: {
+          title: "Top estudiantes",
+          endpoint: "/api/db/estudiantes-top",
+          sql: "SELECT u.id_usuario, CONCAT(u.nombre, ' ', u.apellido) AS estudiante, c.titulo AS curso, m.progreso_porcentaje\nFROM matriculas m\nJOIN usuarios u ON u.id_usuario = m.id_usuario\nJOIN cursos c ON c.id_curso = m.id_curso\nWHERE u.id_rol = 3\nORDER BY m.progreso_porcentaje DESC;"
+        },
+        ingresos: {
+          title: "Ingresos aprobados",
+          endpoint: "/api/db/ingresos",
+          sql: "SELECT ROUND(COALESCE(SUM(monto), 0), 2) AS ingresos_aprobados, COUNT(*) AS total_pagos_aprobados\nFROM pagos\nWHERE estado = 'aprobado';"
+        }
+      };
+
+      async function loadEndpoint(queryKey) {
+        const queryConfig = queryMap[queryKey];
+        if (!queryConfig) {
+          return;
+        }
+
+        const start = performance.now();
+        queryTitle.textContent = queryConfig.title;
+        querySql.textContent = queryConfig.sql;
+        queryStatus.textContent = "Ejecutando";
+        queryStatus.className = "badge text-bg-warning";
+        queryMeta.textContent = `Endpoint: ${queryConfig.endpoint}`;
+        output.textContent = "Consultando backend...";
+
+        try {
+          const response = await fetch(queryConfig.endpoint);
+          const elapsedMs = Math.round(performance.now() - start);
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          output.textContent = JSON.stringify(data, null, 2);
+          queryStatus.textContent = "Completada";
+          queryStatus.className = "badge text-bg-success";
+
+          const rows = Array.isArray(data) ? data.length : 1;
+          queryMeta.textContent = `${queryConfig.endpoint} | registros: ${rows} | ${elapsedMs} ms`;
+
+          Swal.fire({
+            icon: "success",
+            title: queryConfig.title,
+            text: `Consulta completada en ${queryConfig.endpoint}`,
+            confirmButtonText: "Perfecto"
+          });
+        } catch (error) {
+          output.textContent = `Error al consultar ${queryConfig.endpoint}: ${error.message}`;
+          queryStatus.textContent = "Error";
+          queryStatus.className = "badge text-bg-danger";
+          queryMeta.textContent = `${queryConfig.endpoint} | sin datos`;
+
+          Swal.fire({
+            icon: "error",
+            title: "Error de conexion",
+            text: `No se pudo consultar ${queryConfig.endpoint}: ${error.message}`
+          });
+        }
+      }
+
+      queryButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          loadEndpoint(button.dataset.query);
+        });
+      });
+    </script>
+  </body>
+</html>
