@@ -1,6 +1,10 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { URL } = require("url");
+require("dotenv").config();
+
+const { pool, testConnection } = require("./db");
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.resolve(__dirname, "../../frontend/public");
@@ -19,6 +23,117 @@ const mimeTypes = {
 function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, { "Content-Type": "application/json; charset=UTF-8" });
   res.end(JSON.stringify(data, null, 2));
+}
+
+async function handleApiRequest(req, res, pathname) {
+  if (pathname === "/api/tecnologias") {
+    sendJson(res, 200, {
+      tema: "Stack de ejemplo",
+      frontend: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+      backend: ["Node.js", "MySQL"],
+      practica: "Conectar frontend, backend y base de datos con consultas reales"
+    });
+    return true;
+  }
+
+  if (pathname === "/api/db/health") {
+    try {
+      await testConnection();
+      sendJson(res, 200, {
+        status: "ok",
+        message: "Conexion a MySQL exitosa"
+      });
+    } catch (error) {
+      sendJson(res, 500, {
+        status: "error",
+        message: "No se pudo conectar a MySQL",
+        detail: error.message
+      });
+    }
+
+    return true;
+  }
+
+  if (pathname === "/api/db/cursos") {
+    try {
+      const [rows] = await pool.query(
+        `SELECT
+           id_curso,
+           titulo,
+           nivel,
+           precio,
+           estado,
+           instructor,
+           categoria,
+           total_matriculas,
+           progreso_promedio,
+           ingresos_aprobados
+         FROM vw_resumen_cursos
+         ORDER BY id_curso`
+      );
+
+      sendJson(res, 200, rows);
+    } catch (error) {
+      sendJson(res, 500, {
+        status: "error",
+        message: "No se pudieron consultar los cursos",
+        detail: error.message
+      });
+    }
+
+    return true;
+  }
+
+  if (pathname === "/api/db/estudiantes-top") {
+    try {
+      const [rows] = await pool.query(
+        `SELECT
+           u.id_usuario,
+           CONCAT(u.nombre, ' ', u.apellido) AS estudiante,
+           c.titulo AS curso,
+           m.progreso_porcentaje
+         FROM matriculas m
+         JOIN usuarios u ON u.id_usuario = m.id_usuario
+         JOIN cursos c ON c.id_curso = m.id_curso
+         WHERE u.id_rol = 3
+         ORDER BY m.progreso_porcentaje DESC`
+      );
+
+      sendJson(res, 200, rows);
+    } catch (error) {
+      sendJson(res, 500, {
+        status: "error",
+        message: "No se pudieron consultar los estudiantes",
+        detail: error.message
+      });
+    }
+
+    return true;
+  }
+
+  if (pathname === "/api/db/ingresos") {
+    try {
+      const [rows] = await pool.query(
+        `SELECT
+           ROUND(COALESCE(SUM(monto), 0), 2) AS ingresos_aprobados,
+           COUNT(*) AS total_pagos_aprobados
+         FROM pagos
+         WHERE estado = 'aprobado'`
+      );
+
+      sendJson(res, 200, rows[0]);
+    } catch (error) {
+      sendJson(res, 500, {
+        status: "error",
+        message: "No se pudieron consultar los ingresos",
+        detail: error.message
+      });
+    }
+
+    return true;
+  }
+
+  return false;
 }
 
 function serveFile(res, filePath) {
@@ -41,16 +156,16 @@ function serveFile(res, filePath) {
   });
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const requestUrl = req.url || "/";
+  const url = new URL(requestUrl, `http://${req.headers.host || "localhost"}`);
 
-  if (requestUrl === "/api/tecnologias") {
-    sendJson(res, 200, {
-      tema: "Stack de ejemplo",
-      frontend: ["HTML", "CSS", "JavaScript", "Bootstrap"],
-      backend: ["Node.js"],
-      practica: "Conectar frontend y backend con fetch()"
-    });
+  if (url.pathname.startsWith("/api/")) {
+    const handled = await handleApiRequest(req, res, url.pathname);
+    if (!handled) {
+      sendJson(res, 404, { error: "Endpoint no encontrado" });
+    }
+
     return;
   }
 

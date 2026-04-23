@@ -16,6 +16,32 @@ La idea es que una persona que empieza pueda abrir el proyecto y entenderlo por 
 
 - Node.js 18 o superior.
 - Git.
+- MySQL 8 o superior.
+
+## Configuración de base de datos
+
+1. Crea la base de datos ejecutando el script:
+
+```sql
+docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql
+```
+
+2. Crea tu archivo `.env` a partir del ejemplo:
+
+```bash
+copy .env.example .env
+```
+
+3. Ajusta las credenciales en `.env`:
+
+```env
+PORT=3000
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=tu_password
+DB_NAME=plataforma_cursos
+```
 
 ## Cómo ejecutar el proyecto
 
@@ -83,16 +109,22 @@ Tecnologias-1/
 2. Sigue con [docs/01-html-css/README.md](docs/01-html-css/README.md).
 3. Después revisa [docs/02-frontend-frameworks/README.md](docs/02-frontend-frameworks/README.md).
 4. Continúa con [docs/03-backend-nodejs/README.md](docs/03-backend-nodejs/README.md).
-5. Abre la portada en [frontend/public/index.html](frontend/public/index.html) para ver los accesos directos.
+5. Revisa el script de BD en [docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql](docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql).
+6. Abre la portada en [frontend/public/index.html](frontend/public/index.html) para ver los accesos directos.
 
 ## Qué incluye la demo actual
 
 - Un servidor Node.js que sirve los archivos de `frontend/public`.
 - Un endpoint JSON en `/api/tecnologias`.
+- Conexión a MySQL usando pool (`mysql2/promise`).
+- Endpoint de salud de base de datos en `/api/db/health`.
+- Endpoint de cursos con métricas en `/api/db/cursos`.
+- Endpoint de ranking de estudiantes en `/api/db/estudiantes-top`.
 - Una portada principal moderna con Bootstrap.
 - Una guía interactiva de HTML5.
 - Una guía interactiva de Bootstrap 5.
 - Una guía interactiva de SweetAlert2.
+- Una guía profesional de bases de datos relacionales y conexión MySQL.
 
 ## Idea del proyecto
 
