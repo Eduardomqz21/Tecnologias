@@ -1,143 +1,103 @@
-# Presentación de Tecnologías Web
+<p align="center">
+  <img src="./docs/banner.svg" alt="Web Technologies — Hands-on Full-Stack Curriculum" width="100%" />
+</p>
 
-Este repositorio está pensado para enseñar desarrollo web paso a paso, desde lo más básico hasta una pequeña integración entre frontend y backend.
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="./README.es.md">Español</a>
+</p>
 
-## ¿Qué vas a encontrar aquí?
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5_%26_CSS3-Bootstrap_5-F4E9CA?style=flat-square&labelColor=23272D&logo=html5&logoColor=FAF8F5" alt="HTML5, CSS3 & Bootstrap 5" />
+  <img src="https://img.shields.io/badge/Backend-Node.js_18%2B-D4E6DC?style=flat-square&labelColor=23272D&logo=nodedotjs&logoColor=FAF8F5" alt="Node.js 18+" />
+  <img src="https://img.shields.io/badge/Database-MySQL_8-D5E6F3?style=flat-square&labelColor=23272D&logo=mysql&logoColor=FAF8F5" alt="MySQL 8" />
+  <img src="https://img.shields.io/badge/License-MIT-DCDCF4?style=flat-square&labelColor=23272D" alt="MIT License" />
+</p>
 
-La idea es que una persona que empieza pueda abrir el proyecto y entenderlo por partes:
+<p align="center">
+  <strong>Web Technologies</strong> (<code>Tecnologias</code>) is a progressive, beginner-friendly hands-on guide walking step by step from HTML5, CSS3, Bootstrap 5, and SweetAlert2 to a real <strong>Node.js + MySQL 8</strong> backend integration.
+</p>
 
-1. Qué es el desarrollo web.
-2. Cómo funciona HTML y CSS.
-3. Cómo se usa Bootstrap para construir interfaces responsivas.
-4. Cómo se muestran alertas modernas con SweetAlert2.
-5. Cómo se conecta el frontend con un servidor hecho en Node.js.
+<p align="center">
+  <img src="./docs/section-divider.svg" alt="" width="100%" />
+</p>
 
-## Requisitos
+## Learning Path
 
-- Node.js 18 o superior.
-- Git.
-- MySQL 8 o superior.
+1. [00 · Introduction to Web Development](./docs/00-introduccion/README.md) — How client, server, and HTTP work together.
+2. [01 · HTML5 & CSS3](./docs/01-html-css/README.md) — Semantic structure and visual layout fundamentals.
+3. [02 · Frontend Frameworks](./docs/02-frontend-frameworks/README.md) — Responsive interfaces with **Bootstrap 5** and modern alerts with **SweetAlert2**.
+4. [03 · Backend with Node.js](./docs/03-backend-nodejs/README.md) — Serving static assets and building JSON endpoints.
+5. [04 · Relational Databases (`MySQL`)](./docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql) — Schema script and `mysql2/promise` connection pool.
+6. Launch [`frontend/public/index.html`](./frontend/public/index.html) to explore the interactive demos.
 
-## Configuración de base de datos
+<p align="center">
+  <img src="./docs/section-divider.svg" alt="" width="100%" />
+</p>
 
-1. Crea la base de datos ejecutando el script:
+## Included Demo Capabilities
 
-```sql
-docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql
-```
+- Node.js HTTP server serving `frontend/public`
+- JSON endpoint at `/api/tecnologias`
+- Pooled MySQL connection (`mysql2/promise`) with `/api/db/health` check
+- Course metrics endpoint (`/api/db/cursos`) and student ranking (`/api/db/estudiantes-top`)
+- Interactive guides for **HTML5**, **Bootstrap 5**, **SweetAlert2**, and **MySQL**
 
-2. Crea tu archivo `.env` a partir del ejemplo:
+<p align="center">
+  <img src="./docs/section-divider.svg" alt="" width="100%" />
+</p>
+
+## Prerequisites & Setup
+
+- **Node.js 18+**
+- **MySQL 8+**
+- **Git**
 
 ```bash
-copy .env.example .env
-```
-
-3. Ajusta las credenciales en `.env`:
-
-```env
-PORT=3000
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=tu_password
-DB_NAME=plataforma_cursos
-```
-
-## Cómo ejecutar el proyecto
-
-1. Instala dependencias:
-
-```bash
+git clone https://github.com/Eduardomqz21/Tecnologias.git
+cd Tecnologias
 npm install
+cp .env.example .env    # Configure PORT, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
 ```
 
-2. Inicia el servidor:
+1. Run [`docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql`](./docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql) in MySQL.
+2. Start the server:
+   ```bash
+   npm start
+   ```
+   Open **`http://localhost:3000`** (or override port in PowerShell via `$env:PORT=3001; npm start`).
 
-```bash
-npm start
-```
+<p align="center">
+  <img src="./docs/section-divider.svg" alt="" width="100%" />
+</p>
 
-3. Abre el navegador en:
+## Project Structure
 
 ```text
-http://localhost:3000
+Tecnologias/
+├── backend/
+│   └── src/
+│       └── server.js              # Node.js server & MySQL API endpoints
+├── frontend/
+│   └── public/                    # Interactive HTML5, Bootstrap & SweetAlert2 pages
+├── docs/
+│   ├── 00-introduccion/
+│   ├── 01-html-css/
+│   ├── 02-frontend-frameworks/
+│   ├── 03-backend-nodejs/
+│   ├── 04-base-datos/             # MySQL schema script
+│   ├── banner.svg                 # Project banner
+│   └── section-divider.svg
+├── .env.example
+├── package.json
+└── LICENSE                        # MIT License
 ```
 
-Si el puerto 3000 ya está ocupado, puedes usar otro:
+## License
 
-```powershell
-$env:PORT=3001
-npm start
-```
+Distributed under the **MIT License** — see [LICENSE](./LICENSE).
 
-Y luego abrir:
+---
 
-```text
-http://localhost:3001
-```
-
-## Estructura general
-
-```text
-Tecnologias-1/
-|-- backend/
-|   `-- src/
-|       `-- server.js
-|-- frontend/
-|   `-- public/
-|       `-- index.html
-|       `-- html5-seleccion.html
-|       `-- bootstrap-seleccion.html
-|       `-- sweetalert2-seleccion.html
-|-- docs/
-|   |-- 00-introduccion/
-|   |   `-- README.md
-|   |-- 01-html-css/
-|   |   `-- README.md
-|   |-- 02-frontend-frameworks/
-|   |   `-- README.md
-|   `-- 03-backend-nodejs/
-|       `-- README.md
-|-- scripts/
-|-- package.json
-`-- README.md
-```
-
-## Ruta recomendada de estudio
-
-1. Empieza por [docs/00-introduccion/README.md](docs/00-introduccion/README.md).
-2. Sigue con [docs/01-html-css/README.md](docs/01-html-css/README.md).
-3. Después revisa [docs/02-frontend-frameworks/README.md](docs/02-frontend-frameworks/README.md).
-4. Continúa con [docs/03-backend-nodejs/README.md](docs/03-backend-nodejs/README.md).
-5. Revisa el script de BD en [docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql](docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql).
-6. Abre la portada en [frontend/public/index.html](frontend/public/index.html) para ver los accesos directos.
-
-## Qué incluye la demo actual
-
-- Un servidor Node.js que sirve los archivos de `frontend/public`.
-- Un endpoint JSON en `/api/tecnologias`.
-- Conexión a MySQL usando pool (`mysql2/promise`).
-- Endpoint de salud de base de datos en `/api/db/health`.
-- Endpoint de cursos con métricas en `/api/db/cursos`.
-- Endpoint de ranking de estudiantes en `/api/db/estudiantes-top`.
-- Una portada principal moderna con Bootstrap.
-- Una guía interactiva de HTML5.
-- Una guía interactiva de Bootstrap 5.
-- Una guía interactiva de SweetAlert2.
-- Una guía profesional de bases de datos relacionales y conexión MySQL.
-
-## Idea del proyecto
-
-La intención no es solo mostrar código, sino enseñar cómo se conectan las piezas:
-
-- HTML define la estructura.
-- CSS y Bootstrap dan forma visual.
-- SweetAlert2 mejora la experiencia de usuario.
-- Node.js entrega datos y contenido.
-
-## Próximos pasos sugeridos
-
-- Agregar más páginas interactivas por cada tema.
-- Incluir ejemplos de formularios con validación.
-- Conectar más acciones visuales con el backend.
-- Convertir cada tema en una sección lista para exponer en clase.
+<p align="center">
+  <sub>Created by <strong>Eduardo Parra Márquez</strong> (<a href="https://github.com/Eduardomqz21">@Eduardomqz21</a>) · <a href="https://www.lalolab.dev">www.lalolab.dev</a> · <a href="mailto:edy21_@outlook.com">edy21_@outlook.com</a></sub>
+</p>
