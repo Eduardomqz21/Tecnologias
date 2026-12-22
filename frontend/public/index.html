@@ -48,13 +48,8 @@
         --shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
       }
 
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
 
       body {
         margin: 0;
@@ -66,7 +61,6 @@
         transition: background-color 0.35s ease, color 0.35s ease;
       }
 
-      /* Animated Mesh Orbs Background */
       .bg-mesh {
         position: fixed;
         inset: 0;
@@ -83,59 +77,34 @@
         animation: floatOrb 18s ease-in-out infinite alternate;
       }
 
-      [data-theme="dark"] .orb {
-        opacity: 0.24;
-      }
+      [data-theme="dark"] .orb { opacity: 0.24; }
 
       .orb-1 {
-        width: 460px;
-        height: 460px;
+        width: 460px; height: 460px;
         background: radial-gradient(circle, #f59e0b, transparent 70%);
-        top: -120px;
-        left: -100px;
+        top: -120px; left: -100px;
       }
-
       .orb-2 {
-        width: 520px;
-        height: 520px;
+        width: 520px; height: 520px;
         background: radial-gradient(circle, #0d9488, transparent 70%);
-        top: -80px;
-        right: -140px;
-        animation-delay: -5s;
-        animation-duration: 22s;
+        top: -80px; right: -140px;
+        animation-delay: -5s; animation-duration: 22s;
       }
-
       .orb-3 {
-        width: 440px;
-        height: 440px;
+        width: 440px; height: 440px;
         background: radial-gradient(circle, #6366f1, transparent 70%);
-        bottom: -140px;
-        left: 35%;
-        animation-delay: -10s;
-        animation-duration: 25s;
+        bottom: -140px; left: 35%;
+        animation-delay: -10s; animation-duration: 25s;
       }
 
       @keyframes floatOrb {
-        0% {
-          transform: translate(0, 0) scale(1);
-        }
-        50% {
-          transform: translate(40px, 35px) scale(1.08);
-        }
-        100% {
-          transform: translate(-35px, 60px) scale(0.96);
-        }
+        0% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(40px, 35px) scale(1.08); }
+        100% { transform: translate(-35px, 60px) scale(0.96); }
       }
 
-      h1,
-      h2,
-      h3,
-      h4,
-      .font-display {
-        font-family: "Space Grotesk", sans-serif;
-      }
+      h1, h2, h3, h4, .font-display { font-family: "Space Grotesk", sans-serif; }
 
-      /* Top Nav */
       .top-nav {
         position: sticky;
         top: 0;
@@ -146,8 +115,7 @@
       }
 
       .brand-dot {
-        width: 10px;
-        height: 10px;
+        width: 10px; height: 10px;
         border-radius: 50%;
         background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
         box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.6);
@@ -155,20 +123,12 @@
       }
 
       @keyframes pulseDot {
-        0% {
-          box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55);
-        }
-        70% {
-          box-shadow: 0 0 0 8px rgba(15, 118, 110, 0);
-        }
-        100% {
-          box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
-        }
+        0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55); }
+        70% { box-shadow: 0 0 0 8px rgba(15, 118, 110, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
       }
 
-      /* Glass Panels */
-      .hero,
-      .glass-panel {
+      .hero, .glass-panel {
         border: 1px solid var(--line);
         border-radius: 1.4rem;
         box-shadow: var(--shadow);
@@ -182,11 +142,7 @@
         animation: shimmerGrad 6s linear infinite;
       }
 
-      @keyframes shimmerGrad {
-        to {
-          background-position: 200% center;
-        }
-      }
+      @keyframes shimmerGrad { to { background-position: 200% center; } }
 
       .gradient-text {
         background: linear-gradient(110deg, var(--brand-a), var(--brand-b) 45%, var(--brand-d));
@@ -195,7 +151,6 @@
         color: transparent;
       }
 
-      /* Status Pills */
       .status-pill {
         display: inline-flex;
         align-items: center;
@@ -208,38 +163,12 @@
         background: var(--card-bg);
       }
 
-      .status-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #94a3b8;
-      }
+      .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+      .status-dot.ok { background: #10b981; box-shadow: 0 0 8px #10b981; }
+      .status-dot.err { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+      .status-dot.loading { background: #f59e0b; animation: blink 1s infinite alternate; }
+      @keyframes blink { from { opacity: 0.35; } to { opacity: 1; } }
 
-      .status-dot.ok {
-        background: #10b981;
-        box-shadow: 0 0 8px #10b981;
-      }
-
-      .status-dot.err {
-        background: #ef4444;
-        box-shadow: 0 0 8px #ef4444;
-      }
-
-      .status-dot.loading {
-        background: #f59e0b;
-        animation: blink 1s infinite alternate;
-      }
-
-      @keyframes blink {
-        from {
-          opacity: 0.35;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-
-      /* Interactive Cards */
       .quick-card {
         border: 1px solid var(--line);
         border-radius: 1.15rem;
@@ -256,8 +185,7 @@
       }
 
       .module-icon {
-        width: 48px;
-        height: 48px;
+        width: 48px; height: 48px;
         border-radius: 0.9rem;
         display: inline-flex;
         align-items: center;
@@ -266,25 +194,14 @@
         margin-bottom: 0.85rem;
       }
 
-      /* Architecture Visualizer */
       .arch-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 1rem;
         align-items: center;
       }
-
-      @media (max-width: 991px) {
-        .arch-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      @media (max-width: 575px) {
-        .arch-grid {
-          grid-template-columns: 1fr;
-        }
-      }
+      @media (max-width: 991px) { .arch-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 575px) { .arch-grid { grid-template-columns: 1fr; } }
 
       .arch-node {
         cursor: pointer;
@@ -297,43 +214,28 @@
         position: relative;
       }
 
-      .arch-node:hover {
-        transform: translateY(-4px);
-        border-color: var(--brand-a);
-      }
-
+      .arch-node:hover { transform: translateY(-4px); border-color: var(--brand-a); }
       .arch-node.active {
         border-color: var(--brand-b);
         box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18), 0 12px 26px rgba(15, 118, 110, 0.16);
         transform: translateY(-4px);
       }
-
       .arch-node .node-step {
-        position: absolute;
-        top: 0.55rem;
-        right: 0.65rem;
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: var(--muted);
+        position: absolute; top: 0.55rem; right: 0.65rem;
+        font-size: 0.72rem; font-weight: 700; color: var(--muted);
       }
 
       .flow-bar {
-        height: 4px;
-        border-radius: 999px;
-        background: var(--line);
-        overflow: hidden;
+        height: 4px; border-radius: 999px;
+        background: var(--line); overflow: hidden;
         margin: 1rem 0 0.85rem;
       }
-
       .flow-bar-fill {
-        height: 100%;
-        width: 25%;
-        border-radius: 999px;
+        height: 100%; width: 25%; border-radius: 999px;
         background: linear-gradient(90deg, var(--brand-a), var(--brand-b), var(--brand-d));
         transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      /* Code Preview */
       .code-box {
         background: var(--code-bg);
         color: var(--code-ink);
@@ -346,7 +248,6 @@
         overflow: auto;
       }
 
-      /* Checklist */
       .check-item {
         display: flex;
         align-items: center;
@@ -358,39 +259,21 @@
         cursor: pointer;
         transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
       }
-
-      .check-item:hover {
-        border-color: var(--brand-a);
-        transform: translateX(4px);
-      }
-
+      .check-item:hover { border-color: var(--brand-a); transform: translateX(4px); }
       .check-item.completed {
         border-color: rgba(16, 185, 129, 0.45);
         background: rgba(16, 185, 129, 0.08);
       }
+      .check-item.completed span.check-label { text-decoration: line-through; color: var(--muted); }
 
-      .check-item.completed span.check-label {
-        text-decoration: line-through;
-        color: var(--muted);
-      }
-
-      /* Scroll Reveal */
       .reveal {
-        opacity: 0;
-        transform: translateY(22px);
+        opacity: 0; transform: translateY(22px);
         transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
 
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      .text-muted-custom { color: var(--muted) !important; }
 
-      .text-muted-custom {
-        color: var(--muted) !important;
-      }
-
-      /* Footer */
       .site-footer {
         border-top: 1px solid var(--line);
         background: var(--surface);
@@ -408,39 +291,17 @@
         border: 1px solid transparent;
         transition: all 0.2s ease;
       }
-
       .footer-link:hover {
-        color: var(--ink);
-        border-color: var(--line);
-        background: var(--card-bg);
-        transform: translateY(-2px);
+        color: var(--ink); border-color: var(--line);
+        background: var(--card-bg); transform: translateY(-2px);
       }
 
-      .btn-glow {
-        position: relative;
-        overflow: hidden;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
+      .btn-glow { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+      .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28); }
 
-      .btn-glow:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
-      }
-
-      [data-theme="dark"] .btn-outline-dark {
-        color: #f1f5f9;
-        border-color: #64748b;
-      }
-
-      [data-theme="dark"] .btn-outline-dark:hover {
-        background-color: #f1f5f9;
-        color: #0f172a;
-      }
-
-      [data-theme="dark"] .btn-outline-secondary {
-        color: #cbd5e1;
-        border-color: #64748b;
-      }
+      [data-theme="dark"] .btn-outline-dark { color: #f1f5f9; border-color: #64748b; }
+      [data-theme="dark"] .btn-outline-dark:hover { background-color: #f1f5f9; color: #0f172a; }
+      [data-theme="dark"] .btn-outline-secondary { color: #cbd5e1; border-color: #64748b; }
     </style>
   </head>
   <body>
@@ -454,13 +315,17 @@
       <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
         <a href="/" class="text-decoration-none d-flex align-items-center gap-2 fw-bold font-display" style="color: var(--ink)">
           <span class="brand-dot" aria-hidden="true"></span>
-          <span>Tecnologías Web</span>
+          <span data-i18n="brand">Tecnologías Web</span>
           <span class="badge rounded-pill text-bg-dark fw-normal small">Full-Stack</span>
         </a>
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <a href="#arquitectura" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)">Arquitectura</a>
-          <a href="#modulos" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)">Módulos</a>
-          <a href="#ruta" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)">Ruta</a>
+          <a href="#arquitectura" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)" data-i18n="navArch">Arquitectura</a>
+          <a href="#modulos" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)" data-i18n="navModules">Módulos</a>
+          <a href="#ruta" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)" data-i18n="navPath">Ruta</a>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Language">
+            <button type="button" class="btn btn-primary active" data-set-lang="es">ES</button>
+            <button type="button" class="btn btn-outline-primary" data-set-lang="en">EN</button>
+          </div>
           <button id="theme-toggle" class="btn btn-sm btn-outline-secondary rounded-pill" type="button" title="Cambiar tema">
             <i id="theme-icon" class="bi bi-moon-stars-fill me-1"></i>
             <span id="theme-text">Oscuro</span>
@@ -470,10 +335,9 @@
     </nav>
 
     <main class="container py-4 py-md-5">
-      <!-- Hero -->
       <section class="hero p-4 p-md-5 mb-4 reveal visible">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <span class="badge badge-signal rounded-pill px-3 py-2">Tecnologías Web 2026 · Guía Interactiva</span>
+          <span class="badge badge-signal rounded-pill px-3 py-2" data-i18n="heroBadge">Tecnologías Web 2026 · Guía Interactiva</span>
           <div class="d-flex flex-wrap gap-2">
             <span class="status-pill" id="api-status-pill">
               <span class="status-dot loading" id="api-dot"></span>
@@ -486,29 +350,29 @@
           </div>
         </div>
 
-        <h1 class="display-5 fw-bold mb-3">
+        <h1 class="display-5 fw-bold mb-3" data-i18n-html="heroTitle">
           Aprende <span class="gradient-text">HTML5, Bootstrap 5, SweetAlert2, Node.js y MySQL</span> con demos reales
         </h1>
-        <p class="lead text-muted-custom mb-4">
+        <p class="lead text-muted-custom mb-4" data-i18n="heroLead">
           Cada módulo está diseñado para mostrar exactamente lo que puede hacer esa tecnología por sí sola:
           desde HTML5 y CSS3 puros hasta componentes Bootstrap, alertas animadas y consultas reales a base de datos relacional.
         </p>
 
         <div class="d-flex flex-wrap gap-2 mb-4">
           <button id="load-data" class="btn btn-primary btn-glow">
-            <i class="bi bi-activity me-1"></i>Probar backend en vivo
+            <i class="bi bi-activity me-1"></i><span data-i18n="btnCheckBackend">Probar backend en vivo</span>
           </button>
-          <a href="/html5-seleccion.html" class="btn btn-outline-secondary">
-            <i class="bi bi-filetype-html me-1"></i>HTML5 puro
+          <a href="/html5-seleccion.html" class="btn btn-outline-secondary" data-html5-link="true">
+            <i class="bi bi-filetype-html me-1"></i><span data-i18n="btnHtml5">HTML5 puro</span>
           </a>
           <a href="/bootstrap-seleccion.html" class="btn btn-outline-dark">
-            <i class="bi bi-bootstrap me-1"></i>Bootstrap 5
+            <i class="bi bi-bootstrap me-1"></i><span>Bootstrap 5</span>
           </a>
           <a href="/sweetalert2-seleccion.html" class="btn btn-outline-warning">
-            <i class="bi bi-bell-fill me-1"></i>SweetAlert2
+            <i class="bi bi-bell-fill me-1"></i><span>SweetAlert2</span>
           </a>
           <a href="/bd-relacional-seleccion.html" class="btn btn-outline-success">
-            <i class="bi bi-database-fill me-1"></i>Base de datos SQL
+            <i class="bi bi-database-fill me-1"></i><span data-i18n="btnSql">Base de datos SQL</span>
           </a>
         </div>
 
@@ -516,7 +380,7 @@
           <div class="col-12 col-lg-7">
             <div class="quick-card p-3 h-100">
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <h2 class="h6 mb-0 fw-bold"><i class="bi bi-terminal me-1 text-primary"></i>Respuesta JSON del servidor</h2>
+                <h2 class="h6 mb-0 fw-bold"><i class="bi bi-terminal me-1 text-primary"></i><span data-i18n="jsonCardTitle">Respuesta JSON del servidor</span></h2>
                 <span class="badge text-bg-secondary" id="api-latency">—</span>
               </div>
               <pre id="output" class="code-box mb-0">Esperando verificación automática del backend...</pre>
@@ -525,8 +389,8 @@
           <div class="col-12 col-lg-5">
             <div class="quick-card p-3 h-100 d-flex flex-column justify-content-between">
               <div>
-                <h2 class="h6 mb-2 fw-bold"><i class="bi bi-stars me-1 text-warning"></i>Principio didáctico</h2>
-                <ul class="mb-3 ps-3 small text-muted-custom">
+                <h2 class="h6 mb-2 fw-bold"><i class="bi bi-stars me-1 text-warning"></i><span data-i18n="principleTitle">Principio didáctico</span></h2>
+                <ul class="mb-3 ps-3 small text-muted-custom" data-i18n-html="principleList">
                   <li class="mb-1"><strong>HTML5 puro:</strong> cero librerías externas, efectos con CSS3 y APIs nativas.</li>
                   <li class="mb-1"><strong>Bootstrap 5:</strong> 100% componentes, Scrollspy, Grid y tema nativo BS5.</li>
                   <li class="mb-1"><strong>SweetAlert2:</strong> animaciones con Animate.css, playground y wizard.</li>
@@ -534,22 +398,21 @@
                 </ul>
               </div>
               <a href="https://github.com/Eduardomqz21/Tecnologias" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary w-100">
-                <i class="bi bi-github me-1"></i>Ver código fuente en GitHub
+                <i class="bi bi-github me-1"></i><span data-i18n="btnGithub">Ver código fuente en GitHub</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Interactive Full-Stack Architecture -->
       <section id="arquitectura" class="glass-panel p-4 mb-4 reveal">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <div>
-            <span class="badge text-bg-primary mb-1">Interactivo</span>
-            <h2 class="h4 mb-0 fw-bold">¿Cómo se conecta todo? Arquitectura Full-Stack</h2>
+            <span class="badge text-bg-primary mb-1" data-i18n="badgeInteractive">Interactivo</span>
+            <h2 class="h4 mb-0 fw-bold" data-i18n="archTitle">¿Cómo se conecta todo? Arquitectura Full-Stack</h2>
           </div>
           <button id="play-flow" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-play-fill me-1"></i>Animar flujo completo
+            <i class="bi bi-play-fill me-1"></i><span data-i18n="btnPlayFlow">Animar flujo completo</span>
           </button>
         </div>
 
@@ -557,7 +420,7 @@
           <div class="arch-node active" data-layer="0" tabindex="0" role="button">
             <span class="node-step">01</span>
             <div class="fs-2 text-primary mb-1"><i class="bi bi-window-sidebar"></i></div>
-            <h3 class="h6 fw-bold mb-1">Cliente (Navegador)</h3>
+            <h3 class="h6 fw-bold mb-1" data-i18n="node0Title">Cliente (Navegador)</h3>
             <small class="text-muted-custom">HTML5 · CSS3 · Bootstrap 5</small>
           </div>
           <div class="arch-node" data-layer="1" tabindex="0" role="button">
@@ -569,35 +432,30 @@
           <div class="arch-node" data-layer="2" tabindex="0" role="button">
             <span class="node-step">03</span>
             <div class="fs-2 text-success mb-1"><i class="bi bi-hdd-network"></i></div>
-            <h3 class="h6 fw-bold mb-1">Backend Node.js</h3>
-            <small class="text-muted-custom">Rutas · Validación · Pool</small>
+            <h3 class="h6 fw-bold mb-1" data-i18n="node2Title">Backend Node.js</h3>
+            <small class="text-muted-custom" data-i18n="node2Sub">Rutas · Validación · Pool</small>
           </div>
           <div class="arch-node" data-layer="3" tabindex="0" role="button">
             <span class="node-step">04</span>
             <div class="fs-2 text-warning mb-1"><i class="bi bi-database"></i></div>
             <h3 class="h6 fw-bold mb-1">MySQL / MariaDB</h3>
-            <small class="text-muted-custom">Tablas · Vistas · SP</small>
+            <small class="text-muted-custom" data-i18n="node3Sub">Tablas · Vistas · SP</small>
           </div>
         </div>
 
-        <div class="flow-bar">
-          <div class="flow-bar-fill" id="flow-fill"></div>
-        </div>
+        <div class="flow-bar"><div class="flow-bar-fill" id="flow-fill"></div></div>
 
         <div class="quick-card p-3">
           <h3 class="h6 fw-bold mb-1" id="layer-title">01 · Cliente (Navegador)</h3>
-          <p class="mb-2 small text-muted-custom" id="layer-desc">
-            Renderiza la estructura semántica HTML5, aplica diseño responsivo con CSS3 / Bootstrap 5 y captura eventos del usuario (clics, formularios y filtros).
-          </p>
-          <pre class="code-box mb-0"><code id="layer-code">fetch('/api/db/cursos').then(res =&gt; res.json());</code></pre>
+          <p class="mb-2 small text-muted-custom" id="layer-desc"></p>
+          <pre class="code-box mb-0"><code id="layer-code"></code></pre>
         </div>
       </section>
 
-      <!-- Modules Grid -->
       <section id="modulos" class="mb-4 reveal">
         <div class="mb-3">
-          <h2 class="h4 fw-bold mb-1">Módulos interactivos</h2>
-          <p class="text-muted-custom small mb-0">Cada página demuestra lo mejor de su propia herramienta.</p>
+          <h2 class="h4 fw-bold mb-1" data-i18n="modulesTitle">Módulos interactivos</h2>
+          <p class="text-muted-custom small mb-0" data-i18n="modulesSub">Cada página demuestra lo mejor de su propia herramienta.</p>
         </div>
         <div class="row g-3">
           <article class="col-12 col-md-6 col-xl-3">
@@ -605,11 +463,11 @@
               <div>
                 <div class="module-icon bg-primary-subtle text-primary"><i class="bi bi-filetype-html"></i></div>
                 <h3 class="h5 fw-bold">01. HTML5 + CSS3</h3>
-                <p class="small text-muted-custom mb-3">
+                <p class="small text-muted-custom mb-3" data-i18n-html="mod1Desc">
                   Semántica, formularios nativos, calculadora <code>&lt;output&gt;</code>, Popover API, acordeón exclusivo y modo oscuro <strong>sin JavaScript</strong>.
                 </p>
               </div>
-              <a href="/html5-seleccion.html" class="btn btn-sm btn-outline-primary w-100">Abrir módulo puro</a>
+              <a href="/html5-seleccion.html" class="btn btn-sm btn-outline-primary w-100" data-html5-link="true" data-i18n="mod1Btn">Abrir módulo puro</a>
             </div>
           </article>
 
@@ -618,11 +476,11 @@
               <div>
                 <div class="module-icon bg-info-subtle text-info-emphasis"><i class="bi bi-bootstrap-fill"></i></div>
                 <h3 class="h5 fw-bold">02. Bootstrap 5</h3>
-                <p class="small text-muted-custom mb-3">
+                <p class="small text-muted-custom mb-3" data-i18n="mod2Desc">
                   Catálogo de 24 componentes, tema claro/oscuro nativo, Grid Playground en vivo, Scrollspy y buscador interactivo 100% BS5.
                 </p>
               </div>
-              <a href="/bootstrap-seleccion.html" class="btn btn-sm btn-outline-dark w-100">Abrir módulo BS5</a>
+              <a href="/bootstrap-seleccion.html" class="btn btn-sm btn-outline-dark w-100" data-i18n="mod2Btn">Abrir módulo BS5</a>
             </div>
           </article>
 
@@ -631,13 +489,13 @@
               <div>
                 <div class="module-icon bg-warning-subtle text-warning-emphasis"><i class="bi bi-bell-fill"></i></div>
                 <h3 class="h5 fw-bold">03. SweetAlert2</h3>
-                <p class="small text-muted-custom mb-3">
+                <p class="small text-muted-custom mb-3" data-i18n="mod3Desc">
                   Playground constructor en vivo, animaciones Animate.css, wizard de 3 pasos, temas personalizados e inspector JSON de respuesta.
                 </p>
               </div>
               <div class="d-flex gap-2">
-                <button id="demo-swal" class="btn btn-sm btn-outline-secondary flex-fill">Probar</button>
-                <a href="/sweetalert2-seleccion.html" class="btn btn-sm btn-warning flex-fill">Abrir guía</a>
+                <button id="demo-swal" class="btn btn-sm btn-outline-secondary flex-fill" data-i18n="mod3Try">Probar</button>
+                <a href="/sweetalert2-seleccion.html" class="btn btn-sm btn-warning flex-fill" data-i18n="mod3Btn">Abrir guía</a>
               </div>
             </div>
           </article>
@@ -646,51 +504,50 @@
             <div class="quick-card h-100 p-4 d-flex flex-column justify-content-between">
               <div>
                 <div class="module-icon bg-success-subtle text-success"><i class="bi bi-database-fill-gear"></i></div>
-                <h3 class="h5 fw-bold">04. BD Relacional</h3>
-                <p class="small text-muted-custom mb-3">
+                <h3 class="h5 fw-bold" data-i18n="mod4Title">04. BD Relacional</h3>
+                <p class="small text-muted-custom mb-3" data-i18n-html="mod4Desc">
                   Explorador ER visual, KPIs animados, consola SQL en tabla/JSON, drill-down de módulos y laboratorio de <code>sp_matricular_usuario</code>.
                 </p>
               </div>
-              <a href="/bd-relacional-seleccion.html" class="btn btn-sm btn-success w-100">Abrir laboratorio SQL</a>
+              <a href="/bd-relacional-seleccion.html" class="btn btn-sm btn-success w-100" data-i18n="mod4Btn">Abrir laboratorio SQL</a>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- Interactive Study Checklist -->
       <section id="ruta" class="glass-panel p-4 mb-4 reveal">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <div>
-            <h2 class="h4 fw-bold mb-1">Tu ruta de estudio interactiva</h2>
-            <p class="small text-muted-custom mb-0">Marca cada paso completado; tu progreso se guarda en el navegador.</p>
+            <h2 class="h4 fw-bold mb-1" data-i18n="pathTitle">Tu ruta de estudio interactiva</h2>
+            <p class="small text-muted-custom mb-0" data-i18n="pathSub">Marca cada paso completado; tu progreso se guarda en el navegador.</p>
           </div>
           <span class="badge text-bg-success fs-6" id="progress-badge">0 / 5 (0%)</span>
         </div>
 
-        <div class="progress mb-3" style="height: 10px" role="progressbar" aria-label="Progreso de estudio">
+        <div class="progress mb-3" style="height: 10px" role="progressbar" aria-label="Study progress">
           <div id="study-progress-bar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 0%"></div>
         </div>
 
         <div class="d-grid gap-2" id="checklist">
           <label class="check-item" data-step="intro">
             <input class="form-check-input m-0" type="checkbox" />
-            <span class="check-label flex-fill"><strong>00.</strong> Entender la arquitectura cliente–servidor en la sección superior</span>
+            <span class="check-label flex-fill" data-i18n-html="chk0"><strong>00.</strong> Entender la arquitectura cliente-servidor en la sección superior</span>
           </label>
           <label class="check-item" data-step="html">
             <input class="form-check-input m-0" type="checkbox" />
-            <span class="check-label flex-fill"><strong>01.</strong> Explorar la guía interactiva de HTML5 y CSS3 puros</span>
+            <span class="check-label flex-fill" data-i18n-html="chk1"><strong>01.</strong> Explorar la guía interactiva de HTML5 y CSS3 puros</span>
           </label>
           <label class="check-item" data-step="bootstrap">
             <input class="form-check-input m-0" type="checkbox" />
-            <span class="check-label flex-fill"><strong>02.</strong> Probar el Grid Playground y los 24 componentes de Bootstrap 5</span>
+            <span class="check-label flex-fill" data-i18n-html="chk2"><strong>02.</strong> Probar el Grid Playground y los 24 componentes de Bootstrap 5</span>
           </label>
           <label class="check-item" data-step="swal">
             <input class="form-check-input m-0" type="checkbox" />
-            <span class="check-label flex-fill"><strong>03.</strong> Crear una alerta animada personalizada en el Playground de SweetAlert2</span>
+            <span class="check-label flex-fill" data-i18n-html="chk3"><strong>03.</strong> Crear una alerta animada personalizada en el Playground de SweetAlert2</span>
           </label>
           <label class="check-item" data-step="sql">
             <input class="form-check-input m-0" type="checkbox" />
-            <span class="check-label flex-fill"><strong>04.</strong> Ejecutar consultas y explorar relaciones en el laboratorio MySQL / MariaDB</span>
+            <span class="check-label flex-fill" data-i18n-html="chk4"><strong>04.</strong> Ejecutar consultas y explorar relaciones en el laboratorio MySQL / MariaDB</span>
           </label>
         </div>
       </section>
@@ -698,22 +555,14 @@
 
     <footer class="site-footer py-4 mt-4">
       <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-        <div class="small text-muted-custom text-center text-md-start">
+        <div class="small text-muted-custom text-center text-md-start" data-i18n-html="footerText">
           Creado por <strong style="color: var(--ink)">Eduardo Parra Márquez</strong> · Tecnologías Web (MIT)
         </div>
         <div class="d-flex flex-wrap justify-content-center gap-2 small">
-          <a class="footer-link" href="https://github.com/Eduardomqz21" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-github"></i>@Eduardomqz21
-          </a>
-          <a class="footer-link" href="https://www.lalolab.dev" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-globe2"></i>lalolab.dev
-          </a>
-          <a class="footer-link" href="https://www.linkedin.com/in/eduardo-isaias-parra-m%C3%A1rquez-532667456" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-linkedin"></i>LinkedIn
-          </a>
-          <a class="footer-link" href="mailto:edy21_@outlook.com">
-            <i class="bi bi-envelope-fill"></i>edy21_@outlook.com
-          </a>
+          <a class="footer-link" href="https://github.com/Eduardomqz21" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i>@Eduardomqz21</a>
+          <a class="footer-link" href="https://www.lalolab.dev" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe2"></i>lalolab.dev</a>
+          <a class="footer-link" href="https://www.linkedin.com/in/eduardo-isaias-parra-m%C3%A1rquez-532667456" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i>LinkedIn</a>
+          <a class="footer-link" href="mailto:edy21_@outlook.com"><i class="bi bi-envelope-fill"></i>edy21_@outlook.com</a>
         </div>
       </div>
     </footer>
@@ -724,29 +573,250 @@
       crossorigin="anonymous"
     ></script>
     <script>
+      const I18N = {
+        es: {
+          pageTitle: "Tecnologías Web | Guía Interactiva Full-Stack",
+          brand: "Tecnologías Web",
+          navArch: "Arquitectura",
+          navModules: "Módulos",
+          navPath: "Ruta",
+          themeDark: "Oscuro",
+          themeLight: "Claro",
+          heroBadge: "Tecnologías Web 2026 · Guía Interactiva",
+          heroTitle: 'Aprende <span class="gradient-text">HTML5, Bootstrap 5, SweetAlert2, Node.js y MySQL</span> con demos reales',
+          heroLead: "Cada módulo está diseñado para mostrar exactamente lo que puede hacer esa tecnología por sí sola: desde HTML5 y CSS3 puros hasta componentes Bootstrap, alertas animadas y consultas reales a base de datos relacional.",
+          btnCheckBackend: "Probar backend en vivo",
+          btnHtml5: "HTML5 puro",
+          btnSql: "Base de datos SQL",
+          jsonCardTitle: "Respuesta JSON del servidor",
+          principleTitle: "Principio didáctico",
+          principleList: '<li class="mb-1"><strong>HTML5 puro:</strong> cero librerías externas, efectos con CSS3 y APIs nativas.</li><li class="mb-1"><strong>Bootstrap 5:</strong> 100% componentes, Scrollspy, Grid y tema nativo BS5.</li><li class="mb-1"><strong>SweetAlert2:</strong> animaciones con Animate.css, playground y wizard.</li><li><strong>BD Relacional:</strong> esquema ER interactivo, vistas y procedimientos SQL reales.</li>',
+          btnGithub: "Ver código fuente en GitHub",
+          badgeInteractive: "Interactivo",
+          archTitle: "¿Cómo se conecta todo? Arquitectura Full-Stack",
+          btnPlayFlow: "Animar flujo completo",
+          node0Title: "Cliente (Navegador)",
+          node2Title: "Backend Node.js",
+          node2Sub: "Rutas · Validación · Pool",
+          node3Sub: "Tablas · Vistas · SP",
+          modulesTitle: "Módulos interactivos",
+          modulesSub: "Cada página demuestra lo mejor de su propia herramienta.",
+          mod1Desc: 'Semántica, formularios nativos, calculadora <code>&lt;output&gt;</code>, Popover API, acordeón exclusivo y modo oscuro <strong>sin JavaScript</strong>.',
+          mod1Btn: "Abrir módulo puro",
+          mod2Desc: "Catálogo de 24 componentes, tema claro/oscuro nativo, Grid Playground en vivo, Scrollspy y buscador interactivo 100% BS5.",
+          mod2Btn: "Abrir módulo BS5",
+          mod3Desc: "Playground constructor en vivo, animaciones Animate.css, wizard de 3 pasos, temas personalizados e inspector JSON de respuesta.",
+          mod3Try: "Probar",
+          mod3Btn: "Abrir guía",
+          mod4Title: "04. BD Relacional",
+          mod4Desc: 'Explorador ER visual, KPIs animados, consola SQL en tabla/JSON, drill-down de módulos y laboratorio de <code>sp_matricular_usuario</code>.',
+          mod4Btn: "Abrir laboratorio SQL",
+          pathTitle: "Tu ruta de estudio interactiva",
+          pathSub: "Marca cada paso completado; tu progreso se guarda en el navegador.",
+          chk0: "<strong>00.</strong> Entender la arquitectura cliente-servidor en la sección superior",
+          chk1: "<strong>01.</strong> Explorar la guía interactiva de HTML5 y CSS3 puros",
+          chk2: "<strong>02.</strong> Probar el Grid Playground y los 24 componentes de Bootstrap 5",
+          chk3: "<strong>03.</strong> Crear una alerta animada personalizada en el Playground de SweetAlert2",
+          chk4: "<strong>04.</strong> Ejecutar consultas y explorar relaciones en el laboratorio MySQL / MariaDB",
+          footerText: 'Creado por <strong style="color: var(--ink)">Eduardo Parra Márquez</strong> · Tecnologías Web (MIT)',
+          apiOk: "API Node.js: Activa",
+          apiErr: "API Node.js: Error",
+          dbOk: "MySQL / MariaDB: Conectada",
+          dbPending: "MySQL / MariaDB: Pendiente",
+          dbOffline: "MySQL / MariaDB: Offline",
+          swalConnectedTitle: "Backend conectado",
+          swalConnectedText: "Respuesta JSON recibida en {ms} ms.",
+          swalErrTitle: "Error de conexión",
+          swalDemoTitle: "SweetAlert2 activo",
+          swalDemoText: "Abre el módulo completo para probar el playground, animaciones y wizard de 3 pasos.",
+          swalDemoConfirm: "Entendido",
+          routeDoneToast: "Ruta completa al 100%. Excelente trabajo.",
+          layers: [
+            {
+              title: "01 · Cliente (Navegador)",
+              desc: "Renderiza la estructura semántica HTML5, aplica diseño responsivo con CSS3 / Bootstrap 5 y captura eventos del usuario (clics, formularios y filtros).",
+              code: "fetch('/api/db/cursos').then(res => res.json());",
+              pct: "25%"
+            },
+            {
+              title: "02 · Protocolo HTTP / JSON",
+              desc: "Las peticiones viajan como GET, POST o DELETE hacia endpoints REST. El servidor responde con códigos HTTP (200, 201, 400, 409) y datos en JSON.",
+              code: 'POST /api/db/matricular\nContent-Type: application/json\n{ "id_usuario": 5, "id_curso": 2 }',
+              pct: "50%"
+            },
+            {
+              title: "03 · Backend Node.js",
+              desc: "Valida parámetros, sirve archivos estáticos desde frontend/public y administra un pool de conexiones reutilizable con mysql2/promise y variables .env.",
+              code: "await pool.query('CALL sp_matricular_usuario(?, ?)', [idUsuario, idCurso]);",
+              pct: "75%"
+            },
+            {
+              title: "04 · Base de datos MySQL / MariaDB",
+              desc: "Garantiza integridad referencial con llaves primarias/foráneas, constraints, triggers, vistas (vw_resumen_cursos) y procedimientos almacenados.",
+              code: "SELECT titulo, total_matriculas, ingresos_aprobados\nFROM vw_resumen_cursos;",
+              pct: "100%"
+            }
+          ]
+        },
+        en: {
+          pageTitle: "Web Technologies | Interactive Full-Stack Guide",
+          brand: "Web Technologies",
+          navArch: "Architecture",
+          navModules: "Modules",
+          navPath: "Path",
+          themeDark: "Dark",
+          themeLight: "Light",
+          heroBadge: "Web Technologies 2026 · Interactive Guide",
+          heroTitle: 'Learn <span class="gradient-text">HTML5, Bootstrap 5, SweetAlert2, Node.js &amp; MySQL</span> with live demos',
+          heroLead: "Each module showcases exactly what that technology can do on its own: from pure HTML5 and CSS3 to native Bootstrap components, animated alerts, and live relational database queries.",
+          btnCheckBackend: "Test live backend",
+          btnHtml5: "Pure HTML5",
+          btnSql: "SQL Database",
+          jsonCardTitle: "Server JSON response",
+          principleTitle: "Teaching principle",
+          principleList: '<li class="mb-1"><strong>Pure HTML5:</strong> zero external libraries, CSS3 effects and native browser APIs.</li><li class="mb-1"><strong>Bootstrap 5:</strong> 100% official components, Scrollspy, Grid and native BS5 theme.</li><li class="mb-1"><strong>SweetAlert2:</strong> Animate.css transitions, live playground and 3-step wizard.</li><li><strong>Relational DB:</strong> interactive ER schema, views and real SQL stored procedures.</li>',
+          btnGithub: "View source code on GitHub",
+          badgeInteractive: "Interactive",
+          archTitle: "How does it connect? Full-Stack Architecture",
+          btnPlayFlow: "Animate full flow",
+          node0Title: "Client (Browser)",
+          node2Title: "Node.js Backend",
+          node2Sub: "Routes · Validation · Pool",
+          node3Sub: "Tables · Views · SP",
+          modulesTitle: "Interactive modules",
+          modulesSub: "Each page highlights what its own tool does best.",
+          mod1Desc: 'Semantics, native forms, live <code>&lt;output&gt;</code> calculator, Popover API, exclusive accordion, and dark mode <strong>without JavaScript</strong>.',
+          mod1Btn: "Open pure module",
+          mod2Desc: "Catalog of 24 components, native light/dark theme, live Grid Playground, Scrollspy, and searchable 100% BS5 guide.",
+          mod2Btn: "Open BS5 module",
+          mod3Desc: "Live alert builder playground, Animate.css presets, 3-step wizard, custom themes, and JSON response inspector.",
+          mod3Try: "Try it",
+          mod3Btn: "Open guide",
+          mod4Title: "04. Relational DB",
+          mod4Desc: 'Visual ER explorer, animated KPIs, Table/JSON SQL console, module drill-down, and live <code>sp_matricular_usuario</code> lab.',
+          mod4Btn: "Open SQL lab",
+          pathTitle: "Your interactive learning path",
+          pathSub: "Check off each completed step; your progress is saved in your browser.",
+          chk0: "<strong>00.</strong> Understand the client-server architecture in the section above",
+          chk1: "<strong>01.</strong> Explore the pure HTML5 and CSS3 interactive guide",
+          chk2: "<strong>02.</strong> Try the Grid Playground and all 24 Bootstrap 5 components",
+          chk3: "<strong>03.</strong> Build a custom animated alert in the SweetAlert2 Playground",
+          chk4: "<strong>04.</strong> Run queries and inspect relations in the MySQL / MariaDB lab",
+          footerText: 'Built by <strong style="color: var(--ink)">Eduardo Parra Márquez</strong> · Web Technologies (MIT)',
+          apiOk: "Node.js API: Online",
+          apiErr: "Node.js API: Error",
+          dbOk: "MySQL / MariaDB: Connected",
+          dbPending: "MySQL / MariaDB: Pending",
+          dbOffline: "MySQL / MariaDB: Offline",
+          swalConnectedTitle: "Backend connected",
+          swalConnectedText: "JSON response received in {ms} ms.",
+          swalErrTitle: "Connection error",
+          swalDemoTitle: "SweetAlert2 active",
+          swalDemoText: "Open the full module to try the playground, animations, and 3-step wizard.",
+          swalDemoConfirm: "Got it",
+          routeDoneToast: "Learning path 100% complete. Great job.",
+          layers: [
+            {
+              title: "01 · Client (Browser)",
+              desc: "Renders semantic HTML5 markup, applies responsive CSS3 / Bootstrap 5 layout, and captures user interactions (clicks, forms, and filters).",
+              code: "fetch('/api/db/cursos').then(res => res.json());",
+              pct: "25%"
+            },
+            {
+              title: "02 · HTTP / JSON Protocol",
+              desc: "Requests travel as GET, POST, or DELETE to REST endpoints. The server responds with HTTP status codes (200, 201, 400, 409) and JSON payloads.",
+              code: 'POST /api/db/matricular\nContent-Type: application/json\n{ "id_usuario": 5, "id_curso": 2 }',
+              pct: "50%"
+            },
+            {
+              title: "03 · Node.js Backend",
+              desc: "Validates inputs, serves static assets from frontend/public, and manages a reusable connection pool via mysql2/promise and .env variables.",
+              code: "await pool.query('CALL sp_matricular_usuario(?, ?)', [idUsuario, idCurso]);",
+              pct: "75%"
+            },
+            {
+              title: "04 · MySQL / MariaDB Database",
+              desc: "Enforces referential integrity with primary/foreign keys, constraints, triggers, views (vw_resumen_cursos), and stored procedures.",
+              code: "SELECT titulo, total_matriculas, ingresos_aprobados\nFROM vw_resumen_cursos;",
+              pct: "100%"
+            }
+          ]
+        }
+      };
+
       const root = document.documentElement;
       const themeToggle = document.getElementById("theme-toggle");
       const themeIcon = document.getElementById("theme-icon");
       const themeText = document.getElementById("theme-text");
 
+      let currentLang = "es";
+      let currentLayer = 0;
+
       function applyTheme(theme) {
         root.setAttribute("data-theme", theme);
         localStorage.setItem("tw_theme", theme);
+        const dict = I18N[currentLang];
         if (theme === "dark") {
           themeIcon.className = "bi bi-sun-fill me-1";
-          themeText.textContent = "Claro";
+          themeText.textContent = dict.themeLight;
         } else {
           themeIcon.className = "bi bi-moon-stars-fill me-1";
-          themeText.textContent = "Oscuro";
+          themeText.textContent = dict.themeDark;
         }
       }
 
-      applyTheme(localStorage.getItem("tw_theme") || "light");
+      const nodes = document.querySelectorAll(".arch-node");
+      const flowFill = document.getElementById("flow-fill");
+      const layerTitle = document.getElementById("layer-title");
+      const layerDesc = document.getElementById("layer-desc");
+      const layerCode = document.getElementById("layer-code");
+
+      function selectLayer(idx) {
+        currentLayer = idx;
+        nodes.forEach((n, i) => n.classList.toggle("active", i === idx));
+        const info = I18N[currentLang].layers[idx];
+        layerTitle.textContent = info.title;
+        layerDesc.textContent = info.desc;
+        layerCode.textContent = info.code;
+        flowFill.style.width = info.pct;
+      }
+
+      function applyLang(lang, persist = true) {
+        currentLang = lang === "en" ? "en" : "es";
+        if (persist) localStorage.setItem("tw_lang", currentLang);
+        root.lang = currentLang;
+        const dict = I18N[currentLang];
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+          const active = btn.dataset.setLang === currentLang;
+          btn.className = `btn btn-sm ${active ? "btn-primary active" : "btn-outline-primary"}`;
+        });
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+        document.querySelectorAll("[data-html5-link]").forEach((a) => {
+          a.href = currentLang === "en" ? "/html5-seleccion-en.html" : "/html5-seleccion.html";
+        });
+
+        applyTheme(root.getAttribute("data-theme") || "light");
+        selectLayer(currentLayer);
+        checkBackend(false);
+        checkDb();
+      }
+
       themeToggle.addEventListener("click", () => {
         applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
+      document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.setLang, true));
+      });
 
-      // Scroll reveal
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -760,7 +830,6 @@
       );
       document.querySelectorAll(".reveal:not(.visible)").forEach((el) => observer.observe(el));
 
-      // Live Backend & DB Status
       const output = document.getElementById("output");
       const apiDot = document.getElementById("api-dot");
       const apiStatusText = document.getElementById("api-status-text");
@@ -769,110 +838,67 @@
       const dbStatusText = document.getElementById("db-status-text");
 
       async function checkBackend(showModal = false) {
+        const dict = I18N[currentLang];
         const start = performance.now();
         try {
-          const response = await fetch("/api/tecnologias");
+          const response = await fetch(`/api/tecnologias?lang=${currentLang}`);
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           const data = await response.json();
           const ms = Math.round(performance.now() - start);
           output.textContent = JSON.stringify(data, null, 2);
           apiDot.className = "status-dot ok";
-          apiStatusText.textContent = "API Node.js: Activa";
+          apiStatusText.textContent = dict.apiOk;
           apiLatency.textContent = `${ms} ms`;
           apiLatency.className = "badge text-bg-success";
 
           if (showModal) {
             Swal.fire({
               icon: "success",
-              title: "Backend conectado",
-              text: `Respuesta JSON recibida en ${ms} ms.`,
+              title: dict.swalConnectedTitle,
+              text: dict.swalConnectedText.replace("{ms}", ms),
               timer: 2200,
               showConfirmButton: false
             });
           }
         } catch (error) {
-          output.textContent = `Error al conectar con el backend: ${error.message}`;
+          output.textContent = error.message;
           apiDot.className = "status-dot err";
-          apiStatusText.textContent = "API Node.js: Error";
+          apiStatusText.textContent = dict.apiErr;
           apiLatency.textContent = "Offline";
           apiLatency.className = "badge text-bg-danger";
           if (showModal) {
-            Swal.fire({ icon: "error", title: "Error de conexión", text: error.message });
+            Swal.fire({ icon: "error", title: dict.swalErrTitle, text: error.message });
           }
         }
       }
 
       async function checkDb() {
+        const dict = I18N[currentLang];
         try {
           const res = await fetch("/api/db/health");
           if (res.ok) {
             dbDot.className = "status-dot ok";
-            dbStatusText.textContent = "MySQL / MariaDB: Conectada";
+            dbStatusText.textContent = dict.dbOk;
           } else {
             dbDot.className = "status-dot err";
-            dbStatusText.textContent = "MySQL / MariaDB: Pendiente";
+            dbStatusText.textContent = dict.dbPending;
           }
         } catch {
           dbDot.className = "status-dot err";
-          dbStatusText.textContent = "MySQL / MariaDB: Offline";
+          dbStatusText.textContent = dict.dbOffline;
         }
       }
-
-      checkBackend(false);
-      checkDb();
 
       document.getElementById("load-data").addEventListener("click", () => checkBackend(true));
       document.getElementById("demo-swal").addEventListener("click", () => {
+        const dict = I18N[currentLang];
         Swal.fire({
           icon: "info",
-          title: "SweetAlert2 activo",
-          text: "Abre el módulo completo para probar el playground, animaciones y wizard de 3 pasos.",
-          confirmButtonText: "Entendido"
+          title: dict.swalDemoTitle,
+          text: dict.swalDemoText,
+          confirmButtonText: dict.swalDemoConfirm
         });
       });
-
-      // Architecture Visualizer
-      const layers = [
-        {
-          title: "01 · Cliente (Navegador)",
-          desc: "Renderiza la estructura semántica HTML5, aplica diseño responsivo con CSS3 / Bootstrap 5 y captura eventos del usuario (clics, formularios y filtros).",
-          code: "fetch('/api/db/cursos').then(res => res.json());",
-          pct: "25%"
-        },
-        {
-          title: "02 · Protocolo HTTP / JSON",
-          desc: "Las peticiones viajan como GET, POST o DELETE hacia endpoints REST. El servidor responde con códigos de estado HTTP (200, 201, 400, 409) y datos en JSON.",
-          code: "POST /api/db/matricular\nContent-Type: application/json\n{ \"id_usuario\": 5, \"id_curso\": 2 }",
-          pct: "50%"
-        },
-        {
-          title: "03 · Backend Node.js",
-          desc: "Valida parámetros, sirve archivos estáticos desde frontend/public y administra un pool de conexiones reutilizable con mysql2/promise y variables .env.",
-          code: "await pool.query('CALL sp_matricular_usuario(?, ?)', [idUsuario, idCurso]);",
-          pct: "75%"
-        },
-        {
-          title: "04 · Base de datos MySQL / MariaDB",
-          desc: "Garantiza integridad referencial con llaves primarias/foráneas, constraints, triggers, vistas (vw_resumen_cursos) y procedimientos almacenados.",
-          code: "SELECT titulo, total_matriculas, ingresos_aprobados\nFROM vw_resumen_cursos;",
-          pct: "100%"
-        }
-      ];
-
-      const nodes = document.querySelectorAll(".arch-node");
-      const flowFill = document.getElementById("flow-fill");
-      const layerTitle = document.getElementById("layer-title");
-      const layerDesc = document.getElementById("layer-desc");
-      const layerCode = document.getElementById("layer-code");
-
-      function selectLayer(idx) {
-        nodes.forEach((n, i) => n.classList.toggle("active", i === idx));
-        const info = layers[idx];
-        layerTitle.textContent = info.title;
-        layerDesc.textContent = info.desc;
-        layerCode.textContent = info.code;
-        flowFill.style.width = info.pct;
-      }
 
       nodes.forEach((node) => {
         node.addEventListener("click", () => selectLayer(Number(node.dataset.layer)));
@@ -891,7 +917,7 @@
         selectLayer(step);
         flowTimer = setInterval(() => {
           step += 1;
-          if (step >= layers.length) {
+          if (step >= I18N[currentLang].layers.length) {
             clearInterval(flowTimer);
             return;
           }
@@ -899,7 +925,6 @@
         }, 950);
       });
 
-      // Interactive Checklist
       const STORAGE_KEY = "tw_study_progress_v1";
       const savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       const checkItems = document.querySelectorAll(".check-item");
@@ -927,7 +952,7 @@
             toast: true,
             position: "top-end",
             icon: "success",
-            title: "¡Ruta completa al 100%! Excelente trabajo.",
+            title: I18N[currentLang].routeDoneToast,
             showConfirmButton: false,
             timer: 3200,
             timerProgressBar: true
@@ -941,6 +966,31 @@
         cb.addEventListener("change", () => updateProgress(true));
       });
       updateProgress(false);
+
+      async function initLocale() {
+        const qLang = new URLSearchParams(window.location.search).get("lang");
+        if (qLang === "es" || qLang === "en") {
+          applyLang(qLang, true);
+          return;
+        }
+        const saved = localStorage.getItem("tw_lang");
+        if (saved === "es" || saved === "en") {
+          applyLang(saved, false);
+          return;
+        }
+        try {
+          const r = await fetch("/api/locale");
+          if (r.ok) {
+            const loc = await r.json();
+            applyLang(loc.lang === "en" ? "en" : "es", false);
+            return;
+          }
+        } catch {}
+        applyLang((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es", false);
+      }
+
+      applyTheme(localStorage.getItem("tw_theme") || "light");
+      initLocale();
     </script>
   </body>
 </html>

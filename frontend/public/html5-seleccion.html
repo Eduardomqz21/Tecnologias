@@ -157,6 +157,32 @@
         transform: translateY(-1px);
       }
 
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.1);
+        color: #cbd5e1;
+        font-size: 0.86rem;
+      }
+
+      .lang-switch strong {
+        color: #ffffff;
+      }
+
+      .lang-switch a {
+        color: #7dd3fc;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .lang-switch a:hover {
+        text-decoration: underline;
+      }
+
       #theme-checkbox {
         position: absolute;
         opacity: 0;
@@ -286,14 +312,17 @@
       }
 
       summary::after {
-        content: "▸";
+        content: "+";
         color: var(--accent);
-        font-size: 1.05rem;
-        transition: transform 0.25s ease;
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1;
+        transition: transform 0.2s ease;
       }
 
       details[open] > summary::after {
-        transform: rotate(90deg);
+        content: "-";
+        transform: scaleX(1.2);
       }
 
       pre {
@@ -513,7 +542,8 @@
           </p>
         </div>
         <div class="header-actions">
-          <a href="/" class="back-link">← Volver al inicio</a>
+          <a href="/?lang=es" class="back-link">&larr; Volver al inicio</a>
+          <span class="lang-switch" aria-label="Idioma"><strong>ES</strong> / <a href="/html5-seleccion-en.html">EN</a></span>
           <label class="theme-switch" for="theme-checkbox">
             <input type="checkbox" id="theme-checkbox" />
             <span>Tema oscuro (solo CSS)</span>

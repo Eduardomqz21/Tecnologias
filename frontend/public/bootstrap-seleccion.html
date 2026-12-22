@@ -25,43 +25,30 @@
         font-size: 0.84rem;
         overflow-x: auto;
       }
-
-      .component-card {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .component-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
-      }
-
-      .sticky-menu {
-        top: 5rem;
-      }
-
-      .playground-box {
-        transition: all 0.25s ease;
-      }
-
-      .nav-pills .nav-link.active {
-        font-weight: 600;
-      }
+      .component-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+      .component-card:hover { transform: translateY(-4px); box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important; }
+      .sticky-menu { top: 5rem; }
+      .playground-box { transition: all 0.25s ease; }
+      .nav-pills .nav-link.active { font-weight: 600; }
     </style>
   </head>
   <body data-bs-spy="scroll" data-bs-target="#bs-sidebar-nav" data-bs-smooth-scroll="true" tabindex="0">
-    <!-- Navbar 100% Bootstrap -->
     <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top shadow-sm">
       <div class="container">
-        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/" data-home-link="true">
           <i class="bi bi-bootstrap-fill text-primary fs-4"></i>
           <span>Bootstrap 5.3</span>
-          <span class="badge text-bg-primary rounded-pill fw-normal">Nativo</span>
+          <span class="badge text-bg-primary rounded-pill fw-normal" data-i18n="navBadge">Nativo</span>
         </a>
         <div class="d-flex align-items-center gap-2">
-          <a class="btn btn-sm btn-outline-secondary" href="/">
-            <i class="bi bi-arrow-left me-1"></i>Inicio
+          <a class="btn btn-sm btn-outline-secondary" href="/" data-home-link="true">
+            <i class="bi bi-arrow-left me-1"></i><span data-i18n="navHome">Inicio</span>
           </a>
-          <button class="btn btn-sm btn-outline-primary" id="btn-bs-theme" type="button" title="Cambiar data-bs-theme">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Language">
+            <button type="button" class="btn btn-primary active" data-set-lang="es">ES</button>
+            <button type="button" class="btn btn-outline-primary" data-set-lang="en">EN</button>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" id="btn-bs-theme" type="button" title="Toggle data-bs-theme">
             <i class="bi bi-moon-stars-fill me-1" id="theme-icon"></i>
             <span id="theme-label">Oscuro</span>
           </button>
@@ -70,105 +57,97 @@
     </nav>
 
     <main class="container py-4 py-md-5">
-      <!-- Hero Bootstrap -->
       <header class="p-4 p-md-5 mb-4 rounded-4 border bg-body-tertiary shadow-sm">
-        <span class="badge text-bg-success rounded-pill mb-2">Módulo 02 · 100% Bootstrap 5.3</span>
-        <h1 class="display-5 fw-bold mb-3">Bootstrap 5.3 completo: ejemplos, playground y código</h1>
-        <p class="lead text-body-secondary mb-4">
+        <span class="badge text-bg-success rounded-pill mb-2" data-i18n="heroBadge">Módulo 02 · 100% Bootstrap 5.3</span>
+        <h1 class="display-5 fw-bold mb-3" data-i18n="heroTitle">Bootstrap 5.3 completo: ejemplos, playground y código</h1>
+        <p class="lead text-body-secondary mb-4" data-i18n-html="heroLead">
           Esta página utiliza <strong>únicamente</strong> el ecosistema oficial de Bootstrap (CSS, JS, Icons y
           <code>data-bs-theme</code>), sin librerías de terceros. Incluso las alertas y avisos son Toasts y Modals nativos de Bootstrap.
         </p>
         <div class="d-flex flex-wrap gap-2">
           <button class="btn btn-primary" id="btn-alerta-guia" type="button">
-            <i class="bi bi-bell-fill me-1"></i>Lanzar Toast nativo
+            <i class="bi bi-bell-fill me-1"></i><span data-i18n="btnToast">Lanzar Toast nativo</span>
           </button>
           <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#demoModal" type="button">
-            <i class="bi bi-window me-1"></i>Abrir Modal
+            <i class="bi bi-window me-1"></i><span data-i18n="btnModal">Abrir Modal</span>
           </button>
           <button class="btn btn-outline-success" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas" type="button">
-            <i class="bi bi-layout-sidebar-reverse me-1"></i>Abrir Offcanvas
+            <i class="bi bi-layout-sidebar-reverse me-1"></i><span data-i18n="btnOffcanvas">Abrir Offcanvas</span>
           </button>
         </div>
       </header>
 
       <div class="row g-4">
-        <!-- Sticky Sidebar with Scrollspy -->
         <aside class="col-12 col-xl-3">
           <nav id="bs-sidebar-nav" class="card shadow-sm sticky-top sticky-menu">
             <div class="card-header fw-bold">
-              <i class="bi bi-list-ul me-1 text-primary"></i>Índice (Scrollspy)
+              <i class="bi bi-list-ul me-1 text-primary"></i><span data-i18n="idxTitle">Índice (Scrollspy)</span>
             </div>
             <div class="card-body p-2">
               <div class="nav nav-pills flex-column gap-1">
-                <a class="nav-link active" href="#setup">1. Getting started</a>
-                <a class="nav-link" href="#layout">2. Grid Playground</a>
-                <a class="nav-link" href="#loading">3. Estados de carga</a>
-                <a class="nav-link" href="#content">4. Content y tablas</a>
-                <a class="nav-link" href="#forms">5. Formularios</a>
-                <a class="nav-link" href="#components">6. 24 Componentes</a>
-                <a class="nav-link" href="#helpers">7. Helpers</a>
-                <a class="nav-link" href="#utilities">8. Utilities</a>
+                <a class="nav-link active" href="#setup" data-i18n="idx1">1. Getting started</a>
+                <a class="nav-link" href="#layout" data-i18n="idx2">2. Grid Playground</a>
+                <a class="nav-link" href="#loading" data-i18n="idx3">3. Estados de carga</a>
+                <a class="nav-link" href="#content" data-i18n="idx4">4. Content y tablas</a>
+                <a class="nav-link" href="#forms" data-i18n="idx5">5. Formularios</a>
+                <a class="nav-link" href="#components" data-i18n="idx6">6. 24 Componentes</a>
+                <a class="nav-link" href="#helpers" data-i18n="idx7">7. Helpers</a>
+                <a class="nav-link" href="#utilities" data-i18n="idx8">8. Utilities</a>
               </div>
             </div>
           </nav>
         </aside>
 
-        <!-- Main Content -->
         <section class="col-12 col-xl-9 d-flex flex-column gap-4">
           <article id="setup" class="card shadow-sm">
             <div class="card-body p-4">
-              <h2 class="h4 fw-bold mb-2">1) Getting started &amp; modo oscuro nativo</h2>
-              <p class="text-body-secondary">
+              <h2 class="h4 fw-bold mb-2" data-i18n="s1Title">1) Getting started y modo oscuro nativo</h2>
+              <p class="text-body-secondary" data-i18n-html="s1Desc">
                 Bootstrap 5.3 incluye soporte oficial de modo claro/oscuro mediante el atributo
                 <code>data-bs-theme="light"</code> o <code>data-bs-theme="dark"</code> en la etiqueta <code>&lt;html&gt;</code>.
-                ¡Pulsa el botón de tema arriba a la derecha para probarlo!
+                Pulsa el botón de tema arriba a la derecha para probarlo.
               </p>
-              <div class="position-relative">
-                <pre class="codebox"><code>&lt;html lang="es" data-bs-theme="light"&gt;
+              <pre class="codebox"><code>&lt;html lang="es" data-bs-theme="light"&gt;
 &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" /&gt;
-&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" /&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/dist/bootstrap-icons.min.css" rel="stylesheet" /&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
-              </div>
             </div>
           </article>
 
-          <!-- Interactive Grid Playground -->
           <article id="layout" class="card shadow-sm">
             <div class="card-body p-4">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h2 class="h4 fw-bold mb-0">2) Grid Playground interactivo</h2>
-                <span class="badge text-bg-info">En vivo</span>
+                <h2 class="h4 fw-bold mb-0" data-i18n="s2Title">2) Grid Playground interactivo</h2>
+                <span class="badge text-bg-info" data-i18n="liveBadge">En vivo</span>
               </div>
-              <p class="text-body-secondary">
-                Ajusta las clases del Grid de Bootstrap y observa cómo se reorganizan los bloques al instante:
-              </p>
+              <p class="text-body-secondary" data-i18n="s2Desc">Ajusta las clases del Grid de Bootstrap y observa cómo se reorganizan los bloques al instante:</p>
               <div class="row g-3 mb-3">
                 <div class="col-12 col-md-4">
-                  <label class="form-label small fw-semibold" for="pg-cols">Columnas (row-cols-*)</label>
+                  <label class="form-label small fw-semibold" for="pg-cols" data-i18n="pgColsLbl">Columnas (row-cols-*)</label>
                   <select id="pg-cols" class="form-select form-select-sm">
-                    <option value="row-cols-1">1 columna (row-cols-1)</option>
-                    <option value="row-cols-2">2 columnas (row-cols-2)</option>
-                    <option value="row-cols-3" selected>3 columnas (row-cols-3)</option>
-                    <option value="row-cols-4">4 columnas (row-cols-4)</option>
+                    <option value="row-cols-1">row-cols-1</option>
+                    <option value="row-cols-2">row-cols-2</option>
+                    <option value="row-cols-3" selected>row-cols-3</option>
+                    <option value="row-cols-4">row-cols-4</option>
                   </select>
                 </div>
                 <div class="col-12 col-md-4">
-                  <label class="form-label small fw-semibold" for="pg-gap">Espaciado (g-*)</label>
+                  <label class="form-label small fw-semibold" for="pg-gap" data-i18n="pgGapLbl">Espaciado (g-*)</label>
                   <select id="pg-gap" class="form-select form-select-sm">
-                    <option value="g-1">Compacto (g-1)</option>
-                    <option value="g-2">Pequeño (g-2)</option>
-                    <option value="g-3" selected>Medio (g-3)</option>
-                    <option value="g-4">Amplio (g-4)</option>
-                    <option value="g-5">Extra amplio (g-5)</option>
+                    <option value="g-1">g-1</option>
+                    <option value="g-2">g-2</option>
+                    <option value="g-3" selected>g-3</option>
+                    <option value="g-4">g-4</option>
+                    <option value="g-5">g-5</option>
                   </select>
                 </div>
                 <div class="col-12 col-md-4">
-                  <label class="form-label small fw-semibold" for="pg-justify">Alineación (justify-content-*)</label>
+                  <label class="form-label small fw-semibold" for="pg-justify" data-i18n="pgJustLbl">Alineación (justify-content-*)</label>
                   <select id="pg-justify" class="form-select form-select-sm">
-                    <option value="justify-content-start" selected>Inicio (start)</option>
-                    <option value="justify-content-center">Centro (center)</option>
-                    <option value="justify-content-end">Final (end)</option>
-                    <option value="justify-content-between">Separados (between)</option>
+                    <option value="justify-content-start" selected>justify-content-start</option>
+                    <option value="justify-content-center">justify-content-center</option>
+                    <option value="justify-content-end">justify-content-end</option>
+                    <option value="justify-content-between">justify-content-between</option>
                   </select>
                 </div>
               </div>
@@ -184,9 +163,9 @@
               </div>
 
               <div class="d-flex justify-content-between align-items-center mb-1">
-                <small class="fw-semibold text-body-secondary">Código generado:</small>
+                <small class="fw-semibold text-body-secondary" data-i18n="genCode">Código generado:</small>
                 <button class="btn btn-sm btn-outline-secondary" id="btn-copy-pg" type="button">
-                  <i class="bi bi-clipboard me-1"></i>Copiar HTML
+                  <i class="bi bi-clipboard me-1"></i><span data-i18n="btnCopyHtml">Copiar HTML</span>
                 </button>
               </div>
               <pre class="codebox"><code id="pg-code">&lt;div class="row row-cols-3 g-3 justify-content-start"&gt;
@@ -195,16 +174,13 @@
             </div>
           </article>
 
-          <!-- Loading states -->
           <article id="loading" class="card shadow-sm">
             <div class="card-body p-4">
-              <h2 class="h4 fw-bold mb-2">3) Estados de carga y animaciones nativas BS5</h2>
-              <p class="text-body-secondary">
-                Bootstrap incluye barras rayadas animadas, spinners y esqueletos de carga (<code>placeholder-glow</code>) listos para usar.
-              </p>
+              <h2 class="h4 fw-bold mb-2" data-i18n="s3Title">3) Estados de carga y animaciones nativas BS5</h2>
+              <p class="text-body-secondary" data-i18n-html="s3Desc">Bootstrap incluye barras rayadas animadas, spinners y esqueletos de carga (<code>placeholder-glow</code>) listos para usar.</p>
               <div class="row g-3 align-items-center">
                 <div class="col-12 col-md-6">
-                  <div class="progress mb-2" style="height: 1.4rem" role="progressbar" aria-label="Progreso animado">
+                  <div class="progress mb-2" style="height: 1.4rem" role="progressbar" aria-label="Animated progress">
                     <div id="animated-progress-bar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 65%">65%</div>
                   </div>
                   <div class="btn-group btn-group-sm" role="group">
@@ -215,8 +191,8 @@
                 </div>
                 <div class="col-12 col-md-6">
                   <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
-                    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
-                    <div class="spinner-grow text-success" role="status"><span class="visually-hidden">Cargando...</span></div>
+                    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+                    <div class="spinner-grow text-success" role="status"><span class="visually-hidden">Loading...</span></div>
                     <div class="spinner-border spinner-border-sm text-warning" role="status"></div>
                     <div class="spinner-grow spinner-grow-sm text-danger" role="status"></div>
                   </div>
@@ -232,27 +208,27 @@
 
           <article id="content" class="card shadow-sm">
             <div class="card-body p-4">
-              <h2 class="h4 fw-bold mb-2">4) Content y tablas responsivas</h2>
-              <p class="text-body-secondary">Tipografía, utilidades de contraste y tablas adaptables a pantallas pequeñas.</p>
+              <h2 class="h4 fw-bold mb-2" data-i18n="s4Title">4) Content y tablas responsivas</h2>
+              <p class="text-body-secondary" data-i18n="s4Desc">Tipografía, utilidades de contraste y tablas adaptables a pantallas pequeñas.</p>
               <div class="table-responsive">
                 <table class="table table-striped table-hover align-middle mb-3">
                   <thead>
                     <tr>
-                      <th>Área</th>
-                      <th>Clases clave</th>
-                      <th>Beneficio</th>
+                      <th data-i18n="tblArea">Área</th>
+                      <th data-i18n="tblClasses">Clases clave</th>
+                      <th data-i18n="tblBenefit">Beneficio</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>Tipografía</td>
+                      <td data-i18n="tblType">Tipografía</td>
                       <td><code>display-*</code>, <code>lead</code>, <code>fw-*</code></td>
-                      <td>Jerarquía editorial inmediata</td>
+                      <td data-i18n="tblTypeBen">Jerarquía editorial inmediata</td>
                     </tr>
                     <tr>
-                      <td>Tablas</td>
+                      <td data-i18n="tblTables">Tablas</td>
                       <td><code>table-striped</code>, <code>table-hover</code>, <code>table-responsive</code></td>
-                      <td>Lectura cómoda en móvil y escritorio</td>
+                      <td data-i18n="tblTablesBen">Lectura cómoda en móvil y escritorio</td>
                     </tr>
                   </tbody>
                 </table>
@@ -265,75 +241,65 @@
 
           <article id="forms" class="card shadow-sm">
             <div class="card-body p-4">
-              <h2 class="h4 fw-bold mb-2">5) Formularios y validación visual BS5</h2>
-              <p class="text-body-secondary">
-                Validación en vivo con <code>is-valid</code>, <code>is-invalid</code> y retroalimentación nativa con Alert y Toast de Bootstrap.
-              </p>
+              <h2 class="h4 fw-bold mb-2" data-i18n="s5Title">5) Formularios y validación visual BS5</h2>
+              <p class="text-body-secondary" data-i18n-html="s5Desc">Validación en vivo con <code>is-valid</code>, <code>is-invalid</code> y retroalimentación nativa con Alert y Toast de Bootstrap.</p>
               <div id="form-feedback-alert" class="alert d-none" role="alert"></div>
               <form id="demo-form" class="row g-3 needs-validation" novalidate>
                 <div class="col-md-6">
-                  <label for="nombre" class="form-label">Nombre</label>
-                  <input id="nombre" class="form-control" required minlength="3" placeholder="Ej. Ana López" />
-                  <div class="valid-feedback">Nombre válido.</div>
-                  <div class="invalid-feedback">Escribe al menos 3 caracteres.</div>
+                  <label for="nombre" class="form-label" data-i18n="fName">Nombre</label>
+                  <input id="nombre" class="form-control" required minlength="3" placeholder="Ana López" />
+                  <div class="valid-feedback" data-i18n="fNameOk">Nombre válido.</div>
+                  <div class="invalid-feedback" data-i18n="fNameErr">Escribe al menos 3 caracteres.</div>
                 </div>
                 <div class="col-md-6">
-                  <label for="correo" class="form-label">Correo</label>
+                  <label for="correo" class="form-label" data-i18n="fEmail">Correo</label>
                   <input id="correo" type="email" class="form-control" required placeholder="ana@correo.com" />
-                  <div class="valid-feedback">Correo válido.</div>
-                  <div class="invalid-feedback">Ingresa un correo válido.</div>
+                  <div class="valid-feedback" data-i18n="fEmailOk">Correo válido.</div>
+                  <div class="invalid-feedback" data-i18n="fEmailErr">Ingresa un correo válido.</div>
                 </div>
                 <div class="col-12">
-                  <label for="tema" class="form-label">Tema</label>
+                  <label for="tema" class="form-label" data-i18n="fTopic">Tema</label>
                   <select id="tema" class="form-select" required>
-                    <option value="">Selecciona un tema</option>
-                    <option>Grid</option>
-                    <option>Formularios</option>
-                    <option>Components</option>
+                    <option value="" data-i18n="fTopicPlaceholder">Selecciona un tema</option>
+                    <option value="Grid">Grid</option>
+                    <option value="Formularios" data-i18n="fOptForms">Formularios</option>
+                    <option value="Components">Components</option>
                   </select>
-                  <div class="invalid-feedback">Debes elegir una opción.</div>
+                  <div class="invalid-feedback" data-i18n="fTopicErr">Debes elegir una opción.</div>
                 </div>
                 <div class="col-12">
-                  <div id="tema-info" class="alert alert-secondary mb-0" role="status">
-                    Selecciona un tema para ver una explicación corta de para qué sirve.
-                  </div>
+                  <div id="tema-info" class="alert alert-secondary mb-0" role="status"></div>
                 </div>
                 <div class="col-12 d-flex flex-wrap gap-2">
                   <button class="btn btn-success" type="submit">
-                    <i class="bi bi-check2-circle me-1"></i>Validar y enviar
+                    <i class="bi bi-check2-circle me-1"></i><span data-i18n="fSubmit">Validar y enviar</span>
                   </button>
                   <button class="btn btn-outline-secondary" type="reset">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i>Resetear
+                    <i class="bi bi-arrow-counterclockwise me-1"></i><span data-i18n="fReset">Resetear</span>
                   </button>
                 </div>
               </form>
             </div>
           </article>
 
-          <!-- Components Catalog with Search & Filter -->
           <article id="components" class="card shadow-sm">
             <div class="card-body p-4">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
-                  <h2 class="h4 fw-bold mb-0">6) Todos los componentes de Bootstrap 5 (24)</h2>
-                  <small class="text-body-secondary">Busca, filtra por categoría y copia el código con un clic.</small>
+                  <h2 class="h4 fw-bold mb-0" data-i18n="s6Title">6) Todos los componentes de Bootstrap 5 (24)</h2>
+                  <small class="text-body-secondary" data-i18n="s6Sub">Busca, filtra por categoría y copia el código con un clic.</small>
                 </div>
-                <span class="badge text-bg-primary" id="comp-count">24 mostrados</span>
+                <span class="badge text-bg-primary" id="comp-count">24</span>
               </div>
 
               <div class="row g-2 mb-3">
                 <div class="col-12 col-md-6">
                   <div class="input-group input-group-sm">
                     <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    <input type="search" id="comp-search" class="form-control" placeholder="Buscar componente (ej. modal, toast, badge)..." />
+                    <input type="search" id="comp-search" class="form-control" placeholder="Buscar componente..." />
                   </div>
                 </div>
-                <div class="col-12 col-md-6 d-flex flex-wrap gap-1 justify-content-md-end" id="comp-filters">
-                  <button class="btn btn-sm btn-primary active" data-cat="Todos" type="button">Todos</button>
-                  <button class="btn btn-sm btn-outline-primary" data-cat="Navegación" type="button">Navegación</button>
-                  <button class="btn btn-sm btn-outline-primary" data-cat="Feedback" type="button">Feedback</button>
-                  <button class="btn btn-sm btn-outline-primary" data-cat="Interfaz" type="button">Interfaz</button>
-                </div>
+                <div class="col-12 col-md-6 d-flex flex-wrap gap-1 justify-content-md-end" id="comp-filters"></div>
               </div>
 
               <div id="components-grid" class="row g-3"></div>
@@ -342,10 +308,8 @@
 
           <article id="helpers" class="card shadow-sm">
             <div class="card-body p-4">
-              <h2 class="h4 fw-bold mb-2">7) Helpers</h2>
-              <p class="text-body-secondary">
-                Resuelven casos comunes sin CSS extra: <code>ratio</code>, <code>position-*</code>, <code>visually-hidden</code>, <code>stretched-link</code>.
-              </p>
+              <h2 class="h4 fw-bold mb-2" data-i18n="s7Title">7) Helpers</h2>
+              <p class="text-body-secondary" data-i18n-html="s7Desc">Resuelven casos comunes sin CSS extra: <code>ratio</code>, <code>position-*</code>, <code>visually-hidden</code>, <code>stretched-link</code>.</p>
               <pre class="codebox"><code>&lt;div class="ratio ratio-16x9"&gt;
   &lt;iframe src="..." title="video"&gt;&lt;/iframe&gt;
 &lt;/div&gt;</code></pre>
@@ -354,17 +318,15 @@
 
           <article id="utilities" class="card shadow-sm">
             <div class="card-body p-4">
-              <h2 class="h4 fw-bold mb-2">8) Utilities</h2>
-              <p class="text-body-secondary">
-                Espaciado, flexbox, tipografía, bordes, sombras y colores adaptativos para armar interfaces en minutos.
-              </p>
+              <h2 class="h4 fw-bold mb-2" data-i18n="s8Title">8) Utilities</h2>
+              <p class="text-body-secondary" data-i18n="s8Desc">Espaciado, flexbox, tipografía, bordes, sombras y colores adaptativos para armar interfaces en minutos.</p>
               <div class="d-flex justify-content-between align-items-center p-3 rounded-3 shadow-sm border bg-body-tertiary mb-3">
-                <span class="fw-semibold"><i class="bi bi-stars text-warning me-1"></i>Card compacta con puras utilidades BS5</span>
-                <span class="badge text-bg-success rounded-pill">Activa</span>
+                <span class="fw-semibold"><i class="bi bi-stars text-warning me-1"></i><span data-i18n="utilCard">Card compacta con puras utilidades BS5</span></span>
+                <span class="badge text-bg-success rounded-pill" data-i18n="utilBadge">Activa</span>
               </div>
               <pre class="codebox"><code>&lt;div class="d-flex justify-content-between align-items-center p-3 rounded-3 shadow-sm border"&gt;
-  &lt;span class="fw-semibold"&gt;Card compacta&lt;/span&gt;
-  &lt;span class="badge text-bg-success rounded-pill"&gt;Activa&lt;/span&gt;
+  &lt;span class="fw-semibold"&gt;Card&lt;/span&gt;
+  &lt;span class="badge text-bg-success rounded-pill"&gt;Active&lt;/span&gt;
 &lt;/div&gt;</code></pre>
             </div>
           </article>
@@ -372,56 +334,48 @@
       </div>
     </main>
 
-    <!-- Offcanvas nativo -->
     <div class="offcanvas offcanvas-end" tabindex="-1" id="demoOffcanvas" aria-labelledby="demoOffcanvasLabel">
       <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="demoOffcanvasLabel">Offcanvas nativo de Bootstrap</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+        <h5 class="offcanvas-title" id="demoOffcanvasLabel" data-i18n="ocTitle">Offcanvas nativo de Bootstrap</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
       </div>
       <div class="offcanvas-body">
-        <p>Panel lateral responsivo ideal para menús móviles o filtros avanzados.</p>
+        <p data-i18n="ocDesc">Panel lateral responsivo ideal para menús móviles o filtros avanzados.</p>
         <div class="list-group">
           <a href="#layout" class="list-group-item list-group-item-action" data-bs-dismiss="offcanvas">Grid Playground</a>
-          <a href="#forms" class="list-group-item list-group-item-action" data-bs-dismiss="offcanvas">Formularios</a>
-          <a href="#components" class="list-group-item list-group-item-action" data-bs-dismiss="offcanvas">24 Componentes</a>
+          <a href="#forms" class="list-group-item list-group-item-action" data-bs-dismiss="offcanvas" data-i18n="ocForms">Formularios</a>
+          <a href="#components" class="list-group-item list-group-item-action" data-bs-dismiss="offcanvas" data-i18n="ocComps">24 Componentes</a>
         </div>
       </div>
     </div>
 
-    <!-- Modal nativo -->
     <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Modal de Bootstrap 5</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            <h5 class="modal-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i><span data-i18n="modTitle">Modal de Bootstrap 5</span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-          <div class="modal-body">
-            Este diálogo es 100% nativo de Bootstrap 5, sin SweetAlert2 ni librerías extra.
-          </div>
+          <div class="modal-body" data-i18n="modBody">Este diálogo es 100% nativo de Bootstrap 5, sin SweetAlert2 ni librerías extra.</div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="modClose">Cerrar</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Toast nativo -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
       <div id="demoToast" class="toast align-items-center border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
         <div class="d-flex">
-          <div class="toast-body d-flex align-items-center gap-2" id="demoToastBody">
-            <i class="bi bi-check-circle-fill text-success fs-5"></i>
-            <span>Toast de Bootstrap mostrado correctamente.</span>
-          </div>
-          <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+          <div class="toast-body d-flex align-items-center gap-2" id="demoToastBody"></div>
+          <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
       </div>
     </div>
 
     <footer class="border-top bg-body-tertiary py-4 mt-5">
       <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
-        <span class="text-body-secondary">Catálogo 100% <strong>Bootstrap 5.3</strong> · <strong>Eduardo Parra Márquez</strong></span>
+        <span class="text-body-secondary" data-i18n-html="footerText">Catálogo 100% <strong>Bootstrap 5.3</strong> · <strong>Eduardo Parra Márquez</strong></span>
         <div class="d-flex flex-wrap justify-content-center gap-3">
           <a class="text-decoration-none" href="https://github.com/Eduardomqz21" target="_blank" rel="noopener noreferrer"><i class="bi bi-github me-1"></i>@Eduardomqz21</a>
           <a class="text-decoration-none" href="https://www.lalolab.dev" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe2 me-1"></i>lalolab.dev</a>
@@ -437,6 +391,219 @@
       crossorigin="anonymous"
     ></script>
     <script>
+      const I18N = {
+        es: {
+          pageTitle: "Catálogo Interactivo de Bootstrap 5.3",
+          navBadge: "Nativo",
+          navHome: "Inicio",
+          themeDark: "Oscuro",
+          themeLight: "Claro",
+          heroBadge: "Módulo 02 · 100% Bootstrap 5.3",
+          heroTitle: "Bootstrap 5.3 completo: ejemplos, playground y código",
+          heroLead: 'Esta página utiliza <strong>únicamente</strong> el ecosistema oficial de Bootstrap (CSS, JS, Icons y <code>data-bs-theme</code>), sin librerías de terceros. Incluso las alertas y avisos son Toasts y Modals nativos de Bootstrap.',
+          btnToast: "Lanzar Toast nativo",
+          btnModal: "Abrir Modal",
+          btnOffcanvas: "Abrir Offcanvas",
+          idxTitle: "Índice (Scrollspy)",
+          idx1: "1. Getting started",
+          idx2: "2. Grid Playground",
+          idx3: "3. Estados de carga",
+          idx4: "4. Content y tablas",
+          idx5: "5. Formularios",
+          idx6: "6. 24 Componentes",
+          idx7: "7. Helpers",
+          idx8: "8. Utilities",
+          s1Title: "1) Getting started y modo oscuro nativo",
+          s1Desc: 'Bootstrap 5.3 incluye soporte oficial de modo claro/oscuro mediante el atributo <code>data-bs-theme="light"</code> o <code>data-bs-theme="dark"</code> en la etiqueta <code>&lt;html&gt;</code>. Pulsa el botón de tema arriba a la derecha para probarlo.',
+          s2Title: "2) Grid Playground interactivo",
+          liveBadge: "En vivo",
+          s2Desc: "Ajusta las clases del Grid de Bootstrap y observa cómo se reorganizan los bloques al instante:",
+          pgColsLbl: "Columnas (row-cols-*)",
+          pgGapLbl: "Espaciado (g-*)",
+          pgJustLbl: "Alineación (justify-content-*)",
+          genCode: "Código generado:",
+          btnCopyHtml: "Copiar HTML",
+          s3Title: "3) Estados de carga y animaciones nativas BS5",
+          s3Desc: 'Bootstrap incluye barras rayadas animadas, spinners y esqueletos de carga (<code>placeholder-glow</code>) listos para usar.',
+          s4Title: "4) Content y tablas responsivas",
+          s4Desc: "Tipografía, utilidades de contraste y tablas adaptables a pantallas pequeñas.",
+          tblArea: "Área",
+          tblClasses: "Clases clave",
+          tblBenefit: "Beneficio",
+          tblType: "Tipografía",
+          tblTypeBen: "Jerarquía editorial inmediata",
+          tblTables: "Tablas",
+          tblTablesBen: "Lectura cómoda en móvil y escritorio",
+          s5Title: "5) Formularios y validación visual BS5",
+          s5Desc: 'Validación en vivo con <code>is-valid</code>, <code>is-invalid</code> y retroalimentación nativa con Alert y Toast de Bootstrap.',
+          fName: "Nombre",
+          fNameOk: "Nombre válido.",
+          fNameErr: "Escribe al menos 3 caracteres.",
+          fEmail: "Correo",
+          fEmailOk: "Correo válido.",
+          fEmailErr: "Ingresa un correo válido.",
+          fTopic: "Tema",
+          fTopicPlaceholder: "Selecciona un tema",
+          fOptForms: "Formularios",
+          fTopicErr: "Debes elegir una opción.",
+          fSubmit: "Validar y enviar",
+          fReset: "Resetear",
+          temaEmpty: "Selecciona un tema para ver una explicación corta de para qué sirve.",
+          temaGrid: "Grid organiza el contenido en filas y columnas responsivas sin escribir media queries.",
+          temaForms: "Formularios ofrece campos estilizados y estados de validación visual claros.",
+          temaComps: "Components reúne tarjetas, alertas, modales y menús listos para usar.",
+          formInvalidAlert: "Revisa los campos marcados en rojo antes de continuar.",
+          formInvalidToast: "Formulario incompleto. Revisa los campos.",
+          formValidAlert: "Formulario válido. Validación 100% nativa de Bootstrap.",
+          formValidToast: "Formulario enviado correctamente.",
+          s6Title: "6) Todos los componentes de Bootstrap 5 (24)",
+          s6Sub: "Busca, filtra por categoría y copia el código con un clic.",
+          searchPlaceholder: "Buscar componente (ej. modal, toast, badge)...",
+          shownSuffix: "mostrados",
+          noResults: "No se encontraron componentes con ese filtro.",
+          copyBtn: "Copiar",
+          copiedToast: 'Código de "{name}" copiado.',
+          copiedPgToast: "HTML del Grid copiado al portapapeles.",
+          toastBtnMsg: "Toast nativo de Bootstrap 5.3 activo.",
+          toastCardMsg: "Toast nativo de Bootstrap disparado desde la tarjeta.",
+          cats: { all: "Todos", nav: "Navegación", feedback: "Feedback", ui: "Interfaz" },
+          s7Title: "7) Helpers",
+          s7Desc: 'Resuelven casos comunes sin CSS extra: <code>ratio</code>, <code>position-*</code>, <code>visually-hidden</code>, <code>stretched-link</code>.',
+          s8Title: "8) Utilities",
+          s8Desc: "Espaciado, flexbox, tipografía, bordes, sombras y colores adaptativos para armar interfaces en minutos.",
+          utilCard: "Card compacta con puras utilidades BS5",
+          utilBadge: "Activa",
+          ocTitle: "Offcanvas nativo de Bootstrap",
+          ocDesc: "Panel lateral responsivo ideal para menús móviles o filtros avanzados.",
+          ocForms: "Formularios",
+          ocComps: "24 Componentes",
+          modTitle: "Modal de Bootstrap 5",
+          modBody: "Este diálogo es 100% nativo de Bootstrap 5, sin librerías de terceros.",
+          modClose: "Cerrar",
+          footerText: 'Catálogo 100% <strong>Bootstrap 5.3</strong> · <strong>Eduardo Parra Márquez</strong>'
+        },
+        en: {
+          pageTitle: "Interactive Bootstrap 5.3 Catalog",
+          navBadge: "Native",
+          navHome: "Home",
+          themeDark: "Dark",
+          themeLight: "Light",
+          heroBadge: "Module 02 · 100% Bootstrap 5.3",
+          heroTitle: "Complete Bootstrap 5.3: examples, playground & code",
+          heroLead: 'This page uses <strong>only</strong> the official Bootstrap ecosystem (CSS, JS, Icons, and <code>data-bs-theme</code>), with zero third-party libraries. Even notifications and dialogs are native Bootstrap Toasts and Modals.',
+          btnToast: "Trigger native Toast",
+          btnModal: "Open Modal",
+          btnOffcanvas: "Open Offcanvas",
+          idxTitle: "Index (Scrollspy)",
+          idx1: "1. Getting started",
+          idx2: "2. Grid Playground",
+          idx3: "3. Loading states",
+          idx4: "4. Content & tables",
+          idx5: "5. Forms",
+          idx6: "6. 24 Components",
+          idx7: "7. Helpers",
+          idx8: "8. Utilities",
+          s1Title: "1) Getting started & native dark mode",
+          s1Desc: 'Bootstrap 5.3 includes built-in light/dark mode support via <code>data-bs-theme="light"</code> or <code>data-bs-theme="dark"</code> on the <code>&lt;html&gt;</code> tag. Click the theme button in the top-right corner to try it.',
+          s2Title: "2) Interactive Grid Playground",
+          liveBadge: "Live",
+          s2Desc: "Adjust Bootstrap Grid classes and watch the blocks reflow instantly:",
+          pgColsLbl: "Columns (row-cols-*)",
+          pgGapLbl: "Spacing (g-*)",
+          pgJustLbl: "Alignment (justify-content-*)",
+          genCode: "Generated code:",
+          btnCopyHtml: "Copy HTML",
+          s3Title: "3) Native BS5 loading states & animations",
+          s3Desc: 'Bootstrap provides striped animated progress bars, spinners, and skeleton loaders (<code>placeholder-glow</code>) out of the box.',
+          s4Title: "4) Content & responsive tables",
+          s4Desc: "Typography, contrast utilities, and tables that adapt smoothly to small screens.",
+          tblArea: "Area",
+          tblClasses: "Key classes",
+          tblBenefit: "Benefit",
+          tblType: "Typography",
+          tblTypeBen: "Instant editorial hierarchy",
+          tblTables: "Tables",
+          tblTablesBen: "Comfortable reading on mobile and desktop",
+          s5Title: "5) Forms & visual BS5 validation",
+          s5Desc: 'Live validation with <code>is-valid</code>, <code>is-invalid</code>, and native Bootstrap Alert and Toast feedback.',
+          fName: "Name",
+          fNameOk: "Valid name.",
+          fNameErr: "Enter at least 3 characters.",
+          fEmail: "Email",
+          fEmailOk: "Valid email.",
+          fEmailErr: "Enter a valid email address.",
+          fTopic: "Topic",
+          fTopicPlaceholder: "Select a topic",
+          fOptForms: "Forms",
+          fTopicErr: "Please choose an option.",
+          fSubmit: "Validate & submit",
+          fReset: "Reset",
+          temaEmpty: "Select a topic to read a brief explanation of what it does.",
+          temaGrid: "Grid organizes content into responsive rows and columns without writing media queries.",
+          temaForms: "Forms delivers styled inputs and clear visual validation states.",
+          temaComps: "Components bundles cards, alerts, modals, and menus ready to ship.",
+          formInvalidAlert: "Please review the fields highlighted in red before continuing.",
+          formInvalidToast: "Incomplete form. Check the highlighted fields.",
+          formValidAlert: "Valid form. 100% native Bootstrap validation.",
+          formValidToast: "Form submitted successfully.",
+          s6Title: "6) All Bootstrap 5 components (24)",
+          s6Sub: "Search, filter by category, and copy code in one click.",
+          searchPlaceholder: "Search component (e.g. modal, toast, badge)...",
+          shownSuffix: "shown",
+          noResults: "No components match that filter.",
+          copyBtn: "Copy",
+          copiedToast: 'Code for "{name}" copied.',
+          copiedPgToast: "Grid HTML copied to clipboard.",
+          toastBtnMsg: "Native Bootstrap 5.3 Toast active.",
+          toastCardMsg: "Native Bootstrap Toast triggered from card.",
+          cats: { all: "All", nav: "Navigation", feedback: "Feedback", ui: "Interface" },
+          s7Title: "7) Helpers",
+          s7Desc: 'Solve everyday needs with zero extra CSS: <code>ratio</code>, <code>position-*</code>, <code>visually-hidden</code>, <code>stretched-link</code>.',
+          s8Title: "8) Utilities",
+          s8Desc: "Spacing, flexbox, typography, borders, shadows, and adaptive colors to compose layouts in minutes.",
+          utilCard: "Compact card using pure BS5 utilities",
+          utilBadge: "Active",
+          ocTitle: "Native Bootstrap Offcanvas",
+          ocDesc: "Responsive side drawer ideal for mobile menus or advanced filters.",
+          ocForms: "Forms",
+          ocComps: "24 Components",
+          modTitle: "Bootstrap 5 Modal",
+          modBody: "This dialog is 100% native Bootstrap 5, with zero third-party libraries.",
+          modClose: "Close",
+          footerText: '100% <strong>Bootstrap 5.3</strong> catalog · <strong>Eduardo Parra Márquez</strong>'
+        }
+      };
+
+      const componentCatalog = [
+        { name: "Accordion", catKey: "ui", es: "Bloques desplegables para FAQs o secciones largas.", en: "Collapsible panels for FAQs or long sections.", preview: '<div class="accordion" id="a1"><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button py-2" type="button" data-bs-toggle="collapse" data-bs-target="#c1">Item</button></h2><div id="c1" class="accordion-collapse collapse show" data-bs-parent="#a1"><div class="accordion-body py-2">Content</div></div></div></div>', code: '<div class="accordion">...</div>' },
+        { name: "Alerts", catKey: "feedback", es: "Mensajes de estado en contexto.", en: "Contextual status feedback banners.", preview: '<div class="alert alert-success py-2 mb-0" role="alert">OK</div>', code: '<div class="alert alert-success" role="alert">...</div>' },
+        { name: "Badge", catKey: "feedback", es: "Etiquetas compactas para contadores/estado.", en: "Compact labels for counts and statuses.", preview: '<span class="badge text-bg-primary me-1">New</span><span class="badge rounded-pill text-bg-success">Live</span>', code: '<span class="badge text-bg-primary">New</span>' },
+        { name: "Breadcrumb", catKey: "nav", es: "Ruta de navegación jerárquica.", en: "Hierarchical navigation trail.", preview: '<nav><ol class="breadcrumb mb-0"><li class="breadcrumb-item">Home</li><li class="breadcrumb-item active">Bootstrap</li></ol></nav>', code: '<ol class="breadcrumb">...</ol>' },
+        { name: "Buttons", catKey: "ui", es: "Acciones principales y secundarias.", en: "Primary and secondary action buttons.", preview: '<button class="btn btn-primary btn-sm me-1">Primary</button><button class="btn btn-outline-secondary btn-sm">Secondary</button>', code: '<button class="btn btn-primary">...</button>' },
+        { name: "Button group", catKey: "ui", es: "Agrupa acciones relacionadas.", en: "Groups related actions together.", preview: '<div class="btn-group" role="group"><button class="btn btn-outline-primary btn-sm">L</button><button class="btn btn-outline-primary btn-sm">C</button><button class="btn btn-outline-primary btn-sm">R</button></div>', code: '<div class="btn-group">...</div>' },
+        { name: "Card", catKey: "ui", es: "Contenedor flexible para contenido modular.", en: "Flexible container for modular content.", preview: '<div class="card"><div class="card-body py-2"><h5 class="card-title h6 mb-1">Card</h5><p class="card-text small mb-0">Short body.</p></div></div>', code: '<div class="card"><div class="card-body">...</div></div>' },
+        { name: "Carousel", catKey: "ui", es: "Slider para banners o galerías.", en: "Slideshow for banners or galleries.", preview: '<div id="carDemo" class="carousel slide"><div class="carousel-inner"><div class="carousel-item active"><div class="p-3 bg-info-subtle rounded text-center">Slide 1</div></div><div class="carousel-item"><div class="p-3 bg-warning-subtle rounded text-center">Slide 2</div></div></div><button class="carousel-control-prev" type="button" data-bs-target="#carDemo" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button><button class="carousel-control-next" type="button" data-bs-target="#carDemo" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button></div>', code: '<div class="carousel slide">...</div>' },
+        { name: "Close button", catKey: "ui", es: "Botón universal para cerrar elementos.", en: "Universal dismiss button.", preview: '<button class="btn-close" aria-label="Close"></button>', code: '<button class="btn-close"></button>' },
+        { name: "Collapse", catKey: "ui", es: "Muestra/oculta contenido sin recargar.", en: "Toggle content visibility smoothly.", preview: '<p class="mb-1"><button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#colx">Toggle</button></p><div class="collapse" id="colx"><div class="card card-body py-2">Hidden content.</div></div>', code: '<button data-bs-toggle="collapse" data-bs-target="#id">...</button>' },
+        { name: "Dropdown", catKey: "nav", es: "Menús contextuales.", en: "Contextual toggle menus.", preview: '<div class="dropdown"><button class="btn btn-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">Menu</button><ul class="dropdown-menu"><li><a class="dropdown-item" href="#components">Action</a></li></ul></div>', code: '<div class="dropdown">...</div>' },
+        { name: "List group", catKey: "ui", es: "Listas estilizadas de ítems.", en: "Styled vertical lists of items.", preview: '<ul class="list-group list-group-flush"><li class="list-group-item py-1">Item 1</li><li class="list-group-item py-1">Item 2</li></ul>', code: '<ul class="list-group">...</ul>' },
+        { name: "Modal", catKey: "feedback", es: "Diálogos nativos para acciones importantes.", en: "Native dialogs for focused actions.", preview: '<button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#demoModal">Modal</button>', code: '<button data-bs-toggle="modal" data-bs-target="#demoModal">...</button>' },
+        { name: "Navs and tabs", catKey: "nav", es: "Navegación entre bloques de contenido.", en: "Navigation tabs across content sections.", preview: '<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" href="#components">Active</a></li><li class="nav-item"><a class="nav-link" href="#components">Other</a></li></ul>', code: '<ul class="nav nav-tabs">...</ul>' },
+        { name: "Navbar", catKey: "nav", es: "Cabecera de navegación responsive.", en: "Responsive top navigation bar.", preview: '<nav class="navbar bg-body-secondary rounded px-2"><span class="navbar-brand mb-0 h6">Brand</span></nav>', code: '<nav class="navbar navbar-expand-lg">...</nav>' },
+        { name: "Offcanvas", catKey: "nav", es: "Panel lateral para menú/filtros.", en: "Side drawer for menus or filters.", preview: '<button class="btn btn-sm btn-outline-success" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">Offcanvas</button>', code: '<button data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">...</button>' },
+        { name: "Pagination", catKey: "nav", es: "Paginación de listados.", en: "Pagination controls for lists.", preview: '<nav><ul class="pagination pagination-sm mb-0"><li class="page-item"><a class="page-link" href="#components">1</a></li><li class="page-item active"><a class="page-link" href="#components">2</a></li></ul></nav>', code: '<ul class="pagination">...</ul>' },
+        { name: "Placeholders", catKey: "feedback", es: "Skeleton animado de carga.", en: "Animated loading skeleton blocks.", preview: '<span class="placeholder-glow d-block"><span class="placeholder col-6"></span> <span class="placeholder col-4 bg-success"></span></span>', code: '<span class="placeholder col-6"></span>' },
+        { name: "Popovers", catKey: "feedback", es: "Overlay con título y contenido.", en: "Overlay popup with title and body.", preview: '<button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Native BS5 popover">Popover</button>', code: '<button data-bs-toggle="popover" data-bs-content="...">...</button>' },
+        { name: "Progress", catKey: "feedback", es: "Barra de progreso visual.", en: "Visual progress indicator bar.", preview: '<div class="progress" role="progressbar"><div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 65%;">65%</div></div>', code: '<div class="progress"><div class="progress-bar" style="width: 65%"></div></div>' },
+        { name: "Scrollspy", catKey: "nav", es: "Sincroniza scroll con navegación.", en: "Highlights active sidebar links on scroll.", preview: '<small class="text-body-secondary">Active on this page sidebar.</small>', code: '<body data-bs-spy="scroll" data-bs-target="#menu">...</body>' },
+        { name: "Spinners", catKey: "feedback", es: "Indicadores de carga.", en: "Animated loading indicators.", preview: '<div class="spinner-border spinner-border-sm me-2 text-primary" role="status"></div><div class="spinner-grow spinner-grow-sm text-success" role="status"></div>', code: '<div class="spinner-border" role="status"></div>' },
+        { name: "Toasts", catKey: "feedback", es: "Notificaciones no bloqueantes nativas.", en: "Non-blocking native push alerts.", preview: '<button class="btn btn-sm btn-outline-success" data-trigger-toast="true">Toast</button>', code: 'bootstrap.Toast.getOrCreateInstance("#demoToast").show();' },
+        { name: "Tooltips", catKey: "feedback", es: "Texto contextual al pasar el cursor.", en: "Hover contextual helper text.", preview: '<button class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" title="Native tooltip">Hover</button>', code: '<button data-bs-toggle="tooltip" title="...">...</button>' }
+      ];
+
+      let currentLang = "es";
+      let activeCatKey = "all";
+
       const toastEl = document.getElementById("demoToast");
       const toastBody = document.getElementById("demoToastBody");
       const bsToast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 2600 });
@@ -447,7 +614,6 @@
         bsToast.show();
       }
 
-      // Native Bootstrap Theme Toggle
       const htmlEl = document.documentElement;
       const btnTheme = document.getElementById("btn-bs-theme");
       const themeIcon = document.getElementById("theme-icon");
@@ -457,36 +623,25 @@
         htmlEl.setAttribute("data-bs-theme", theme);
         localStorage.setItem("tw_bs_theme", theme);
         themeIcon.className = theme === "dark" ? "bi bi-sun-fill me-1" : "bi bi-moon-stars-fill me-1";
-        themeLabel.textContent = theme === "dark" ? "Claro" : "Oscuro";
+        themeLabel.textContent = theme === "dark" ? I18N[currentLang].themeLight : I18N[currentLang].themeDark;
       }
-      setBsTheme(localStorage.getItem("tw_bs_theme") || "light");
-      btnTheme.addEventListener("click", () => {
-        setBsTheme(htmlEl.getAttribute("data-bs-theme") === "dark" ? "light" : "dark");
-      });
 
-      document.getElementById("btn-alerta-guia").addEventListener("click", () => {
-        showBsToast("Toast nativo de Bootstrap 5.3 activo.", "bi-bell-fill text-primary");
-      });
-
-      // Grid Playground
       const pgCols = document.getElementById("pg-cols");
       const pgGap = document.getElementById("pg-gap");
       const pgJustify = document.getElementById("pg-justify");
       const pgPreview = document.getElementById("pg-preview");
       const pgCode = document.getElementById("pg-code");
-
       function updatePlayground() {
         const cls = `row ${pgCols.value} ${pgGap.value} ${pgJustify.value}`;
         pgPreview.className = cls;
-        pgCode.textContent = `<div class="${cls}">\n  <div class="col">Col 1</div>\n  <div class="col">Col 2</div>\n  ...\n</div>`;
+        pgCode.textContent = `<div class="${cls}">\n  <div class="col">Col 1</div>\n  <div class="col">Col 2</div>\n</div>`;
       }
       [pgCols, pgGap, pgJustify].forEach((el) => el.addEventListener("change", updatePlayground));
       document.getElementById("btn-copy-pg").addEventListener("click", () => {
         navigator.clipboard?.writeText(pgCode.textContent);
-        showBsToast("HTML del Grid copiado al portapapeles.");
+        showBsToast(I18N[currentLang].copiedPgToast);
       });
 
-      // Animated progress buttons
       const animBar = document.getElementById("animated-progress-bar");
       document.querySelectorAll("[data-prog]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -496,57 +651,40 @@
         });
       });
 
-      // Component Catalog
-      const componentCatalog = [
-        { name: "Accordion", cat: "Interfaz", desc: "Bloques desplegables para FAQs o secciones largas.", preview: '<div class="accordion" id="a1"><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button py-2" type="button" data-bs-toggle="collapse" data-bs-target="#c1">Item</button></h2><div id="c1" class="accordion-collapse collapse show" data-bs-parent="#a1"><div class="accordion-body py-2">Contenido</div></div></div></div>', code: '<div class="accordion">...</div>' },
-        { name: "Alerts", cat: "Feedback", desc: "Mensajes de estado en contexto.", preview: '<div class="alert alert-success py-2 mb-0" role="alert">Operación exitosa.</div>', code: '<div class="alert alert-success" role="alert">...</div>' },
-        { name: "Badge", cat: "Feedback", desc: "Etiquetas compactas para contadores/estado.", preview: '<span class="badge text-bg-primary me-1">Nuevo</span><span class="badge rounded-pill text-bg-success">Live</span>', code: '<span class="badge text-bg-primary">Nuevo</span>' },
-        { name: "Breadcrumb", cat: "Navegación", desc: "Ruta de navegación jerárquica.", preview: '<nav><ol class="breadcrumb mb-0"><li class="breadcrumb-item">Inicio</li><li class="breadcrumb-item active">Bootstrap</li></ol></nav>', code: '<ol class="breadcrumb">...</ol>' },
-        { name: "Buttons", cat: "Interfaz", desc: "Acciones principales y secundarias.", preview: '<button class="btn btn-primary btn-sm me-1">Primario</button><button class="btn btn-outline-secondary btn-sm">Secundario</button>', code: '<button class="btn btn-primary">...</button>' },
-        { name: "Button group", cat: "Interfaz", desc: "Agrupa acciones relacionadas.", preview: '<div class="btn-group" role="group"><button class="btn btn-outline-primary btn-sm">Izq</button><button class="btn btn-outline-primary btn-sm">Centro</button><button class="btn btn-outline-primary btn-sm">Der</button></div>', code: '<div class="btn-group">...</div>' },
-        { name: "Card", cat: "Interfaz", desc: "Contenedor flexible para contenido modular.", preview: '<div class="card"><div class="card-body py-2"><h5 class="card-title h6 mb-1">Tarjeta</h5><p class="card-text small mb-0">Contenido breve.</p></div></div>', code: '<div class="card"><div class="card-body">...</div></div>' },
-        { name: "Carousel", cat: "Interfaz", desc: "Slider para banners o galerías.", preview: '<div id="carDemo" class="carousel slide"><div class="carousel-inner"><div class="carousel-item active"><div class="p-3 bg-info-subtle rounded text-center">Slide 1</div></div><div class="carousel-item"><div class="p-3 bg-warning-subtle rounded text-center">Slide 2</div></div></div><button class="carousel-control-prev" type="button" data-bs-target="#carDemo" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button><button class="carousel-control-next" type="button" data-bs-target="#carDemo" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button></div>', code: '<div class="carousel slide">...</div>' },
-        { name: "Close button", cat: "Interfaz", desc: "Botón universal para cerrar elementos.", preview: '<button class="btn-close" aria-label="Cerrar"></button>', code: '<button class="btn-close"></button>' },
-        { name: "Collapse", cat: "Interfaz", desc: "Muestra/oculta contenido sin recargar.", preview: '<p class="mb-1"><button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#colx">Toggle</button></p><div class="collapse" id="colx"><div class="card card-body py-2">Contenido ocultable.</div></div>', code: '<button data-bs-toggle="collapse" data-bs-target="#id">...</button>' },
-        { name: "Dropdown", cat: "Navegación", desc: "Menús contextuales.", preview: '<div class="dropdown"><button class="btn btn-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">Menú</button><ul class="dropdown-menu"><li><a class="dropdown-item" href="#components">Acción</a></li></ul></div>', code: '<div class="dropdown">...</div>' },
-        { name: "List group", cat: "Interfaz", desc: "Listas estilizadas de ítems.", preview: '<ul class="list-group list-group-flush"><li class="list-group-item py-1">Item 1</li><li class="list-group-item py-1">Item 2</li></ul>', code: '<ul class="list-group">...</ul>' },
-        { name: "Modal", cat: "Feedback", desc: "Diálogos nativos para acciones importantes.", preview: '<button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#demoModal">Abrir modal</button>', code: '<button data-bs-toggle="modal" data-bs-target="#demoModal">...</button>' },
-        { name: "Navs and tabs", cat: "Navegación", desc: "Navegación entre bloques de contenido.", preview: '<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" href="#components">Activo</a></li><li class="nav-item"><a class="nav-link" href="#components">Otro</a></li></ul>', code: '<ul class="nav nav-tabs">...</ul>' },
-        { name: "Navbar", cat: "Navegación", desc: "Cabecera de navegación responsive.", preview: '<nav class="navbar bg-body-secondary rounded px-2"><span class="navbar-brand mb-0 h6">Brand</span></nav>', code: '<nav class="navbar navbar-expand-lg">...</nav>' },
-        { name: "Offcanvas", cat: "Navegación", desc: "Panel lateral para menú/filtros.", preview: '<button class="btn btn-sm btn-outline-success" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">Abrir offcanvas</button>', code: '<button data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">...</button>' },
-        { name: "Pagination", cat: "Navegación", desc: "Paginación de listados.", preview: '<nav><ul class="pagination pagination-sm mb-0"><li class="page-item"><a class="page-link" href="#components">1</a></li><li class="page-item active"><a class="page-link" href="#components">2</a></li></ul></nav>', code: '<ul class="pagination">...</ul>' },
-        { name: "Placeholders", cat: "Feedback", desc: "Skeleton animado de carga.", preview: '<span class="placeholder-glow d-block"><span class="placeholder col-6"></span> <span class="placeholder col-4 bg-success"></span></span>', code: '<span class="placeholder col-6"></span>' },
-        { name: "Popovers", cat: "Feedback", desc: "Overlay con título y contenido.", preview: '<button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Contenido breve nativo BS5">Abrir popover</button>', code: '<button data-bs-toggle="popover" data-bs-content="...">...</button>' },
-        { name: "Progress", cat: "Feedback", desc: "Barra de progreso visual.", preview: '<div class="progress" role="progressbar"><div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 65%;">65%</div></div>', code: '<div class="progress"><div class="progress-bar" style="width: 65%"></div></div>' },
-        { name: "Scrollspy", cat: "Navegación", desc: "Sincroniza scroll con navegación (activo en esta página).", preview: '<small class="text-body-secondary">Mira el índice lateral resaltarse al bajar.</small>', code: '<body data-bs-spy="scroll" data-bs-target="#menu">...</body>' },
-        { name: "Spinners", cat: "Feedback", desc: "Indicadores de carga.", preview: '<div class="spinner-border spinner-border-sm me-2 text-primary" role="status"></div><div class="spinner-grow spinner-grow-sm text-success" role="status"></div>', code: '<div class="spinner-border" role="status"></div>' },
-        { name: "Toasts", cat: "Feedback", desc: "Notificaciones no bloqueantes nativas.", preview: '<button class="btn btn-sm btn-outline-success" data-trigger-toast="true">Mostrar toast</button>', code: 'bootstrap.Toast.getOrCreateInstance("#demoToast").show();' },
-        { name: "Tooltips", cat: "Feedback", desc: "Texto contextual al pasar el cursor.", preview: '<button class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" title="Tooltip nativo activo">Pasa el cursor</button>', code: '<button data-bs-toggle="tooltip" title="...">...</button>' }
-      ];
-
       const componentsGrid = document.getElementById("components-grid");
       const compCount = document.getElementById("comp-count");
       const compSearch = document.getElementById("comp-search");
-      let activeCat = "Todos";
+      const compFilters = document.getElementById("comp-filters");
 
-      function initDynamicTooltipsAndPopovers() {
-        componentsGrid.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => bootstrap.Tooltip.getOrCreateInstance(el));
-        componentsGrid.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => bootstrap.Popover.getOrCreateInstance(el));
+      function renderFilterButtons() {
+        const cats = I18N[currentLang].cats;
+        compFilters.innerHTML = Object.keys(cats)
+          .map((key) => `<button class="btn btn-sm ${activeCatKey === key ? "btn-primary active" : "btn-outline-primary"}" data-cat-key="${key}" type="button">${cats[key]}</button>`)
+          .join("");
+        compFilters.querySelectorAll("[data-cat-key]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCatKey = btn.dataset.catKey;
+            renderFilterButtons();
+            renderCatalog();
+          });
+        });
       }
 
       function renderCatalog() {
+        const dict = I18N[currentLang];
         const q = compSearch.value.trim().toLowerCase();
         const filtered = componentCatalog.filter((item) => {
-          const matchCat = activeCat === "Todos" || item.cat === activeCat;
-          const matchQ = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+          const matchCat = activeCatKey === "all" || item.catKey === activeCatKey;
+          const desc = item[currentLang];
+          const matchQ = !q || item.name.toLowerCase().includes(q) || desc.toLowerCase().includes(q);
           return matchCat && matchQ;
         });
 
         componentsGrid.innerHTML = "";
-        compCount.textContent = `${filtered.length} mostrados`;
+        compCount.textContent = `${filtered.length} ${dict.shownSuffix}`;
 
         if (!filtered.length) {
-          componentsGrid.innerHTML = '<div class="col-12"><div class="alert alert-secondary mb-0">No se encontraron componentes con ese filtro.</div></div>';
+          componentsGrid.innerHTML = `<div class="col-12"><div class="alert alert-secondary mb-0">${dict.noResults}</div></div>`;
           return;
         }
 
@@ -558,13 +696,13 @@
               <div class="card-body d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                   <h3 class="h6 fw-bold mb-0">${item.name}</h3>
-                  <span class="badge text-bg-light border text-body-secondary">${item.cat}</span>
+                  <span class="badge text-bg-light border text-body-secondary">${dict.cats[item.catKey]}</span>
                 </div>
-                <p class="small text-body-secondary mb-2">${item.desc}</p>
+                <p class="small text-body-secondary mb-2">${item[currentLang]}</p>
                 <div class="p-2 mb-2 rounded-2 bg-body-tertiary border">${item.preview}</div>
                 <div class="mt-auto">
                   <div class="d-flex justify-content-end mb-1">
-                    <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 btn-copy-comp"><i class="bi bi-clipboard me-1"></i>Copiar</button>
+                    <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 btn-copy-comp"><i class="bi bi-clipboard me-1"></i>${dict.copyBtn}</button>
                   </div>
                   <pre class="codebox py-2"><code></code></pre>
                 </div>
@@ -574,52 +712,44 @@
           col.querySelector("code").textContent = item.code;
           col.querySelector(".btn-copy-comp").addEventListener("click", () => {
             navigator.clipboard?.writeText(item.code);
-            showBsToast(`Código de "${item.name}" copiado.`);
+            showBsToast(dict.copiedToast.replace("{name}", item.name));
           });
           componentsGrid.appendChild(col);
         });
 
-        initDynamicTooltipsAndPopovers();
+        componentsGrid.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => bootstrap.Tooltip.getOrCreateInstance(el));
+        componentsGrid.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => bootstrap.Popover.getOrCreateInstance(el));
       }
 
-      document.querySelectorAll("#comp-filters button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeCat = btn.dataset.cat;
-          document.querySelectorAll("#comp-filters button").forEach((b) => {
-            const isActive = b === btn;
-            b.className = `btn btn-sm ${isActive ? "btn-primary active" : "btn-outline-primary"}`;
-          });
-          renderCatalog();
-        });
-      });
       compSearch.addEventListener("input", renderCatalog);
-
+      document.getElementById("btn-alerta-guia").addEventListener("click", () => {
+        showBsToast(I18N[currentLang].toastBtnMsg, "bi-bell-fill text-primary");
+      });
       document.addEventListener("click", (event) => {
         if (event.target.closest("[data-trigger-toast]")) {
-          showBsToast("Toast nativo de Bootstrap disparado desde la tarjeta.", "bi-check-circle-fill text-success");
+          showBsToast(I18N[currentLang].toastCardMsg, "bi-check-circle-fill text-success");
         }
       });
 
-      // Form Validation with Native Bootstrap Feedback
       const demoForm = document.getElementById("demo-form");
       const temaSelect = document.getElementById("tema");
       const temaInfo = document.getElementById("tema-info");
       const feedbackAlert = document.getElementById("form-feedback-alert");
-      const temaDescriptions = {
-        Grid: { tone: "primary", text: "Grid organiza el contenido en filas y columnas responsivas sin escribir media queries." },
-        Formularios: { tone: "success", text: "Formularios ofrece campos estilizados y estados de validación visual claros." },
-        Components: { tone: "warning", text: "Components reúne tarjetas, alertas, modales y menús listos para usar." }
-      };
-
       function updateTemaInfo() {
-        const info = temaDescriptions[temaSelect.value];
+        const dict = I18N[currentLang];
+        const map = {
+          Grid: ["primary", dict.temaGrid],
+          Formularios: ["success", dict.temaForms],
+          Components: ["warning", dict.temaComps]
+        };
+        const info = map[temaSelect.value];
         if (!info) {
           temaInfo.className = "alert alert-secondary mb-0";
-          temaInfo.textContent = "Selecciona un tema para ver una explicación corta de para qué sirve.";
+          temaInfo.textContent = dict.temaEmpty;
           return;
         }
-        temaInfo.className = `alert alert-${info.tone} mb-0`;
-        temaInfo.textContent = info.text;
+        temaInfo.className = `alert alert-${info[0]} mb-0`;
+        temaInfo.textContent = info[1];
       }
 
       const fields = Array.from(demoForm.querySelectorAll("input, select"));
@@ -627,30 +757,26 @@
         field.classList.toggle("is-valid", field.checkValidity());
         field.classList.toggle("is-invalid", !field.checkValidity());
       };
-
       fields.forEach((f) => {
         f.addEventListener("input", () => markField(f));
         f.addEventListener("change", () => markField(f));
       });
       temaSelect.addEventListener("change", updateTemaInfo);
-
       demoForm.addEventListener("submit", (e) => {
         e.preventDefault();
         demoForm.classList.add("was-validated");
         fields.forEach(markField);
-
+        const dict = I18N[currentLang];
         if (!demoForm.checkValidity()) {
           feedbackAlert.className = "alert alert-warning";
-          feedbackAlert.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>Revisa los campos marcados en rojo antes de continuar.';
-          showBsToast("Formulario incompleto. Revisa los campos.", "bi-exclamation-triangle-fill text-warning");
+          feedbackAlert.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2"></i>${dict.formInvalidAlert}`;
+          showBsToast(dict.formInvalidToast, "bi-exclamation-triangle-fill text-warning");
           return;
         }
-
         feedbackAlert.className = "alert alert-success";
-        feedbackAlert.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>¡Formulario válido! Validación 100% nativa de Bootstrap.';
-        showBsToast("Formulario enviado correctamente.", "bi-check-circle-fill text-success");
+        feedbackAlert.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>${dict.formValidAlert}`;
+        showBsToast(dict.formValidToast, "bi-check-circle-fill text-success");
       });
-
       demoForm.addEventListener("reset", () => {
         demoForm.classList.remove("was-validated");
         feedbackAlert.className = "alert d-none";
@@ -658,7 +784,58 @@
         updateTemaInfo();
       });
 
-      renderCatalog();
+      function applyLang(lang, persist = true) {
+        currentLang = lang === "en" ? "en" : "es";
+        if (persist) localStorage.setItem("tw_lang", currentLang);
+        htmlEl.lang = currentLang;
+        const dict = I18N[currentLang];
+        document.title = dict.pageTitle;
+        compSearch.placeholder = dict.searchPlaceholder;
+        document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+          const active = btn.dataset.setLang === currentLang;
+          btn.className = `btn btn-sm ${active ? "btn-primary active" : "btn-outline-primary"}`;
+        });
+        document.querySelectorAll("[data-home-link]").forEach((a) => {
+          a.href = `/?lang=${currentLang}`;
+        });
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.dataset.i18n;
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const k = el.dataset.i18nHtml;
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+        setBsTheme(htmlEl.getAttribute("data-bs-theme") || "light");
+        updateTemaInfo();
+        renderFilterButtons();
+        renderCatalog();
+      }
+
+      btnTheme.addEventListener("click", () => {
+        setBsTheme(htmlEl.getAttribute("data-bs-theme") === "dark" ? "light" : "dark");
+      });
+      document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.setLang, true));
+      });
+
+      async function initLocale() {
+        const qLang = new URLSearchParams(window.location.search).get("lang");
+        if (qLang === "es" || qLang === "en") return applyLang(qLang, true);
+        const saved = localStorage.getItem("tw_lang");
+        if (saved === "es" || saved === "en") return applyLang(saved, false);
+        try {
+          const r = await fetch("/api/locale");
+          if (r.ok) {
+            const loc = await r.json();
+            return applyLang(loc.lang === "en" ? "en" : "es", false);
+          }
+        } catch {}
+        applyLang((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es", false);
+      }
+
+      setBsTheme(localStorage.getItem("tw_bs_theme") || "light");
+      initLocale();
     </script>
   </body>
 </html>

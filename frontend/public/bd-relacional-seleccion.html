@@ -31,15 +31,8 @@
         --accent-b: #f59e0b;
         --accent-c: #0b3b63;
       }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
         color: var(--ink);
@@ -51,15 +44,8 @@
           linear-gradient(160deg, #fffef7 0%, #f8fafc 48%, #ecfeff 100%);
         min-height: 100vh;
       }
-
-      h1, h2, h3, h4, .display-font {
-        font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      }
-
-      .app-shell {
-        max-width: 1320px;
-      }
-
+      h1, h2, h3, h4, .display-font { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; }
+      .app-shell { max-width: 1320px; }
       .hero, .panel {
         background: var(--paper);
         border: 1px solid rgba(100, 116, 139, 0.25);
@@ -67,206 +53,105 @@
         backdrop-filter: blur(10px);
         box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09);
       }
-
-      .badge-live {
-        background: linear-gradient(90deg, var(--accent-c), var(--accent-a));
-      }
-
-      .sticky-menu {
-        position: sticky;
-        top: 1rem;
-      }
-
+      .badge-live { background: linear-gradient(90deg, var(--accent-c), var(--accent-a)); }
+      .sticky-menu { position: sticky; top: 1rem; }
       .kpi-card {
-        border: 1px solid var(--line);
-        border-radius: 1rem;
-        background: #ffffff;
-        padding: 1rem 1.15rem;
+        border: 1px solid var(--line); border-radius: 1rem;
+        background: #ffffff; padding: 1rem 1.15rem;
         transition: transform 0.25s ease, box-shadow 0.25s ease;
       }
-
-      .kpi-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
-      }
-
-      .kpi-val {
-        font-family: "Bricolage Grotesque", sans-serif;
-        font-size: 1.85rem;
-        font-weight: 800;
-        line-height: 1.1;
-      }
-
-      /* Interactive ER Schema Grid */
-      .er-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-        gap: 0.75rem;
-      }
-
-      .er-table {
-        border: 2px solid var(--line);
-        border-radius: 0.85rem;
-        background: #ffffff;
-        padding: 0.7rem 0.85rem;
-        cursor: pointer;
-        transition: all 0.24s ease;
-      }
-
-      .er-table:hover {
-        border-color: var(--accent-a);
-        transform: translateY(-3px);
-      }
-
-      .er-table.active {
-        border-color: var(--accent-c);
-        background: #f0f9ff;
-        box-shadow: 0 0 0 4px rgba(11, 59, 99, 0.14);
-      }
-
-      .er-table.related {
-        border-color: var(--accent-b);
-        background: #fffbeb;
-      }
-
-      .er-table-name {
-        font-family: Consolas, monospace;
-        font-size: 0.86rem;
-        font-weight: 700;
-      }
-
+      .kpi-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1); }
+      .kpi-val { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.85rem; font-weight: 800; line-height: 1.1; }
+      .er-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.75rem; }
+      .er-table { border: 2px solid var(--line); border-radius: 0.85rem; background: #ffffff; padding: 0.7rem 0.85rem; cursor: pointer; transition: all 0.24s ease; }
+      .er-table:hover { border-color: var(--accent-a); transform: translateY(-3px); }
+      .er-table.active { border-color: var(--accent-c); background: #f0f9ff; box-shadow: 0 0 0 4px rgba(11, 59, 99, 0.14); }
+      .er-table.related { border-color: var(--accent-b); background: #fffbeb; }
+      .er-table-name { font-family: Consolas, monospace; font-size: 0.86rem; font-weight: 700; }
       .codebox {
-        background: #0b1220;
-        color: #dbeafe;
-        border-radius: 0.8rem;
-        padding: 0.9rem;
-        margin: 0;
-        font-size: 0.84rem;
-        overflow-x: auto;
-        font-family: Consolas, "Courier New", monospace;
+        background: #0b1220; color: #dbeafe; border-radius: 0.8rem; padding: 0.9rem;
+        margin: 0; font-size: 0.84rem; overflow-x: auto; font-family: Consolas, "Courier New", monospace;
       }
-
       .output-box {
-        background: #0b1220;
-        color: #e2e8f0;
-        border: 1px solid #1e293b;
-        border-radius: 0.8rem;
-        padding: 0.95rem;
-        min-height: 180px;
-        max-height: 360px;
-        font-family: Consolas, "Courier New", monospace;
-        font-size: 0.84rem;
-        margin: 0;
-        overflow: auto;
+        background: #0b1220; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 0.8rem;
+        padding: 0.95rem; min-height: 180px; max-height: 360px;
+        font-family: Consolas, "Courier New", monospace; font-size: 0.84rem; margin: 0; overflow: auto;
       }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .status-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        display: inline-block;
-        background: #f59e0b;
-      }
-
-      .status-dot.ok {
-        background: #10b981;
-        box-shadow: 0 0 8px #10b981;
-      }
-
-      .status-dot.err {
-        background: #ef4444;
-        box-shadow: 0 0 8px #ef4444;
-      }
-
-      .course-pill {
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .course-pill:hover {
-        transform: translateY(-2px);
-      }
-
-      @media (max-width: 991px) {
-        .sticky-menu {
-          position: static;
-        }
-      }
+      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+      .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #f59e0b; }
+      .status-dot.ok { background: #10b981; box-shadow: 0 0 8px #10b981; }
+      .status-dot.err { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+      .course-pill { cursor: pointer; transition: all 0.2s ease; }
+      .course-pill:hover { transform: translateY(-2px); }
+      @media (max-width: 991px) { .sticky-menu { position: static; } }
     </style>
   </head>
   <body>
     <main class="container app-shell py-4 py-md-5">
-      <!-- Header -->
       <header class="hero p-4 p-md-5 mb-4 reveal visible">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <span class="badge badge-live rounded-pill px-3 py-2">Módulo 04 · Laboratorio SQL en vivo</span>
-          <span class="badge text-bg-light border px-3 py-2 d-inline-flex align-items-center gap-2" id="db-live-pill">
-            <span class="status-dot" id="db-dot"></span>
-            <span id="db-status-label">Comprobando MySQL / MariaDB...</span>
-          </span>
+          <span class="badge badge-live rounded-pill px-3 py-2" data-i18n="heroBadge">Módulo 04 · Laboratorio SQL en vivo</span>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Language">
+              <button type="button" class="btn btn-dark active" data-set-lang="es">ES</button>
+              <button type="button" class="btn btn-outline-dark" data-set-lang="en">EN</button>
+            </div>
+            <span class="badge text-bg-light border px-3 py-2 d-inline-flex align-items-center gap-2" id="db-live-pill">
+              <span class="status-dot" id="db-dot"></span>
+              <span id="db-status-label">Comprobando MySQL / MariaDB...</span>
+            </span>
+          </div>
         </div>
-        <h1 class="display-5 fw-bold mb-3">Bases de datos relacionales: de modelo ER a conexión real</h1>
-        <p class="lead text-secondary mb-4">
+        <h1 class="display-5 fw-bold mb-3" data-i18n="heroTitle">Bases de datos relacionales: de modelo ER a conexión real</h1>
+        <p class="lead text-secondary mb-4" data-i18n-html="heroLead">
           Explora las 10 tablas de <strong>plataforma_cursos</strong>, inspecciona llaves PK/FK, ejecuta consultas reales en vista Tabla o JSON,
           recorre módulos y lecciones y prueba el procedimiento almacenado <code>sp_matricular_usuario</code>.
         </p>
         <div class="d-flex flex-wrap gap-2">
-          <a href="/" class="btn btn-dark"><i class="bi bi-arrow-left me-1"></i>Volver al inicio</a>
-          <button class="btn btn-success query-action" data-query="cursos"><i class="bi bi-table me-1"></i>Cargar cursos</button>
-          <button class="btn btn-outline-primary" id="btn-refresh-all"><i class="bi bi-arrow-clockwise me-1"></i>Actualizar datos</button>
+          <a href="/" class="btn btn-dark" data-home-link="true"><i class="bi bi-arrow-left me-1"></i><span data-i18n="backHome">Volver al inicio</span></a>
+          <button class="btn btn-success query-action" data-query="cursos"><i class="bi bi-table me-1"></i><span data-i18n="btnLoadCourses">Cargar cursos</span></button>
+          <button class="btn btn-outline-primary" id="btn-refresh-all"><i class="bi bi-arrow-clockwise me-1"></i><span data-i18n="btnRefresh">Actualizar datos</span></button>
         </div>
       </header>
 
-      <!-- DB Pending Notice (hidden automatically when DB is online) -->
       <div class="alert alert-warning d-none mb-4 shadow-sm" id="db-pending-banner" role="alert">
         <div class="d-flex align-items-start gap-2">
           <i class="bi bi-exclamation-triangle-fill fs-5 mt-1"></i>
           <div>
-            <strong>Base de datos pendiente de inicialización en el servidor.</strong>
-            <span id="db-pending-detail">El explorador ER visual y los ejemplos SQL siguen disponibles; en cuanto se cree el usuario y se importe <code>ejemplo_mysql_plataforma_cursos.sql</code>, los KPIs y el laboratorio se activarán en vivo.</span>
+            <strong data-i18n="pendingTitle">Base de datos pendiente de inicialización en el servidor.</strong>
+            <span id="db-pending-detail"></span>
           </div>
         </div>
       </div>
 
-      <!-- Animated KPI Cards -->
       <section class="row g-3 mb-4 reveal visible">
         <div class="col-6 col-lg-3">
           <div class="kpi-card">
-            <div class="small text-secondary mb-1"><i class="bi bi-journal-code text-primary me-1"></i>Cursos</div>
+            <div class="small text-secondary mb-1"><i class="bi bi-journal-code text-primary me-1"></i><span data-i18n="kpiCourses">Cursos</span></div>
             <div class="kpi-val text-primary" id="kpi-cursos">—</div>
-            <small class="text-secondary" id="kpi-cursos-sub">publicados / total</small>
+            <small class="text-secondary" id="kpi-cursos-sub">—</small>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="kpi-card">
-            <div class="small text-secondary mb-1"><i class="bi bi-people-fill text-success me-1"></i>Estudiantes</div>
+            <div class="small text-secondary mb-1"><i class="bi bi-people-fill text-success me-1"></i><span data-i18n="kpiStudents">Estudiantes</span></div>
             <div class="kpi-val text-success" id="kpi-estudiantes">—</div>
-            <small class="text-secondary">rol estudiante</small>
+            <small class="text-secondary" data-i18n="kpiStudentsSub">rol estudiante</small>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="kpi-card">
-            <div class="small text-secondary mb-1"><i class="bi bi-card-checklist text-info me-1"></i>Matrículas</div>
+            <div class="small text-secondary mb-1"><i class="bi bi-card-checklist text-info me-1"></i><span data-i18n="kpiEnrollments">Matrículas</span></div>
             <div class="kpi-val text-info-emphasis" id="kpi-matriculas">—</div>
-            <small class="text-secondary" id="kpi-progreso-sub">progreso promedio</small>
+            <small class="text-secondary" id="kpi-progreso-sub">—</small>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="kpi-card">
-            <div class="small text-secondary mb-1"><i class="bi bi-cash-coin text-warning me-1"></i>Ingresos aprobados</div>
+            <div class="small text-secondary mb-1"><i class="bi bi-cash-coin text-warning me-1"></i><span data-i18n="kpiRevenue">Ingresos aprobados</span></div>
             <div class="kpi-val text-warning-emphasis" id="kpi-ingresos">—</div>
-            <small class="text-secondary" id="kpi-pagos-sub">pagos aprobados</small>
+            <small class="text-secondary" id="kpi-pagos-sub">—</small>
           </div>
         </div>
       </section>
@@ -274,145 +159,142 @@
       <div class="row g-4">
         <aside class="col-12 col-xl-3">
           <nav class="panel sticky-menu p-3">
-            <h2 class="h5 mb-3 fw-bold">Índice</h2>
+            <h2 class="h5 mb-3 fw-bold" data-i18n="idxTitle">Índice</h2>
             <ul class="list-unstyled d-grid gap-2 small mb-3">
-              <li><a class="text-decoration-none" href="#er">1. Explorador ER interactivo</a></li>
-              <li><a class="text-decoration-none" href="#consola">2. Consola en vivo (Tabla / JSON)</a></li>
-              <li><a class="text-decoration-none" href="#drilldown">3. Drill-down Cursos → Lecciones</a></li>
-              <li><a class="text-decoration-none" href="#lab-sp">4. Lab sp_matricular_usuario</a></li>
-              <li><a class="text-decoration-none" href="#sql-ejemplos">5. Consultas útiles</a></li>
+              <li><a class="text-decoration-none" href="#er" data-i18n="idx1">1. Explorador ER interactivo</a></li>
+              <li><a class="text-decoration-none" href="#consola" data-i18n="idx2">2. Consola en vivo (Tabla / JSON)</a></li>
+              <li><a class="text-decoration-none" href="#drilldown" data-i18n="idx3">3. Drill-down Cursos → Lecciones</a></li>
+              <li><a class="text-decoration-none" href="#lab-sp" data-i18n="idx4">4. Lab sp_matricular_usuario</a></li>
+              <li><a class="text-decoration-none" href="#sql-ejemplos" data-i18n="idx5">5. Consultas útiles</a></li>
             </ul>
             <p class="small text-secondary mb-0">
-              Script fuente: <code>docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql</code>
+              <span data-i18n="scriptSource">Script fuente:</span> <code>docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql</code>
             </p>
           </nav>
         </aside>
 
         <section class="col-12 col-xl-9 d-flex flex-column gap-4">
-          <!-- Interactive ER Schema Explorer -->
           <article id="er" class="panel p-4 reveal visible">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
-                <h2 class="h4 fw-bold mb-0">1) Explorador visual del esquema ER (10 tablas)</h2>
-                <small class="text-secondary">Haz clic en cualquier tabla para resaltar sus llaves foráneas y relaciones.</small>
+                <h2 class="h4 fw-bold mb-0" data-i18n="erTitle">1) Explorador visual del esquema ER (10 tablas)</h2>
+                <small class="text-secondary" data-i18n="erSub">Haz clic en cualquier tabla para resaltar sus llaves foráneas y relaciones.</small>
               </div>
-              <span class="badge text-bg-dark">PK = Primaria · FK = Foránea</span>
+              <span class="badge text-bg-dark" data-i18n="erLegend">PK = Primaria · FK = Foránea</span>
             </div>
 
             <div class="er-grid mb-3" id="er-grid"></div>
 
             <div class="border rounded-3 p-3 bg-white" id="er-detail">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                <h3 class="h6 fw-bold mb-0" id="er-detail-title">Selecciona una tabla</h3>
-                <span class="badge text-bg-secondary" id="er-detail-rel">Sin relaciones seleccionadas</span>
+                <h3 class="h6 fw-bold mb-0" id="er-detail-title">cursos</h3>
+                <span class="badge text-bg-secondary" id="er-detail-rel">—</span>
               </div>
               <div class="table-responsive">
                 <table class="table table-sm mb-0 align-middle" id="er-detail-table">
-                  <thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th></tr></thead>
+                  <thead>
+                    <tr>
+                      <th data-i18n="colColumn">Columna</th>
+                      <th data-i18n="colType">Tipo</th>
+                      <th data-i18n="colKey">Clave</th>
+                    </tr>
+                  </thead>
                   <tbody></tbody>
                 </table>
               </div>
             </div>
           </article>
 
-          <!-- Live Query Console with Table / JSON toggle -->
           <article id="consola" class="panel p-4 reveal">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
-                <h2 class="h4 fw-bold mb-0">2) Consola de consultas en vivo</h2>
-                <small class="text-secondary" id="query-meta">Pulsa un botón para ejecutar el endpoint real.</small>
+                <h2 class="h4 fw-bold mb-0" data-i18n="conTitle">2) Consola de consultas en vivo</h2>
+                <small class="text-secondary" id="query-meta">—</small>
               </div>
               <div class="d-flex align-items-center gap-2">
-                <span class="badge text-bg-dark" id="query-status">Listo</span>
+                <span class="badge text-bg-dark" id="query-status">—</span>
                 <div class="btn-group btn-group-sm" role="group">
-                  <button class="btn btn-primary active" id="view-table" type="button">Tabla</button>
+                  <button class="btn btn-primary active" id="view-table" type="button" data-i18n="viewTable">Tabla</button>
                   <button class="btn btn-outline-primary" id="view-json" type="button">JSON</button>
                 </div>
               </div>
             </div>
 
             <div class="row g-2 mb-3">
-              <div class="col-6 col-md-3"><button class="btn btn-outline-success w-100 btn-sm query-action" data-query="health">Estado DB</button></div>
-              <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 btn-sm query-action" data-query="cursos">Vista Cursos</button></div>
-              <div class="col-6 col-md-3"><button class="btn btn-outline-secondary w-100 btn-sm query-action" data-query="top">Top Estudiantes</button></div>
-              <div class="col-6 col-md-3"><button class="btn btn-outline-dark w-100 btn-sm query-action" data-query="ingresos">Ingresos</button></div>
+              <div class="col-6 col-md-3"><button class="btn btn-outline-success w-100 btn-sm query-action" data-query="health" data-i18n="qHealth">Estado DB</button></div>
+              <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 btn-sm query-action" data-query="cursos" data-i18n="qCourses">Vista Cursos</button></div>
+              <div class="col-6 col-md-3"><button class="btn btn-outline-secondary w-100 btn-sm query-action" data-query="top" data-i18n="qTop">Top Estudiantes</button></div>
+              <div class="col-6 col-md-3"><button class="btn btn-outline-dark w-100 btn-sm query-action" data-query="ingresos" data-i18n="qRev">Ingresos</button></div>
             </div>
 
             <div class="d-flex justify-content-between align-items-center mb-1">
-              <small class="fw-semibold text-secondary" id="query-title">SQL de referencia</small>
-              <button class="btn btn-sm btn-link text-decoration-none p-0" id="btn-copy-sql" type="button"><i class="bi bi-clipboard me-1"></i>Copiar SQL</button>
+              <small class="fw-semibold text-secondary" id="query-title">SQL</small>
+              <button class="btn btn-sm btn-link text-decoration-none p-0" id="btn-copy-sql" type="button">
+                <i class="bi bi-clipboard me-1"></i><span data-i18n="copySql">Copiar SQL</span>
+              </button>
             </div>
-            <pre id="query-sql" class="codebox mb-3">Selecciona una consulta para ver el SQL.</pre>
+            <pre id="query-sql" class="codebox mb-3"></pre>
 
             <div id="result-table-wrap" class="table-responsive d-none border rounded-3 bg-white p-2"></div>
-            <pre id="output" class="output-box">Haz clic en un botón para consultar el backend.</pre>
+            <pre id="output" class="output-box"></pre>
           </article>
 
-          <!-- Relational Course Drill-down -->
           <article id="drilldown" class="panel p-4 reveal">
-            <h2 class="h4 fw-bold mb-1">3) Drill-down relacional: Curso → Módulos → Lecciones</h2>
-            <p class="small text-secondary mb-3">Consulta <code>GET /api/db/curso-detalle?id=N</code> con JOIN entre <code>cursos</code>, <code>modulos</code> y <code>lecciones</code>.</p>
-            <div class="d-flex flex-wrap gap-2 mb-3" id="course-buttons">
-              <span class="small text-secondary">Cargando cursos desde la base de datos...</span>
-            </div>
-            <div id="drilldown-content" class="border rounded-3 bg-white p-3 small text-secondary">
-              Elige un curso arriba para explorar sus módulos y lecciones.
-            </div>
+            <h2 class="h4 fw-bold mb-1" data-i18n="ddTitle">3) Drill-down relacional: Curso → Módulos → Lecciones</h2>
+            <p class="small text-secondary mb-3" data-i18n-html="ddDesc">Consulta <code>GET /api/db/curso-detalle?id=N</code> con JOIN entre <code>cursos</code>, <code>modulos</code> y <code>lecciones</code>.</p>
+            <div class="d-flex flex-wrap gap-2 mb-3" id="course-buttons"></div>
+            <div id="drilldown-content" class="border rounded-3 bg-white p-3 small text-secondary"></div>
           </article>
 
-          <!-- Stored Procedure Lab -->
           <article id="lab-sp" class="panel p-4 reveal">
-            <h2 class="h4 fw-bold mb-1">4) Laboratorio interactivo: <code>CALL sp_matricular_usuario</code></h2>
-            <p class="small text-secondary mb-3">
+            <h2 class="h4 fw-bold mb-1" data-i18n-html="spTitle">4) Laboratorio interactivo: <code>CALL sp_matricular_usuario</code></h2>
+            <p class="small text-secondary mb-3" data-i18n-html="spDesc">
               Prueba reglas de negocio reales en MySQL / MariaDB: intentar matricular en un curso en <strong>borrador</strong> dispara un <code>SIGNAL SQLSTATE '45000'</code>;
               repetir una matrícula dispara la restricción <code>UNIQUE</code>.
             </p>
 
             <form id="sp-form" class="row g-3 mb-3 align-items-end">
               <div class="col-12 col-md-4">
-                <label class="form-label small fw-semibold" for="sp-user">Estudiante</label>
+                <label class="form-label small fw-semibold" for="sp-user" data-i18n="spStudent">Estudiante</label>
                 <select id="sp-user" class="form-select form-select-sm"></select>
               </div>
               <div class="col-12 col-md-5">
-                <label class="form-label small fw-semibold" for="sp-course">Curso</label>
+                <label class="form-label small fw-semibold" for="sp-course" data-i18n="spCourse">Curso</label>
                 <select id="sp-course" class="form-select form-select-sm"></select>
               </div>
               <div class="col-12 col-md-3">
                 <button class="btn btn-success btn-sm w-100" type="submit">
-                  <i class="bi bi-play-fill me-1"></i>Ejecutar SP
+                  <i class="bi bi-play-fill me-1"></i><span data-i18n="spRun">Ejecutar SP</span>
                 </button>
               </div>
             </form>
 
-            <pre class="codebox mb-3" id="sp-output">// Aquí aparecerá la respuesta real de CALL sp_matricular_usuario(...)</pre>
+            <pre class="codebox mb-3" id="sp-output">// CALL sp_matricular_usuario(...)</pre>
 
-            <h3 class="h6 fw-bold mb-2">Matrículas activas (ajusta progreso o elimina demos ID &gt; 3)</h3>
+            <h3 class="h6 fw-bold mb-2" data-i18n="matTitle">Matrículas activas (ajusta progreso o elimina demos ID &gt; 3)</h3>
             <div class="table-responsive border rounded-3 bg-white">
               <table class="table table-sm table-hover align-middle mb-0" id="matriculas-table">
                 <thead class="table-light">
                   <tr>
                     <th>ID</th>
-                    <th>Estudiante</th>
-                    <th>Curso</th>
-                    <th>Estado</th>
-                    <th style="min-width: 190px">Progreso</th>
-                    <th>Acción</th>
+                    <th data-i18n="mStudent">Estudiante</th>
+                    <th data-i18n="mCourse">Curso</th>
+                    <th data-i18n="mStatus">Estado</th>
+                    <th style="min-width: 190px" data-i18n="mProgress">Progreso</th>
+                    <th data-i18n="mAction">Acción</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr><td colspan="6" class="text-center text-secondary py-3">Sin datos cargados todavía.</td></tr>
-                </tbody>
+                <tbody></tbody>
               </table>
             </div>
           </article>
 
-          <!-- SQL Snippets -->
           <article id="sql-ejemplos" class="panel p-4 reveal">
-            <h2 class="h4 fw-bold mb-3">5) Consultas SQL útiles</h2>
+            <h2 class="h4 fw-bold mb-3" data-i18n="exTitle">5) Consultas SQL útiles</h2>
             <div class="row g-3">
               <div class="col-12 col-lg-6">
                 <div class="border rounded-3 bg-white p-3 h-100">
-                  <h3 class="h6 fw-bold">Cursos por categoría</h3>
+                  <h3 class="h6 fw-bold" data-i18n="ex1">Cursos por categoría</h3>
                   <pre class="codebox"><code>SELECT cat.nombre AS categoria, COUNT(*) AS total
 FROM cursos c
 JOIN categorias cat ON cat.id_categoria = c.id_categoria
@@ -422,7 +304,7 @@ ORDER BY total DESC;</code></pre>
               </div>
               <div class="col-12 col-lg-6">
                 <div class="border rounded-3 bg-white p-3 h-100">
-                  <h3 class="h6 fw-bold">Ingreso total aprobado</h3>
+                  <h3 class="h6 fw-bold" data-i18n="ex2">Ingreso total aprobado</h3>
                   <pre class="codebox"><code>SELECT ROUND(SUM(monto), 2) AS ingresos
 FROM pagos
 WHERE estado = 'aprobado';</code></pre>
@@ -436,7 +318,7 @@ WHERE estado = 'aprobado';</code></pre>
 
     <footer class="border-top bg-white bg-opacity-75 py-4 mt-5">
       <div class="container app-shell d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
-        <span class="text-secondary">Laboratorio <strong>Node.js + MySQL / MariaDB</strong> · <strong>Eduardo Parra Márquez</strong></span>
+        <span class="text-secondary" data-i18n-html="footerText">Laboratorio <strong>Node.js + MySQL / MariaDB</strong> · <strong>Eduardo Parra Márquez</strong></span>
         <div class="d-flex flex-wrap justify-content-center gap-3">
           <a class="text-decoration-none" href="https://github.com/Eduardomqz21" target="_blank" rel="noopener noreferrer"><i class="bi bi-github me-1"></i>@Eduardomqz21</a>
           <a class="text-decoration-none" href="https://www.lalolab.dev" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe2 me-1"></i>lalolab.dev</a>
@@ -447,32 +329,196 @@ WHERE estado = 'aprobado';</code></pre>
     </footer>
 
     <script>
-      // Scroll reveal
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible");
-              observer.unobserve(e.target);
-            }
-          });
+      const I18N = {
+        es: {
+          pageTitle: "Laboratorio Interactivo de Bases de Datos Relacionales",
+          heroBadge: "Módulo 04 · Laboratorio SQL en vivo",
+          heroTitle: "Bases de datos relacionales: de modelo ER a conexión real",
+          heroLead: 'Explora las 10 tablas de <strong>plataforma_cursos</strong>, inspecciona llaves PK/FK, ejecuta consultas reales en vista Tabla o JSON, recorre módulos y lecciones y prueba el procedimiento almacenado <code>sp_matricular_usuario</code>.',
+          backHome: "Volver al inicio",
+          btnLoadCourses: "Cargar cursos",
+          btnRefresh: "Actualizar datos",
+          pendingTitle: "Base de datos pendiente de inicialización en el servidor.",
+          kpiCourses: "Cursos",
+          kpiPublished: "{n} publicados",
+          kpiStudents: "Estudiantes",
+          kpiStudentsSub: "rol estudiante",
+          kpiEnrollments: "Matrículas",
+          kpiAvgProgress: "{n}% promedio",
+          kpiRevenue: "Ingresos aprobados",
+          kpiPayments: "{n} pagos aprobados",
+          idxTitle: "Índice",
+          idx1: "1. Explorador ER interactivo",
+          idx2: "2. Consola en vivo (Tabla / JSON)",
+          idx3: "3. Drill-down Cursos → Lecciones",
+          idx4: "4. Lab sp_matricular_usuario",
+          idx5: "5. Consultas útiles",
+          scriptSource: "Script fuente:",
+          erTitle: "1) Explorador visual del esquema ER (10 tablas)",
+          erSub: "Haz clic en cualquier tabla para resaltar sus llaves foráneas y relaciones.",
+          erLegend: "PK = Primaria · FK = Foránea",
+          erTblLabel: "Tabla: {name}",
+          erRelLabel: "Relacionada con: {list}",
+          erMeta: "{cols} cols · {rels} rel",
+          colColumn: "Columna",
+          colType: "Tipo",
+          colKey: "Clave",
+          conTitle: "2) Consola de consultas en vivo",
+          conMetaIdle: "Pulsa un botón para ejecutar el endpoint real.",
+          conReady: "Listo",
+          conRunning: "Ejecutando...",
+          conDone: "Completada",
+          conErr: "Error",
+          viewTable: "Tabla",
+          qHealth: "Estado DB",
+          qCourses: "Vista Cursos",
+          qTop: "Top Estudiantes",
+          qRev: "Ingresos",
+          copySql: "Copiar SQL",
+          sqlCopied: "SQL copiado",
+          sqlPlaceholder: "Selecciona una consulta para ver el SQL.",
+          outPlaceholder: "Haz clic en un botón para consultar el backend.",
+          recordsMeta: "{ep} · {n} registro(s) · {ms} ms",
+          ddTitle: "3) Drill-down relacional: Curso → Módulos → Lecciones",
+          ddDesc: 'Consulta <code>GET /api/db/curso-detalle?id=N</code> con JOIN entre <code>cursos</code>, <code>modulos</code> y <code>lecciones</code>.',
+          ddEmpty: "Elige un curso arriba para explorar sus módulos y lecciones.",
+          ddLoading: "Consultando módulos y lecciones...",
+          ddNoMods: "Este curso aún no tiene módulos cargados.",
+          ddNoLessons: "Sin lecciones",
+          ddModule: "Módulo",
+          ddFree: "Gratis",
+          ddInstructor: "Instructor",
+          spTitle: "4) Laboratorio interactivo: <code>CALL sp_matricular_usuario</code>",
+          spDesc: 'Prueba reglas de negocio reales en MySQL / MariaDB: intentar matricular en un curso en <strong>borrador</strong> dispara un <code>SIGNAL SQLSTATE \'45000\'</code>; repetir una matrícula dispara la restricción <code>UNIQUE</code>.',
+          spStudent: "Estudiante",
+          spCourse: "Curso",
+          spRun: "Ejecutar SP",
+          spOkTitle: "Matrícula creada",
+          spRuleTitle: "Regla SQL aplicada",
+          matTitle: "Matrículas activas (ajusta progreso o elimina demos ID > 3)",
+          mStudent: "Estudiante",
+          mCourse: "Curso",
+          mStatus: "Estado",
+          mProgress: "Progreso",
+          mAction: "Acción",
+          mSeed: "Seed",
+          mDelTitle: "Eliminar demo",
+          progSaved: "Progreso guardado",
+          exTitle: "5) Consultas SQL útiles",
+          ex1: "Cursos por categoría",
+          ex2: "Ingreso total aprobado",
+          dbConnected: "Conectada: {db}",
+          dbDisconnected: "BD desconectada",
+          footerText: 'Laboratorio <strong>Node.js + MySQL / MariaDB</strong> · <strong>Eduardo Parra Márquez</strong>'
         },
+        en: {
+          pageTitle: "Interactive Relational Databases Lab",
+          heroBadge: "Module 04 · Live SQL Lab",
+          heroTitle: "Relational databases: from ER model to live connection",
+          heroLead: 'Explore all 10 tables in <strong>plataforma_cursos</strong>, inspect PK/FK keys, run live queries in Table or JSON view, drill down into modules and lessons, and test stored procedure <code>sp_matricular_usuario</code>.',
+          backHome: "Back to Home",
+          btnLoadCourses: "Load courses",
+          btnRefresh: "Refresh data",
+          pendingTitle: "Database pending initialization on the server.",
+          kpiCourses: "Courses",
+          kpiPublished: "{n} published",
+          kpiStudents: "Students",
+          kpiStudentsSub: "student role",
+          kpiEnrollments: "Enrollments",
+          kpiAvgProgress: "{n}% average",
+          kpiRevenue: "Approved revenue",
+          kpiPayments: "{n} approved payments",
+          idxTitle: "Index",
+          idx1: "1. Interactive ER explorer",
+          idx2: "2. Live console (Table / JSON)",
+          idx3: "3. Course → Lessons drill-down",
+          idx4: "4. sp_matricular_usuario lab",
+          idx5: "5. Useful SQL queries",
+          scriptSource: "Source script:",
+          erTitle: "1) Visual ER schema explorer (10 tables)",
+          erSub: "Click any table to highlight its foreign keys and related tables.",
+          erLegend: "PK = Primary · FK = Foreign",
+          erTblLabel: "Table: {name}",
+          erRelLabel: "Related to: {list}",
+          erMeta: "{cols} cols · {rels} rel",
+          colColumn: "Column",
+          colType: "Type",
+          colKey: "Key",
+          conTitle: "2) Live query console",
+          conMetaIdle: "Click a button to execute the live endpoint.",
+          conReady: "Ready",
+          conRunning: "Running...",
+          conDone: "Completed",
+          conErr: "Error",
+          viewTable: "Table",
+          qHealth: "DB Health",
+          qCourses: "Courses View",
+          qTop: "Top Students",
+          qRev: "Revenue",
+          copySql: "Copy SQL",
+          sqlCopied: "SQL copied",
+          sqlPlaceholder: "Select a query to inspect its SQL.",
+          outPlaceholder: "Click a button to query the backend.",
+          recordsMeta: "{ep} · {n} record(s) · {ms} ms",
+          ddTitle: "3) Relational drill-down: Course → Modules → Lessons",
+          ddDesc: 'Queries <code>GET /api/db/curso-detalle?id=N</code> joining <code>cursos</code>, <code>modulos</code>, and <code>lecciones</code>.',
+          ddEmpty: "Choose a course above to explore its modules and lessons.",
+          ddLoading: "Loading modules and lessons...",
+          ddNoMods: "This course has no modules loaded yet.",
+          ddNoLessons: "No lessons",
+          ddModule: "Module",
+          ddFree: "Free",
+          ddInstructor: "Instructor",
+          spTitle: "4) Interactive lab: <code>CALL sp_matricular_usuario</code>",
+          spDesc: 'Test real MySQL / MariaDB business rules: enrolling in a <strong>draft</strong> course triggers <code>SIGNAL SQLSTATE \'45000\'</code>; repeating an enrollment triggers the <code>UNIQUE</code> constraint.',
+          spStudent: "Student",
+          spCourse: "Course",
+          spRun: "Run SP",
+          spOkTitle: "Enrollment created",
+          spRuleTitle: "SQL rule triggered",
+          matTitle: "Active enrollments (adjust progress or delete demo rows ID > 3)",
+          mStudent: "Student",
+          mCourse: "Course",
+          mStatus: "Status",
+          mProgress: "Progress",
+          mAction: "Action",
+          mSeed: "Seed",
+          mDelTitle: "Delete demo",
+          progSaved: "Progress saved",
+          exTitle: "5) Useful SQL queries",
+          ex1: "Courses by category",
+          ex2: "Total approved revenue",
+          dbConnected: "Connected: {db}",
+          dbDisconnected: "DB disconnected",
+          footerText: '<strong>Node.js + MySQL / MariaDB</strong> lab · <strong>Eduardo Parra Márquez</strong>'
+        }
+      };
+
+      let currentLang = "es";
+      let selectedTable = "cursos";
+      let lastCatalogo = null;
+      let lastResumen = null;
+      let lastDbName = "plataforma_cursos";
+      let lastData = null;
+      let viewMode = "table";
+
+      const observer = new IntersectionObserver(
+        (entries) => { entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); } }); },
         { threshold: 0.08 }
       );
       document.querySelectorAll(".reveal:not(.visible)").forEach((el) => observer.observe(el));
 
-      // Interactive ER Schema
       const schema = [
         { name: "roles", icon: "bi-shield", related: ["usuarios"], cols: [["id_rol", "TINYINT UNSIGNED", "PK"], ["nombre", "VARCHAR(30)", "UQ"], ["creado_en", "TIMESTAMP", ""]] },
         { name: "categorias", icon: "bi-tags", related: ["cursos"], cols: [["id_categoria", "INT UNSIGNED", "PK"], ["nombre", "VARCHAR(80)", "UQ"], ["activa", "TINYINT(1)", ""]] },
-        { name: "usuarios", icon: "bi-person", related: ["roles", "perfiles_usuario", "cursos", "matriculas"], cols: [["id_usuario", "BIGINT UNSIGNED", "PK"], ["id_rol", "TINYINT UNSIGNED", "FK → roles"], ["email", "VARCHAR(150)", "UQ"], ["estado", "ENUM", ""]] },
-        { name: "perfiles_usuario", icon: "bi-person-vcard", related: ["usuarios"], cols: [["id_usuario", "BIGINT UNSIGNED", "PK / FK → usuarios"], ["bio", "VARCHAR(500)", ""], ["github_url", "VARCHAR(255)", ""], ["linkedin_url", "VARCHAR(255)", ""]] },
-        { name: "cursos", icon: "bi-journal-code", related: ["categorias", "usuarios", "modulos", "matriculas"], cols: [["id_curso", "BIGINT UNSIGNED", "PK"], ["id_categoria", "INT UNSIGNED", "FK → categorias"], ["id_instructor", "BIGINT UNSIGNED", "FK → usuarios"], ["estado", "ENUM", ""]] },
-        { name: "modulos", icon: "bi-collection", related: ["cursos", "lecciones"], cols: [["id_modulo", "BIGINT UNSIGNED", "PK"], ["id_curso", "BIGINT UNSIGNED", "FK → cursos"], ["titulo", "VARCHAR(150)", ""], ["orden", "INT UNSIGNED", "UQ"]] },
-        { name: "lecciones", icon: "bi-play-btn", related: ["modulos", "progreso_lecciones"], cols: [["id_leccion", "BIGINT UNSIGNED", "PK"], ["id_modulo", "BIGINT UNSIGNED", "FK → modulos"], ["tipo", "ENUM", ""], ["duracion_minutos", "SMALLINT", ""]] },
-        { name: "matriculas", icon: "bi-card-checklist", related: ["usuarios", "cursos", "progreso_lecciones", "pagos"], cols: [["id_matricula", "BIGINT UNSIGNED", "PK"], ["id_usuario", "BIGINT UNSIGNED", "FK → usuarios"], ["id_curso", "BIGINT UNSIGNED", "FK → cursos"], ["progreso_porcentaje", "DECIMAL(5,2)", "CHECK"]] },
-        { name: "progreso_lecciones", icon: "bi-check2-square", related: ["matriculas", "lecciones"], cols: [["id_progreso", "BIGINT UNSIGNED", "PK"], ["id_matricula", "BIGINT UNSIGNED", "FK → matriculas"], ["id_leccion", "BIGINT UNSIGNED", "FK → lecciones"], ["completada", "TINYINT(1)", ""]] },
-        { name: "pagos", icon: "bi-credit-card", related: ["matriculas"], cols: [["id_pago", "BIGINT UNSIGNED", "PK"], ["id_matricula", "BIGINT UNSIGNED", "FK → matriculas"], ["referencia_externa", "VARCHAR(80)", "UQ"], ["monto", "DECIMAL(10,2)", "CHECK"], ["estado", "ENUM", ""]] }
+        { name: "usuarios", icon: "bi-person", related: ["roles", "perfiles_usuario", "cursos", "matriculas"], cols: [["id_usuario", "BIGINT UNSIGNED", "PK"], ["id_rol", "TINYINT UNSIGNED", "FK -> roles"], ["email", "VARCHAR(150)", "UQ"], ["estado", "ENUM", ""]] },
+        { name: "perfiles_usuario", icon: "bi-person-vcard", related: ["usuarios"], cols: [["id_usuario", "BIGINT UNSIGNED", "PK / FK -> usuarios"], ["bio", "VARCHAR(500)", ""], ["github_url", "VARCHAR(255)", ""], ["linkedin_url", "VARCHAR(255)", ""]] },
+        { name: "cursos", icon: "bi-journal-code", related: ["categorias", "usuarios", "modulos", "matriculas"], cols: [["id_curso", "BIGINT UNSIGNED", "PK"], ["id_categoria", "INT UNSIGNED", "FK -> categorias"], ["id_instructor", "BIGINT UNSIGNED", "FK -> usuarios"], ["estado", "ENUM", ""]] },
+        { name: "modulos", icon: "bi-collection", related: ["cursos", "lecciones"], cols: [["id_modulo", "BIGINT UNSIGNED", "PK"], ["id_curso", "BIGINT UNSIGNED", "FK -> cursos"], ["titulo", "VARCHAR(150)", ""], ["orden", "INT UNSIGNED", "UQ"]] },
+        { name: "lecciones", icon: "bi-play-btn", related: ["modulos", "progreso_lecciones"], cols: [["id_leccion", "BIGINT UNSIGNED", "PK"], ["id_modulo", "BIGINT UNSIGNED", "FK -> modulos"], ["tipo", "ENUM", ""], ["duracion_minutos", "SMALLINT", ""]] },
+        { name: "matriculas", icon: "bi-card-checklist", related: ["usuarios", "cursos", "progreso_lecciones", "pagos"], cols: [["id_matricula", "BIGINT UNSIGNED", "PK"], ["id_usuario", "BIGINT UNSIGNED", "FK -> usuarios"], ["id_curso", "BIGINT UNSIGNED", "FK -> cursos"], ["progreso_porcentaje", "DECIMAL(5,2)", "CHECK"]] },
+        { name: "progreso_lecciones", icon: "bi-check2-square", related: ["matriculas", "lecciones"], cols: [["id_progreso", "BIGINT UNSIGNED", "PK"], ["id_matricula", "BIGINT UNSIGNED", "FK -> matriculas"], ["id_leccion", "BIGINT UNSIGNED", "FK -> lecciones"], ["completada", "TINYINT(1)", ""]] },
+        { name: "pagos", icon: "bi-credit-card", related: ["matriculas"], cols: [["id_pago", "BIGINT UNSIGNED", "PK"], ["id_matricula", "BIGINT UNSIGNED", "FK -> matriculas"], ["referencia_externa", "VARCHAR(80)", "UQ"], ["monto", "DECIMAL(10,2)", "CHECK"], ["estado", "ENUM", ""]] }
       ];
 
       const erGrid = document.getElementById("er-grid");
@@ -480,36 +526,40 @@ WHERE estado = 'aprobado';</code></pre>
       const erRel = document.getElementById("er-detail-rel");
       const erTbody = document.querySelector("#er-detail-table tbody");
 
+      function renderErGrid() {
+        const d = I18N[currentLang];
+        erGrid.innerHTML = "";
+        schema.forEach((t) => {
+          const card = document.createElement("div");
+          card.className = "er-table";
+          card.dataset.table = t.name;
+          card.innerHTML = `<div class="er-table-name"><i class="bi ${t.icon} me-1 text-success"></i>${t.name}</div><small class="text-secondary">${d.erMeta.replace("{cols}", t.cols.length).replace("{rels}", t.related.length)}</small>`;
+          card.addEventListener("click", () => selectTable(t.name));
+          erGrid.appendChild(card);
+        });
+        selectTable(selectedTable);
+      }
+
       function selectTable(tableName) {
+        selectedTable = tableName;
+        const d = I18N[currentLang];
         const t = schema.find((item) => item.name === tableName) || schema[4];
         erGrid.querySelectorAll(".er-table").forEach((el) => {
           const n = el.dataset.table;
           el.classList.toggle("active", n === t.name);
           el.classList.toggle("related", n !== t.name && t.related.includes(n));
         });
-        erTitle.textContent = `Tabla: ${t.name}`;
-        erRel.textContent = `Relacionada con: ${t.related.join(", ")}`;
+        erTitle.textContent = d.erTblLabel.replace("{name}", t.name);
+        erRel.textContent = d.erRelLabel.replace("{list}", t.related.join(", "));
         erTbody.innerHTML = t.cols
           .map(([c, type, key]) => `<tr><td><code>${c}</code></td><td class="text-secondary small">${type}</td><td>${key ? `<span class="badge ${key.includes("PK") ? "text-bg-primary" : key.includes("FK") ? "text-bg-warning" : "text-bg-light border text-dark"}">${key}</span>` : ""}</td></tr>`)
           .join("");
       }
 
-      schema.forEach((t) => {
-        const card = document.createElement("div");
-        card.className = "er-table";
-        card.dataset.table = t.name;
-        card.innerHTML = `<div class="er-table-name"><i class="bi ${t.icon} me-1 text-success"></i>${t.name}</div><small class="text-secondary">${t.cols.length} cols · ${t.related.length} rel</small>`;
-        card.addEventListener("click", () => selectTable(t.name));
-        erGrid.appendChild(card);
-      });
-      selectTable("cursos");
-
-      // Count-up animation
       function animateNumber(el, target, prefix = "", suffix = "") {
         const start = performance.now();
-        const duration = 650;
         function tick(now) {
-          const p = Math.min(1, (now - start) / duration);
+          const p = Math.min(1, (now - start) / 600);
           const eased = 1 - Math.pow(1 - p, 3);
           const val = target * eased;
           el.textContent = `${prefix}${Number.isInteger(target) ? Math.round(val) : val.toFixed(2)}${suffix}`;
@@ -518,103 +568,61 @@ WHERE estado = 'aprobado';</code></pre>
         requestAnimationFrame(tick);
       }
 
-      // Live DB State Loader
-      const dbDot = document.getElementById("db-dot");
-      const dbLabel = document.getElementById("db-status-label");
-      const pendingBanner = document.getElementById("db-pending-banner");
-      const pendingDetail = document.getElementById("db-pending-detail");
-
-      async function loadAllLive() {
-        try {
-          const healthRes = await fetch("/api/db/health");
-          const healthData = await healthRes.json();
-          if (!healthRes.ok) {
-            throw new Error(healthData.detail || healthData.message || "Sin conexión a BD");
-          }
-
-          dbDot.className = "status-dot ok";
-          dbLabel.textContent = `Conectada: ${healthData.database || "plataforma_cursos"}`;
-          pendingBanner.classList.add("d-none");
-
-          const [resumenRes, catalogoRes] = await Promise.all([
-            fetch("/api/db/resumen"),
-            fetch("/api/db/catalogo")
-          ]);
-          const resumen = await resumenRes.json();
-          const catalogo = await catalogoRes.json();
-
-          animateNumber(document.getElementById("kpi-cursos"), resumen.total_cursos);
-          document.getElementById("kpi-cursos-sub").textContent = `${resumen.cursos_publicados} publicados`;
-          animateNumber(document.getElementById("kpi-estudiantes"), resumen.total_estudiantes);
-          animateNumber(document.getElementById("kpi-matriculas"), resumen.total_matriculas);
-          document.getElementById("kpi-progreso-sub").textContent = `${resumen.progreso_promedio}% promedio`;
-          animateNumber(document.getElementById("kpi-ingresos"), resumen.ingresos_aprobados, "$");
-          document.getElementById("kpi-pagos-sub").textContent = `${resumen.total_pagos_aprobados} pagos aprobados`;
-
-          renderCatalogo(catalogo);
-        } catch (err) {
-          dbDot.className = "status-dot err";
-          dbLabel.textContent = "BD desconectada";
-          pendingBanner.classList.remove("d-none");
-          pendingDetail.textContent = ` (${err.message}). El explorador ER y los ejemplos SQL siguen disponibles.`;
-        }
+      function renderResumen(resumen) {
+        if (!resumen) return;
+        const d = I18N[currentLang];
+        animateNumber(document.getElementById("kpi-cursos"), resumen.total_cursos);
+        document.getElementById("kpi-cursos-sub").textContent = d.kpiPublished.replace("{n}", resumen.cursos_publicados);
+        animateNumber(document.getElementById("kpi-estudiantes"), resumen.total_estudiantes);
+        animateNumber(document.getElementById("kpi-matriculas"), resumen.total_matriculas);
+        document.getElementById("kpi-progreso-sub").textContent = d.kpiAvgProgress.replace("{n}", resumen.progreso_promedio);
+        animateNumber(document.getElementById("kpi-ingresos"), resumen.ingresos_aprobados, "$");
+        document.getElementById("kpi-pagos-sub").textContent = d.kpiPayments.replace("{n}", resumen.total_pagos_aprobados);
       }
 
       function renderCatalogo(catalogo) {
+        if (!catalogo) return;
+        const d = I18N[currentLang];
         const spUser = document.getElementById("sp-user");
         const spCourse = document.getElementById("sp-course");
         const courseButtons = document.getElementById("course-buttons");
         const tbody = document.querySelector("#matriculas-table tbody");
 
-        spUser.innerHTML = catalogo.estudiantes
-          .map((u) => `<option value="${u.id_usuario}">${u.nombre_completo} (ID ${u.id_usuario})</option>`)
-          .join("");
-        spCourse.innerHTML = catalogo.cursos
-          .map((c) => `<option value="${c.id_curso}">${c.titulo} [${c.estado}]</option>`)
-          .join("");
+        spUser.innerHTML = catalogo.estudiantes.map((u) => `<option value="${u.id_usuario}">${u.nombre_completo} (ID ${u.id_usuario})</option>`).join("");
+        spCourse.innerHTML = catalogo.cursos.map((c) => `<option value="${c.id_curso}">${c.titulo} [${c.estado}]</option>`).join("");
+        courseButtons.innerHTML = catalogo.cursos.map((c) => `<button class="btn btn-sm ${c.estado === "publicado" ? "btn-outline-primary" : "btn-outline-secondary"} course-pill" data-course-id="${c.id_curso}"><i class="bi bi-book me-1"></i>${c.titulo} <span class="badge text-bg-light text-dark ms-1">${c.estado}</span></button>`).join("");
+        courseButtons.querySelectorAll("[data-course-id]").forEach((btn) => btn.addEventListener("click", () => loadCourseDetail(btn.dataset.courseId)));
 
-        courseButtons.innerHTML = catalogo.cursos
-          .map((c) => `<button class="btn btn-sm ${c.estado === "publicado" ? "btn-outline-primary" : "btn-outline-secondary"} course-pill" data-course-id="${c.id_curso}"><i class="bi bi-book me-1"></i>${c.titulo} <span class="badge text-bg-light text-dark ms-1">${c.estado}</span></button>`)
-          .join("");
-
-        courseButtons.querySelectorAll("[data-course-id]").forEach((btn) => {
-          btn.addEventListener("click", () => loadCourseDetail(btn.dataset.courseId));
-        });
-
-        tbody.innerHTML = catalogo.matriculas
-          .map((m) => `
-            <tr>
-              <td>${m.id_matricula}</td>
-              <td>${m.estudiante}</td>
-              <td>${m.curso}</td>
-              <td><span class="badge ${m.estado === "finalizada" ? "text-bg-success" : "text-bg-primary"}">${m.estado}</span></td>
-              <td>
-                <div class="d-flex align-items-center gap-2">
-                  <input type="range" class="form-range m-0 prog-slider" min="0" max="100" value="${Number(m.progreso_porcentaje)}" data-id="${m.id_matricula}" />
-                  <small class="fw-semibold prog-val">${Math.round(Number(m.progreso_porcentaje))}%</small>
-                </div>
-              </td>
-              <td>
-                ${m.id_matricula > 3 ? `<button class="btn btn-sm btn-outline-danger btn-del-mat" data-id="${m.id_matricula}" title="Eliminar demo"><i class="bi bi-trash3"></i></button>` : `<span class="badge text-bg-light border text-secondary">Seed</span>`}
-              </td>
-            </tr>
-          `)
-          .join("");
+        tbody.innerHTML = catalogo.matriculas.map((m) => `
+          <tr>
+            <td>${m.id_matricula}</td>
+            <td>${m.estudiante}</td>
+            <td>${m.curso}</td>
+            <td><span class="badge ${m.estado === "finalizada" ? "text-bg-success" : "text-bg-primary"}">${m.estado}</span></td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range m-0 prog-slider" min="0" max="100" value="${Number(m.progreso_porcentaje)}" data-id="${m.id_matricula}" />
+                <small class="fw-semibold prog-val">${Math.round(Number(m.progreso_porcentaje))}%</small>
+              </div>
+            </td>
+            <td>
+              ${m.id_matricula > 3 ? `<button class="btn btn-sm btn-outline-danger btn-del-mat" data-id="${m.id_matricula}" title="${d.mDelTitle}"><i class="bi bi-trash3"></i></button>` : `<span class="badge text-bg-light border text-secondary">${d.mSeed}</span>`}
+            </td>
+          </tr>
+        `).join("");
 
         tbody.querySelectorAll(".prog-slider").forEach((slider) => {
           const label = slider.parentElement.querySelector(".prog-val");
           slider.addEventListener("input", () => (label.textContent = `${slider.value}%`));
           slider.addEventListener("change", async () => {
             await fetch("/api/db/progreso", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
+              method: "POST", headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ id_matricula: Number(slider.dataset.id), progreso_porcentaje: Number(slider.value) })
             });
-            Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Progreso guardado", showConfirmButton: false, timer: 1600 });
+            Swal.fire({ toast: true, position: "top-end", icon: "success", title: I18N[currentLang].progSaved, showConfirmButton: false, timer: 1600 });
             loadAllLive();
           });
         });
-
         tbody.querySelectorAll(".btn-del-mat").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const res = await fetch(`/api/db/matricula?id=${btn.dataset.id}`, { method: "DELETE" });
@@ -625,9 +633,39 @@ WHERE estado = 'aprobado';</code></pre>
         });
       }
 
+      const dbDot = document.getElementById("db-dot");
+      const dbLabel = document.getElementById("db-status-label");
+      const pendingBanner = document.getElementById("db-pending-banner");
+      const pendingDetail = document.getElementById("db-pending-detail");
+
+      async function loadAllLive() {
+        const d = I18N[currentLang];
+        try {
+          const healthRes = await fetch("/api/db/health");
+          const healthData = await healthRes.json();
+          if (!healthRes.ok) throw new Error(healthData.detail || healthData.message || "DB error");
+          lastDbName = healthData.database || "plataforma_cursos";
+          dbDot.className = "status-dot ok";
+          dbLabel.textContent = d.dbConnected.replace("{db}", lastDbName);
+          pendingBanner.classList.add("d-none");
+
+          const [resumenRes, catalogoRes] = await Promise.all([fetch("/api/db/resumen"), fetch("/api/db/catalogo")]);
+          lastResumen = await resumenRes.json();
+          lastCatalogo = await catalogoRes.json();
+          renderResumen(lastResumen);
+          renderCatalogo(lastCatalogo);
+        } catch (err) {
+          dbDot.className = "status-dot err";
+          dbLabel.textContent = d.dbDisconnected;
+          pendingBanner.classList.remove("d-none");
+          pendingDetail.textContent = ` (${err.message})`;
+        }
+      }
+
       async function loadCourseDetail(id) {
+        const d = I18N[currentLang];
         const container = document.getElementById("drilldown-content");
-        container.innerHTML = "Consultando módulos y lecciones...";
+        container.textContent = d.ddLoading;
         try {
           const res = await fetch(`/api/db/curso-detalle?id=${id}`);
           const data = await res.json();
@@ -636,61 +674,40 @@ WHERE estado = 'aprobado';</code></pre>
           const modsHtml = modulos.length
             ? modulos.map((m) => `
               <div class="border rounded-3 p-2 mb-2 bg-light">
-                <div class="fw-bold text-dark"><i class="bi bi-folder2-open text-primary me-1"></i>Módulo ${m.orden}: ${m.titulo}</div>
+                <div class="fw-bold text-dark"><i class="bi bi-folder2-open text-primary me-1"></i>${d.ddModule} ${m.orden}: ${m.titulo}</div>
                 <ul class="mb-0 mt-1 small">
-                  ${m.lecciones.map((l) => `<li><strong>${l.titulo}</strong> <span class="badge text-bg-secondary">${l.tipo}</span> ${l.duracion_minutos} min ${l.es_gratis ? '<span class="badge text-bg-success">Gratis</span>' : ""}</li>`).join("") || '<li class="text-secondary">Sin lecciones</li>'}
+                  ${m.lecciones.map((l) => `<li><strong>${l.titulo}</strong> <span class="badge text-bg-secondary">${l.tipo}</span> ${l.duracion_minutos} min ${l.es_gratis ? `<span class="badge text-bg-success">${d.ddFree}</span>` : ""}</li>`).join("") || `<li class="text-secondary">${d.ddNoLessons}</li>`}
                 </ul>
               </div>`).join("")
-            : '<div class="alert alert-secondary mb-0">Este curso aún no tiene módulos cargados.</div>';
-
-          container.innerHTML = `
-            <div class="mb-2">
-              <h3 class="h6 fw-bold text-dark mb-1">${curso.titulo}</h3>
-              <p class="small mb-2">${curso.descripcion}</p>
-              <span class="badge text-bg-info me-1">${curso.categoria}</span>
-              <span class="badge text-bg-dark me-1">Instructor: ${curso.instructor}</span>
-              <span class="badge text-bg-success">$${curso.precio}</span>
-            </div>
-            ${modsHtml}
-          `;
+            : `<div class="alert alert-secondary mb-0">${d.ddNoMods}</div>`;
+          container.innerHTML = `<div class="mb-2"><h3 class="h6 fw-bold text-dark mb-1">${curso.titulo}</h3><p class="small mb-2">${curso.descripcion}</p><span class="badge text-bg-info me-1">${curso.categoria}</span><span class="badge text-bg-dark me-1">${d.ddInstructor}: ${curso.instructor}</span><span class="badge text-bg-success">$${curso.precio}</span></div>${modsHtml}`;
         } catch (err) {
           container.innerHTML = `<div class="alert alert-danger mb-0">${err.message}</div>`;
         }
       }
 
-      // Stored Procedure Form
       document.getElementById("sp-form").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const d = I18N[currentLang];
         const id_usuario = Number(document.getElementById("sp-user").value);
         const id_curso = Number(document.getElementById("sp-course").value);
-        const out = document.getElementById("sp-output");
-
         const res = await fetch("/api/db/matricular", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id_usuario, id_curso })
         });
         const data = await res.json();
-        out.textContent = JSON.stringify(data, null, 2);
-
-        Swal.fire({
-          icon: res.ok ? "success" : "warning",
-          title: res.ok ? "Matrícula creada" : "Regla SQL aplicada",
-          text: data.message
-        });
+        document.getElementById("sp-output").textContent = JSON.stringify(data, null, 2);
+        Swal.fire({ icon: res.ok ? "success" : "warning", title: res.ok ? d.spOkTitle : d.spRuleTitle, text: data.message });
         if (res.ok) loadAllLive();
       });
 
-      // Query Console with Table / JSON toggle
       const queryMap = {
-        health: { title: "Estado de conexión", endpoint: "/api/db/health", sql: "SELECT 1 AS ok;" },
-        cursos: { title: "Resumen de cursos (vw_resumen_cursos)", endpoint: "/api/db/cursos", sql: "SELECT * FROM vw_resumen_cursos ORDER BY id_curso;" },
-        top: { title: "Top estudiantes", endpoint: "/api/db/estudiantes-top", sql: "SELECT u.id_usuario, CONCAT(u.nombre,' ',u.apellido) AS estudiante, c.titulo AS curso, m.progreso_porcentaje FROM matriculas m JOIN usuarios u ON u.id_usuario=m.id_usuario JOIN cursos c ON c.id_curso=m.id_curso WHERE u.id_rol=3 ORDER BY m.progreso_porcentaje DESC;" },
-        ingresos: { title: "Ingresos aprobados", endpoint: "/api/db/ingresos", sql: "SELECT ROUND(COALESCE(SUM(monto),0),2) AS ingresos_aprobados, COUNT(*) AS total_pagos_aprobados FROM pagos WHERE estado='aprobado';" }
+        health: { endpoint: "/api/db/health", sql: "SELECT 1 AS ok;" },
+        cursos: { endpoint: "/api/db/cursos", sql: "SELECT * FROM vw_resumen_cursos ORDER BY id_curso;" },
+        top: { endpoint: "/api/db/estudiantes-top", sql: "SELECT u.id_usuario, CONCAT(u.nombre,' ',u.apellido) AS estudiante, c.titulo AS curso, m.progreso_porcentaje FROM matriculas m JOIN usuarios u ON u.id_usuario=m.id_usuario JOIN cursos c ON c.id_curso=m.id_curso WHERE u.id_rol=3 ORDER BY m.progreso_porcentaje DESC;" },
+        ingresos: { endpoint: "/api/db/ingresos", sql: "SELECT ROUND(COALESCE(SUM(monto),0),2) AS ingresos_aprobados, COUNT(*) AS total_pagos_aprobados FROM pagos WHERE estado='aprobado';" }
       };
 
-      let lastData = null;
-      let viewMode = "table";
       const output = document.getElementById("output");
       const tableWrap = document.getElementById("result-table-wrap");
       const querySql = document.getElementById("query-sql");
@@ -701,7 +718,6 @@ WHERE estado = 'aprobado';</code></pre>
       function renderResult() {
         if (lastData === null) return;
         output.textContent = JSON.stringify(lastData, null, 2);
-
         const rows = Array.isArray(lastData) ? lastData : [lastData];
         if (viewMode === "table" && rows.length && typeof rows[0] === "object") {
           const cols = Object.keys(rows[0]);
@@ -728,38 +744,90 @@ WHERE estado = 'aprobado';</code></pre>
       });
       document.getElementById("btn-copy-sql").addEventListener("click", () => {
         navigator.clipboard?.writeText(querySql.textContent);
-        Swal.fire({ toast: true, position: "top-end", icon: "success", title: "SQL copiado", showConfirmButton: false, timer: 1600 });
+        Swal.fire({ toast: true, position: "top-end", icon: "success", title: I18N[currentLang].sqlCopied, showConfirmButton: false, timer: 1600 });
       });
 
       document.querySelectorAll(".query-action").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const cfg = queryMap[btn.dataset.query];
+          const d = I18N[currentLang];
+          const key = btn.dataset.query;
+          const cfg = queryMap[key];
           const start = performance.now();
-          queryTitle.textContent = cfg.title;
+          queryTitle.textContent = btn.textContent.trim();
           querySql.textContent = cfg.sql;
-          queryStatus.textContent = "Ejecutando...";
+          queryStatus.textContent = d.conRunning;
           queryStatus.className = "badge text-bg-warning";
-
           try {
             const res = await fetch(cfg.endpoint);
             const data = await res.json();
             const ms = Math.round(performance.now() - start);
             lastData = data;
             renderResult();
-            queryStatus.textContent = res.ok ? "Completada" : "Error";
+            queryStatus.textContent = res.ok ? d.conDone : d.conErr;
             queryStatus.className = `badge ${res.ok ? "text-bg-success" : "text-bg-danger"}`;
-            queryMeta.textContent = `${cfg.endpoint} · ${Array.isArray(data) ? data.length : 1} registro(s) · ${ms} ms`;
+            queryMeta.textContent = d.recordsMeta.replace("{ep}", cfg.endpoint).replace("{n}", Array.isArray(data) ? data.length : 1).replace("{ms}", ms);
           } catch (err) {
             lastData = { error: err.message };
             renderResult();
-            queryStatus.textContent = "Error";
+            queryStatus.textContent = d.conErr;
             queryStatus.className = "badge text-bg-danger";
           }
         });
       });
 
+      function applyLang(lang, persist = true) {
+        currentLang = lang === "en" ? "en" : "es";
+        if (persist) localStorage.setItem("tw_lang", currentLang);
+        document.documentElement.lang = currentLang;
+        const d = I18N[currentLang];
+        document.title = d.pageTitle;
+        document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+          const active = btn.dataset.setLang === currentLang;
+          btn.className = `btn btn-sm ${active ? "btn-dark active" : "btn-outline-dark"}`;
+        });
+        document.querySelectorAll("[data-home-link]").forEach((a) => { a.href = `/?lang=${currentLang}`; });
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          if (d[el.dataset.i18n] !== undefined) el.textContent = d[el.dataset.i18n];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          if (d[el.dataset.i18nHtml] !== undefined) el.innerHTML = d[el.dataset.i18nHtml];
+        });
+        if (lastData === null) {
+          querySql.textContent = d.sqlPlaceholder;
+          output.textContent = d.outPlaceholder;
+          queryStatus.textContent = d.conReady;
+          queryMeta.textContent = d.conMetaIdle;
+        }
+        document.getElementById("drilldown-content").textContent = d.ddEmpty;
+        renderErGrid();
+        if (lastResumen) {
+          dbLabel.textContent = d.dbConnected.replace("{db}", lastDbName);
+          renderResumen(lastResumen);
+        }
+        if (lastCatalogo) renderCatalogo(lastCatalogo);
+      }
+
+      document.querySelectorAll("[data-set-lang]").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.setLang, true)));
       document.getElementById("btn-refresh-all").addEventListener("click", loadAllLive);
-      loadAllLive();
+
+      async function initLocale() {
+        const qLang = new URLSearchParams(window.location.search).get("lang");
+        if (qLang === "es" || qLang === "en") applyLang(qLang, true);
+        else {
+          const saved = localStorage.getItem("tw_lang");
+          if (saved === "es" || saved === "en") applyLang(saved, false);
+          else {
+            let detected = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es";
+            try {
+              const r = await fetch("/api/locale");
+              if (r.ok) { const loc = await r.json(); detected = loc.lang === "en" ? "en" : "es"; }
+            } catch {}
+            applyLang(detected, false);
+          }
+        }
+        loadAllLive();
+      }
+      initLocale();
     </script>
   </body>
 </html>

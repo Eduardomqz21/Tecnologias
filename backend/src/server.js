@@ -21,9 +21,46 @@ const mimeTypes = {
   ".ico": "image/x-icon"
 };
 
-function sendJson(res, statusCode, data) {
-  res.writeHead(statusCode, { "Content-Type": "application/json; charset=UTF-8" });
+function sendJson(res, statusCode, data, extraHeaders = {}) {
+  res.writeHead(statusCode, { "Content-Type": "application/json; charset=UTF-8", ...extraHeaders });
   res.end(JSON.stringify(data, null, 2));
+}
+
+const SPANISH_COUNTRIES = new Set([
+  "MX", "ES", "AR", "CO", "CL", "PE", "VE", "EC", "GT", "CU",
+  "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PA", "UY", "PR", "GQ"
+]);
+
+function detectRequestLocale(req, url) {
+  const queryLang = url && url.searchParams ? url.searchParams.get("lang") : null;
+  const rawCountry = req.headers["cf-ipcountry"] || req.headers["x-country-code"] || "";
+  const country = String(rawCountry).trim().toUpperCase();
+  const validCountry = /^[A-Z]{2}$/.test(country) && country !== "XX" && country !== "T1" ? country : null;
+
+  if (queryLang === "es" || queryLang === "en") {
+    return { lang: queryLang, country: validCountry, source: "query" };
+  }
+
+  if (validCountry) {
+    return {
+      lang: SPANISH_COUNTRIES.has(validCountry) ? "es" : "en",
+      country: validCountry,
+      source: "geo"
+    };
+  }
+
+  const acceptLang = String(req.headers["accept-language"] || "").toLowerCase();
+  if (acceptLang) {
+    const primary = acceptLang.split(",")[0].trim();
+    if (primary.startsWith("es")) {
+      return { lang: "es", country: null, source: "accept-language" };
+    }
+    if (primary) {
+      return { lang: "en", country: null, source: "accept-language" };
+    }
+  }
+
+  return { lang: "es", country: null, source: "default" };
 }
 
 function readJsonBody(req, maxBytes = 16384) {
@@ -69,7 +106,24 @@ async function handleApiRequest(req, res, url) {
   const { pathname, searchParams } = url;
   const method = (req.method || "GET").toUpperCase();
 
+  if (pathname === "/api/locale" && method === "GET") {
+    const locale = detectRequestLocale(req, url);
+    sendJson(res, 200, locale, { Vary: "CF-IPCountry, Accept-Language" });
+    return true;
+  }
+
   if (pathname === "/api/tecnologias" && method === "GET") {
+    const isEn = searchParams.get("lang") === "en";
+    if (isEn) {
+      sendJson(res, 200, {
+        topic: "Full-Stack Sample",
+        frontend: ["HTML5", "CSS3", "JavaScript", "Bootstrap 5", "SweetAlert2"],
+        backend: ["Node.js", "MySQL / MariaDB"],
+        practice: "Connect frontend, backend, and relational database with real SQL queries"
+      });
+      return true;
+    }
+
     sendJson(res, 200, {
       tema: "Stack de ejemplo",
       frontend: ["HTML5", "CSS3", "JavaScript", "Bootstrap 5", "SweetAlert2"],
