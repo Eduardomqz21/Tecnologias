@@ -5,7 +5,7 @@
 -- =========================================================
 
 DROP DATABASE IF EXISTS plataforma_cursos;
-CREATE DATABASE plataforma_cursos CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE plataforma_cursos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE plataforma_cursos;
 
 -- =========================================================

@@ -7,9 +7,12 @@
 </p>
 
 <p align="center">
+  <a href="https://tecnologiasweb.lalolab.dev" target="_blank">
+    <img src="https://img.shields.io/badge/Demo_en_Vivo-tecnologiasweb.lalolab.dev-D4E6DC?style=flat-square&labelColor=23272D&logo=cloudflare&logoColor=FAF8F5" alt="Demo en vivo: tecnologiasweb.lalolab.dev" />
+  </a>
   <img src="https://img.shields.io/badge/HTML5_y_CSS3-Bootstrap_5-F4E9CA?style=flat-square&labelColor=23272D&logo=html5&logoColor=FAF8F5" alt="HTML5, CSS3 y Bootstrap 5" />
   <img src="https://img.shields.io/badge/Backend-Node.js_18%2B-D4E6DC?style=flat-square&labelColor=23272D&logo=nodedotjs&logoColor=FAF8F5" alt="Node.js 18+" />
-  <img src="https://img.shields.io/badge/Base_de_Datos-MySQL_8-D5E6F3?style=flat-square&labelColor=23272D&logo=mysql&logoColor=FAF8F5" alt="MySQL 8" />
+  <img src="https://img.shields.io/badge/Base_de_Datos-MySQL_%2F_MariaDB-D5E6F3?style=flat-square&labelColor=23272D&logo=mysql&logoColor=FAF8F5" alt="MySQL / MariaDB" />
   <img src="https://img.shields.io/badge/Licencia-MIT-DCDCF4?style=flat-square&labelColor=23272D" alt="Licencia MIT" />
 </p>
 
@@ -59,7 +62,7 @@ npm install
 copy .env.example .env   # Configura PORT, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD y DB_NAME
 ```
 
-1. Ejecuta [`docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql`](./docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql) en MySQL.
+1. Importa la base de datos automáticamente con `npm run db:setup` (o pasando credenciales admin: `DB_ADMIN_USER=root DB_ADMIN_PASSWORD=... npm run db:setup`) — o ejecuta [`docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql`](./docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql) en MySQL / MariaDB.
 2. Inicia el servidor:
    ```bash
    npm start
@@ -99,5 +102,5 @@ Distribuido bajo la **Licencia MIT** — consulta [LICENSE](./LICENSE).
 ---
 
 <p align="center">
-  <sub>Creado por <strong>Eduardo Parra Márquez</strong> (<a href="https://github.com/Eduardomqz21">@Eduardomqz21</a>) · <a href="https://www.lalolab.dev">www.lalolab.dev</a> · <a href="mailto:edy21_@outlook.com">edy21_@outlook.com</a></sub>
+  <sub>Creado por <strong>Eduardo Parra Márquez</strong> (<a href="https://github.com/Eduardomqz21">@Eduardomqz21</a>) · <a href="https://www.lalolab.dev">www.lalolab.dev</a> · <a href="https://www.linkedin.com/in/eduardo-isaias-parra-m%C3%A1rquez-532667456">LinkedIn</a> · <a href="mailto:edy21_@outlook.com">edy21_@outlook.com</a></sub>
 </p>

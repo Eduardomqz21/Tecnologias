@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tecnologías Web | Inicio</title>
+    <title>Tecnologías Web | Guía Interactiva Full-Stack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -16,153 +16,707 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
       :root {
-        --brand-a: #0f172a;
-        --brand-b: #0b3b63;
-        --brand-c: #0f766e;
-        --brand-d: #d97706;
-        --ink: #111827;
-        --line: rgba(100, 116, 139, 0.28);
+        --ink: #0f172a;
+        --muted: #475569;
+        --surface: rgba(255, 255, 255, 0.86);
+        --card-bg: rgba(255, 255, 255, 0.94);
+        --line: rgba(148, 163, 184, 0.28);
+        --brand-a: #0284c7;
+        --brand-b: #0f766e;
+        --brand-c: #d97706;
+        --brand-d: #6366f1;
+        --bg-base: #f8fafc;
+        --shadow: 0 20px 54px rgba(15, 23, 42, 0.1);
+        --code-bg: #0b1220;
+        --code-ink: #e2e8f0;
+      }
+
+      [data-theme="dark"] {
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --surface: rgba(15, 23, 42, 0.82);
+        --card-bg: rgba(30, 41, 59, 0.88);
+        --line: rgba(148, 163, 184, 0.2);
+        --bg-base: #0b1120;
+        --shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
+        margin: 0;
         font-family: "Outfit", "Segoe UI", sans-serif;
         color: var(--ink);
-        background:
-          radial-gradient(circle at 18% 10%, rgba(217, 119, 6, 0.2), transparent 36%),
-          radial-gradient(circle at 86% 2%, rgba(15, 118, 110, 0.2), transparent 34%),
-          radial-gradient(circle at 78% 86%, rgba(37, 99, 235, 0.14), transparent 30%),
-          linear-gradient(130deg, #fffbeb, #f8fafc 42%, #ecfeff);
+        background-color: var(--bg-base);
         min-height: 100vh;
+        overflow-x: hidden;
+        transition: background-color 0.35s ease, color 0.35s ease;
       }
 
-      .hero {
-        border: 1px solid var(--line);
-        border-radius: 1.25rem;
-        box-shadow: 0 20px 54px rgba(2, 8, 23, 0.14);
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(8px);
+      /* Animated Mesh Orbs Background */
+      .bg-mesh {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
       }
 
-      .hero h1 {
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(75px);
+        opacity: 0.42;
+        animation: floatOrb 18s ease-in-out infinite alternate;
+      }
+
+      [data-theme="dark"] .orb {
+        opacity: 0.24;
+      }
+
+      .orb-1 {
+        width: 460px;
+        height: 460px;
+        background: radial-gradient(circle, #f59e0b, transparent 70%);
+        top: -120px;
+        left: -100px;
+      }
+
+      .orb-2 {
+        width: 520px;
+        height: 520px;
+        background: radial-gradient(circle, #0d9488, transparent 70%);
+        top: -80px;
+        right: -140px;
+        animation-delay: -5s;
+        animation-duration: 22s;
+      }
+
+      .orb-3 {
+        width: 440px;
+        height: 440px;
+        background: radial-gradient(circle, #6366f1, transparent 70%);
+        bottom: -140px;
+        left: 35%;
+        animation-delay: -10s;
+        animation-duration: 25s;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(40px, 35px) scale(1.08);
+        }
+        100% {
+          transform: translate(-35px, 60px) scale(0.96);
+        }
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
         font-family: "Space Grotesk", sans-serif;
       }
 
-      .badge-signal {
-        background: linear-gradient(90deg, var(--brand-b), var(--brand-c), var(--brand-d));
+      /* Top Nav */
+      .top-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(14px);
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
       }
 
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+        box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.6);
+        animation: pulseDot 2.2s infinite;
+      }
+
+      @keyframes pulseDot {
+        0% {
+          box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55);
+        }
+        70% {
+          box-shadow: 0 0 0 8px rgba(15, 118, 110, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
+        }
+      }
+
+      /* Glass Panels */
+      .hero,
+      .glass-panel {
+        border: 1px solid var(--line);
+        border-radius: 1.4rem;
+        box-shadow: var(--shadow);
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+      }
+
+      .badge-signal {
+        background: linear-gradient(90deg, var(--brand-a), var(--brand-b), var(--brand-c));
+        background-size: 200% auto;
+        animation: shimmerGrad 6s linear infinite;
+      }
+
+      @keyframes shimmerGrad {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      .gradient-text {
+        background: linear-gradient(110deg, var(--brand-a), var(--brand-b) 45%, var(--brand-d));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* Status Pills */
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        border: 1px solid var(--line);
+        background: var(--card-bg);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #94a3b8;
+      }
+
+      .status-dot.ok {
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+      }
+
+      .status-dot.err {
+        background: #ef4444;
+        box-shadow: 0 0 8px #ef4444;
+      }
+
+      .status-dot.loading {
+        background: #f59e0b;
+        animation: blink 1s infinite alternate;
+      }
+
+      @keyframes blink {
+        from {
+          opacity: 0.35;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Interactive Cards */
       .quick-card {
         border: 1px solid var(--line);
-        border-radius: 1rem;
-        background: #ffffff;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border-radius: 1.15rem;
+        background: var(--card-bg);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        position: relative;
+        overflow: hidden;
       }
 
       .quick-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        transform: translateY(-6px);
+        box-shadow: 0 18px 38px rgba(15, 23, 42, 0.16);
+        border-color: rgba(2, 132, 199, 0.45);
       }
 
-      .fade-in-up {
-        opacity: 0;
-        transform: translateY(10px);
-        animation: fadeInUp 0.5s ease forwards;
+      .module-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 0.85rem;
       }
 
-      .fade-in-up.delay-1 {
-        animation-delay: 0.08s;
+      /* Architecture Visualizer */
+      .arch-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        align-items: center;
       }
 
-      @keyframes fadeInUp {
-        to {
-          opacity: 1;
-          transform: translateY(0);
+      @media (max-width: 991px) {
+        .arch-grid {
+          grid-template-columns: 1fr 1fr;
         }
+      }
+
+      @media (max-width: 575px) {
+        .arch-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .arch-node {
+        cursor: pointer;
+        border: 2px solid var(--line);
+        border-radius: 1rem;
+        padding: 1.1rem;
+        text-align: center;
+        background: var(--card-bg);
+        transition: all 0.25s ease;
+        position: relative;
+      }
+
+      .arch-node:hover {
+        transform: translateY(-4px);
+        border-color: var(--brand-a);
+      }
+
+      .arch-node.active {
+        border-color: var(--brand-b);
+        box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18), 0 12px 26px rgba(15, 118, 110, 0.16);
+        transform: translateY(-4px);
+      }
+
+      .arch-node .node-step {
+        position: absolute;
+        top: 0.55rem;
+        right: 0.65rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .flow-bar {
+        height: 4px;
+        border-radius: 999px;
+        background: var(--line);
+        overflow: hidden;
+        margin: 1rem 0 0.85rem;
+      }
+
+      .flow-bar-fill {
+        height: 100%;
+        width: 25%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--brand-a), var(--brand-b), var(--brand-d));
+        transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Code Preview */
+      .code-box {
+        background: var(--code-bg);
+        color: var(--code-ink);
+        border-radius: 0.9rem;
+        padding: 1rem;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.85rem;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        max-height: 240px;
+        overflow: auto;
+      }
+
+      /* Checklist */
+      .check-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.7rem 0.9rem;
+        border-radius: 0.85rem;
+        border: 1px solid var(--line);
+        background: var(--card-bg);
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .check-item:hover {
+        border-color: var(--brand-a);
+        transform: translateX(4px);
+      }
+
+      .check-item.completed {
+        border-color: rgba(16, 185, 129, 0.45);
+        background: rgba(16, 185, 129, 0.08);
+      }
+
+      .check-item.completed span.check-label {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .text-muted-custom {
+        color: var(--muted) !important;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+      }
+
+      .footer-link {
+        color: var(--muted);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+      }
+
+      .footer-link:hover {
+        color: var(--ink);
+        border-color: var(--line);
+        background: var(--card-bg);
+        transform: translateY(-2px);
+      }
+
+      .btn-glow {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-glow:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+      }
+
+      [data-theme="dark"] .btn-outline-dark {
+        color: #f1f5f9;
+        border-color: #64748b;
+      }
+
+      [data-theme="dark"] .btn-outline-dark:hover {
+        background-color: #f1f5f9;
+        color: #0f172a;
+      }
+
+      [data-theme="dark"] .btn-outline-secondary {
+        color: #cbd5e1;
+        border-color: #64748b;
       }
     </style>
   </head>
   <body>
+    <div class="bg-mesh" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="top-nav py-2 px-3">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <a href="/" class="text-decoration-none d-flex align-items-center gap-2 fw-bold font-display" style="color: var(--ink)">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Tecnologías Web</span>
+          <span class="badge rounded-pill text-bg-dark fw-normal small">Full-Stack</span>
+        </a>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a href="#arquitectura" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)">Arquitectura</a>
+          <a href="#modulos" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)">Módulos</a>
+          <a href="#ruta" class="btn btn-sm btn-link text-decoration-none" style="color: var(--muted)">Ruta</a>
+          <button id="theme-toggle" class="btn btn-sm btn-outline-secondary rounded-pill" type="button" title="Cambiar tema">
+            <i id="theme-icon" class="bi bi-moon-stars-fill me-1"></i>
+            <span id="theme-text">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
     <main class="container py-4 py-md-5">
-      <section class="hero p-4 p-md-5 mb-4 fade-in-up">
-        <span class="badge badge-signal rounded-pill mb-3">Tecnologias Web 2026</span>
-        <h1 class="display-5 fw-bold mb-3">Tecnologías Web: HTML, Bootstrap, SweetAlert2, Node.js y MySQL</h1>
-        <p class="lead mb-4">
-          Un recorrido claro y ordenado para aprender desde la estructura básica de una página hasta
-          la interacción visual, la API y la conexión real a base de datos.
+      <!-- Hero -->
+      <section class="hero p-4 p-md-5 mb-4 reveal visible">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <span class="badge badge-signal rounded-pill px-3 py-2">Tecnologías Web 2026 · Guía Interactiva</span>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="status-pill" id="api-status-pill">
+              <span class="status-dot loading" id="api-dot"></span>
+              <span id="api-status-text">API Node.js...</span>
+            </span>
+            <span class="status-pill" id="db-status-pill">
+              <span class="status-dot loading" id="db-dot"></span>
+              <span id="db-status-text">Base de datos...</span>
+            </span>
+          </div>
+        </div>
+
+        <h1 class="display-5 fw-bold mb-3">
+          Aprende <span class="gradient-text">HTML5, Bootstrap 5, SweetAlert2, Node.js y MySQL</span> con demos reales
+        </h1>
+        <p class="lead text-muted-custom mb-4">
+          Cada módulo está diseñado para mostrar exactamente lo que puede hacer esa tecnología por sí sola:
+          desde HTML5 y CSS3 puros hasta componentes Bootstrap, alertas animadas y consultas reales a base de datos relacional.
         </p>
 
         <div class="d-flex flex-wrap gap-2 mb-4">
-          <button id="load-data" class="btn btn-primary">Ver estado del backend</button>
-          <a href="/html5-seleccion.html" class="btn btn-outline-secondary">Guia interactiva HTML5</a>
-          <a href="/bootstrap-seleccion.html" class="btn btn-outline-dark">Guia interactiva Bootstrap</a>
-          <a href="/sweetalert2-seleccion.html" class="btn btn-outline-warning">Guia interactiva SweetAlert2</a>
-          <a href="/bd-relacional-seleccion.html" class="btn btn-outline-success">Guia de bases de datos relacionales</a>
+          <button id="load-data" class="btn btn-primary btn-glow">
+            <i class="bi bi-activity me-1"></i>Probar backend en vivo
+          </button>
+          <a href="/html5-seleccion.html" class="btn btn-outline-secondary">
+            <i class="bi bi-filetype-html me-1"></i>HTML5 puro
+          </a>
+          <a href="/bootstrap-seleccion.html" class="btn btn-outline-dark">
+            <i class="bi bi-bootstrap me-1"></i>Bootstrap 5
+          </a>
+          <a href="/sweetalert2-seleccion.html" class="btn btn-outline-warning">
+            <i class="bi bi-bell-fill me-1"></i>SweetAlert2
+          </a>
+          <a href="/bd-relacional-seleccion.html" class="btn btn-outline-success">
+            <i class="bi bi-database-fill me-1"></i>Base de datos SQL
+          </a>
         </div>
 
         <div class="row g-3">
           <div class="col-12 col-lg-7">
             <div class="quick-card p-3 h-100">
-              <h2 class="h5 mb-2">Respuesta del backend</h2>
-              <p class="mb-3">
-                Aquí puedes comprobar que el servidor está respondiendo y ver el JSON que alimenta la
-                página principal.
-              </p>
-              <pre id="output" class="bg-dark text-light rounded p-3 mb-0">Esperando respuesta del servidor...</pre>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h6 mb-0 fw-bold"><i class="bi bi-terminal me-1 text-primary"></i>Respuesta JSON del servidor</h2>
+                <span class="badge text-bg-secondary" id="api-latency">—</span>
+              </div>
+              <pre id="output" class="code-box mb-0">Esperando verificación automática del backend...</pre>
             </div>
           </div>
           <div class="col-12 col-lg-5">
-            <div class="quick-card p-3 h-100">
-              <h2 class="h5 mb-2">Qué contiene este proyecto</h2>
-              <ul class="mb-0 ps-3">
-                <li>Guía de HTML y CSS</li>
-                <li>Guía de Bootstrap 5</li>
-                <li>Guía de SweetAlert2</li>
-                <li>Guía de bases de datos relacionales</li>
-                <li>Servidor Node.js conectado a MySQL</li>
-              </ul>
+            <div class="quick-card p-3 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h2 class="h6 mb-2 fw-bold"><i class="bi bi-stars me-1 text-warning"></i>Principio didáctico</h2>
+                <ul class="mb-3 ps-3 small text-muted-custom">
+                  <li class="mb-1"><strong>HTML5 puro:</strong> cero librerías externas, efectos con CSS3 y APIs nativas.</li>
+                  <li class="mb-1"><strong>Bootstrap 5:</strong> 100% componentes, Scrollspy, Grid y tema nativo BS5.</li>
+                  <li class="mb-1"><strong>SweetAlert2:</strong> animaciones con Animate.css, playground y wizard.</li>
+                  <li><strong>BD Relacional:</strong> esquema ER interactivo, vistas y procedimientos SQL reales.</li>
+                </ul>
+              </div>
+              <a href="https://github.com/Eduardomqz21/Tecnologias" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary w-100">
+                <i class="bi bi-github me-1"></i>Ver código fuente en GitHub
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="row g-3 mb-4 fade-in-up delay-1">
-        <article class="col-12 col-md-6 col-xl-4">
-          <div class="quick-card h-100 p-3">
-            <h2 class="h5">01. HTML + CSS</h2>
-            <p class="mb-2">Base semantica, estructura de pagina y estilos iniciales.</p>
-            <a href="/html5-seleccion.html" class="btn btn-sm btn-outline-primary">Abrir modulo</a>
+      <!-- Interactive Full-Stack Architecture -->
+      <section id="arquitectura" class="glass-panel p-4 mb-4 reveal">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <span class="badge text-bg-primary mb-1">Interactivo</span>
+            <h2 class="h4 mb-0 fw-bold">¿Cómo se conecta todo? Arquitectura Full-Stack</h2>
           </div>
-        </article>
-        <article class="col-12 col-md-6 col-xl-4">
-          <div class="quick-card h-100 p-3">
-            <h2 class="h5">02. Bootstrap</h2>
-            <p class="mb-2">Layout, componentes, utilidades y patrones responsivos.</p>
-            <a href="/bootstrap-seleccion.html" class="btn btn-sm btn-outline-primary">Abrir modulo</a>
+          <button id="play-flow" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-play-fill me-1"></i>Animar flujo completo
+          </button>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-node active" data-layer="0" tabindex="0" role="button">
+            <span class="node-step">01</span>
+            <div class="fs-2 text-primary mb-1"><i class="bi bi-window-sidebar"></i></div>
+            <h3 class="h6 fw-bold mb-1">Cliente (Navegador)</h3>
+            <small class="text-muted-custom">HTML5 · CSS3 · Bootstrap 5</small>
           </div>
-        </article>
-        <article class="col-12 col-md-6 col-xl-4">
-          <div class="quick-card h-100 p-3">
-            <h2 class="h5">03. Alertas con SweetAlert2</h2>
-            <p class="mb-2">Se irán usando en formularios, confirmaciones y feedback visual.</p>
-            <div class="d-flex flex-wrap gap-2">
-              <button id="demo-swal" class="btn btn-sm btn-outline-primary">Ver ejemplo</button>
-              <a href="/sweetalert2-seleccion.html" class="btn btn-sm btn-outline-warning">Abrir guía</a>
-            </div>
+          <div class="arch-node" data-layer="1" tabindex="0" role="button">
+            <span class="node-step">02</span>
+            <div class="fs-2 text-info mb-1"><i class="bi bi-arrow-left-right"></i></div>
+            <h3 class="h6 fw-bold mb-1">HTTP / JSON</h3>
+            <small class="text-muted-custom">fetch() · REST API</small>
           </div>
-        </article>
-        <article class="col-12 col-md-6 col-xl-4">
-          <div class="quick-card h-100 p-3">
-            <h2 class="h5">04. Bases de Datos Relacionales</h2>
-            <p class="mb-2">Modelado, script SQL completo y conexión real Node.js + MySQL.</p>
-            <a href="/bd-relacional-seleccion.html" class="btn btn-sm btn-outline-success">Abrir módulo</a>
+          <div class="arch-node" data-layer="2" tabindex="0" role="button">
+            <span class="node-step">03</span>
+            <div class="fs-2 text-success mb-1"><i class="bi bi-hdd-network"></i></div>
+            <h3 class="h6 fw-bold mb-1">Backend Node.js</h3>
+            <small class="text-muted-custom">Rutas · Validación · Pool</small>
           </div>
-        </article>
+          <div class="arch-node" data-layer="3" tabindex="0" role="button">
+            <span class="node-step">04</span>
+            <div class="fs-2 text-warning mb-1"><i class="bi bi-database"></i></div>
+            <h3 class="h6 fw-bold mb-1">MySQL / MariaDB</h3>
+            <small class="text-muted-custom">Tablas · Vistas · SP</small>
+          </div>
+        </div>
+
+        <div class="flow-bar">
+          <div class="flow-bar-fill" id="flow-fill"></div>
+        </div>
+
+        <div class="quick-card p-3">
+          <h3 class="h6 fw-bold mb-1" id="layer-title">01 · Cliente (Navegador)</h3>
+          <p class="mb-2 small text-muted-custom" id="layer-desc">
+            Renderiza la estructura semántica HTML5, aplica diseño responsivo con CSS3 / Bootstrap 5 y captura eventos del usuario (clics, formularios y filtros).
+          </p>
+          <pre class="code-box mb-0"><code id="layer-code">fetch('/api/db/cursos').then(res =&gt; res.json());</code></pre>
+        </div>
       </section>
 
+      <!-- Modules Grid -->
+      <section id="modulos" class="mb-4 reveal">
+        <div class="mb-3">
+          <h2 class="h4 fw-bold mb-1">Módulos interactivos</h2>
+          <p class="text-muted-custom small mb-0">Cada página demuestra lo mejor de su propia herramienta.</p>
+        </div>
+        <div class="row g-3">
+          <article class="col-12 col-md-6 col-xl-3">
+            <div class="quick-card h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="module-icon bg-primary-subtle text-primary"><i class="bi bi-filetype-html"></i></div>
+                <h3 class="h5 fw-bold">01. HTML5 + CSS3</h3>
+                <p class="small text-muted-custom mb-3">
+                  Semántica, formularios nativos, calculadora <code>&lt;output&gt;</code>, Popover API, acordeón exclusivo y modo oscuro <strong>sin JavaScript</strong>.
+                </p>
+              </div>
+              <a href="/html5-seleccion.html" class="btn btn-sm btn-outline-primary w-100">Abrir módulo puro</a>
+            </div>
+          </article>
+
+          <article class="col-12 col-md-6 col-xl-3">
+            <div class="quick-card h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="module-icon bg-info-subtle text-info-emphasis"><i class="bi bi-bootstrap-fill"></i></div>
+                <h3 class="h5 fw-bold">02. Bootstrap 5</h3>
+                <p class="small text-muted-custom mb-3">
+                  Catálogo de 24 componentes, tema claro/oscuro nativo, Grid Playground en vivo, Scrollspy y buscador interactivo 100% BS5.
+                </p>
+              </div>
+              <a href="/bootstrap-seleccion.html" class="btn btn-sm btn-outline-dark w-100">Abrir módulo BS5</a>
+            </div>
+          </article>
+
+          <article class="col-12 col-md-6 col-xl-3">
+            <div class="quick-card h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="module-icon bg-warning-subtle text-warning-emphasis"><i class="bi bi-bell-fill"></i></div>
+                <h3 class="h5 fw-bold">03. SweetAlert2</h3>
+                <p class="small text-muted-custom mb-3">
+                  Playground constructor en vivo, animaciones Animate.css, wizard de 3 pasos, temas personalizados e inspector JSON de respuesta.
+                </p>
+              </div>
+              <div class="d-flex gap-2">
+                <button id="demo-swal" class="btn btn-sm btn-outline-secondary flex-fill">Probar</button>
+                <a href="/sweetalert2-seleccion.html" class="btn btn-sm btn-warning flex-fill">Abrir guía</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-12 col-md-6 col-xl-3">
+            <div class="quick-card h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="module-icon bg-success-subtle text-success"><i class="bi bi-database-fill-gear"></i></div>
+                <h3 class="h5 fw-bold">04. BD Relacional</h3>
+                <p class="small text-muted-custom mb-3">
+                  Explorador ER visual, KPIs animados, consola SQL en tabla/JSON, drill-down de módulos y laboratorio de <code>sp_matricular_usuario</code>.
+                </p>
+              </div>
+              <a href="/bd-relacional-seleccion.html" class="btn btn-sm btn-success w-100">Abrir laboratorio SQL</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Interactive Study Checklist -->
+      <section id="ruta" class="glass-panel p-4 mb-4 reveal">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Tu ruta de estudio interactiva</h2>
+            <p class="small text-muted-custom mb-0">Marca cada paso completado; tu progreso se guarda en el navegador.</p>
+          </div>
+          <span class="badge text-bg-success fs-6" id="progress-badge">0 / 5 (0%)</span>
+        </div>
+
+        <div class="progress mb-3" style="height: 10px" role="progressbar" aria-label="Progreso de estudio">
+          <div id="study-progress-bar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 0%"></div>
+        </div>
+
+        <div class="d-grid gap-2" id="checklist">
+          <label class="check-item" data-step="intro">
+            <input class="form-check-input m-0" type="checkbox" />
+            <span class="check-label flex-fill"><strong>00.</strong> Entender la arquitectura cliente–servidor en la sección superior</span>
+          </label>
+          <label class="check-item" data-step="html">
+            <input class="form-check-input m-0" type="checkbox" />
+            <span class="check-label flex-fill"><strong>01.</strong> Explorar la guía interactiva de HTML5 y CSS3 puros</span>
+          </label>
+          <label class="check-item" data-step="bootstrap">
+            <input class="form-check-input m-0" type="checkbox" />
+            <span class="check-label flex-fill"><strong>02.</strong> Probar el Grid Playground y los 24 componentes de Bootstrap 5</span>
+          </label>
+          <label class="check-item" data-step="swal">
+            <input class="form-check-input m-0" type="checkbox" />
+            <span class="check-label flex-fill"><strong>03.</strong> Crear una alerta animada personalizada en el Playground de SweetAlert2</span>
+          </label>
+          <label class="check-item" data-step="sql">
+            <input class="form-check-input m-0" type="checkbox" />
+            <span class="check-label flex-fill"><strong>04.</strong> Ejecutar consultas y explorar relaciones en el laboratorio MySQL / MariaDB</span>
+          </label>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer py-4 mt-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div class="small text-muted-custom text-center text-md-start">
+          Creado por <strong style="color: var(--ink)">Eduardo Parra Márquez</strong> · Tecnologías Web (MIT)
+        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-2 small">
+          <a class="footer-link" href="https://github.com/Eduardomqz21" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github"></i>@Eduardomqz21
+          </a>
+          <a class="footer-link" href="https://www.lalolab.dev" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-globe2"></i>lalolab.dev
+          </a>
+          <a class="footer-link" href="https://www.linkedin.com/in/eduardo-isaias-parra-m%C3%A1rquez-532667456" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-linkedin"></i>LinkedIn
+          </a>
+          <a class="footer-link" href="mailto:edy21_@outlook.com">
+            <i class="bi bi-envelope-fill"></i>edy21_@outlook.com
+          </a>
+        </div>
+      </div>
+    </footer>
 
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
@@ -170,46 +724,223 @@
       crossorigin="anonymous"
     ></script>
     <script>
-      const button = document.getElementById("load-data");
-      const demoSwal = document.getElementById("demo-swal");
-      const output = document.getElementById("output");
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeText = document.getElementById("theme-text");
 
-      button.addEventListener("click", async () => {
-        output.textContent = "Cargando...";
-
-        try {
-          const response = await fetch("/api/tecnologias");
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
-          const data = await response.json();
-          output.textContent = JSON.stringify(data, null, 2);
-
-          Swal.fire({
-            icon: "success",
-            title: "Datos cargados",
-            text: "La conexion con el backend fue correcta.",
-            confirmButtonText: "Excelente"
-          });
-        } catch (error) {
-          output.textContent = `Error al conectar con el backend: ${error.message}`;
-
-          Swal.fire({
-            icon: "error",
-            title: "Error de conexion",
-            text: `No se pudo cargar /api/tecnologias: ${error.message}`
-          });
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        localStorage.setItem("tw_theme", theme);
+        if (theme === "dark") {
+          themeIcon.className = "bi bi-sun-fill me-1";
+          themeText.textContent = "Claro";
+        } else {
+          themeIcon.className = "bi bi-moon-stars-fill me-1";
+          themeText.textContent = "Oscuro";
         }
+      }
+
+      applyTheme(localStorage.getItem("tw_theme") || "light");
+      themeToggle.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      demoSwal.addEventListener("click", () => {
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal:not(.visible)").forEach((el) => observer.observe(el));
+
+      // Live Backend & DB Status
+      const output = document.getElementById("output");
+      const apiDot = document.getElementById("api-dot");
+      const apiStatusText = document.getElementById("api-status-text");
+      const apiLatency = document.getElementById("api-latency");
+      const dbDot = document.getElementById("db-dot");
+      const dbStatusText = document.getElementById("db-status-text");
+
+      async function checkBackend(showModal = false) {
+        const start = performance.now();
+        try {
+          const response = await fetch("/api/tecnologias");
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          const ms = Math.round(performance.now() - start);
+          output.textContent = JSON.stringify(data, null, 2);
+          apiDot.className = "status-dot ok";
+          apiStatusText.textContent = "API Node.js: Activa";
+          apiLatency.textContent = `${ms} ms`;
+          apiLatency.className = "badge text-bg-success";
+
+          if (showModal) {
+            Swal.fire({
+              icon: "success",
+              title: "Backend conectado",
+              text: `Respuesta JSON recibida en ${ms} ms.`,
+              timer: 2200,
+              showConfirmButton: false
+            });
+          }
+        } catch (error) {
+          output.textContent = `Error al conectar con el backend: ${error.message}`;
+          apiDot.className = "status-dot err";
+          apiStatusText.textContent = "API Node.js: Error";
+          apiLatency.textContent = "Offline";
+          apiLatency.className = "badge text-bg-danger";
+          if (showModal) {
+            Swal.fire({ icon: "error", title: "Error de conexión", text: error.message });
+          }
+        }
+      }
+
+      async function checkDb() {
+        try {
+          const res = await fetch("/api/db/health");
+          if (res.ok) {
+            dbDot.className = "status-dot ok";
+            dbStatusText.textContent = "MySQL / MariaDB: Conectada";
+          } else {
+            dbDot.className = "status-dot err";
+            dbStatusText.textContent = "MySQL / MariaDB: Pendiente";
+          }
+        } catch {
+          dbDot.className = "status-dot err";
+          dbStatusText.textContent = "MySQL / MariaDB: Offline";
+        }
+      }
+
+      checkBackend(false);
+      checkDb();
+
+      document.getElementById("load-data").addEventListener("click", () => checkBackend(true));
+      document.getElementById("demo-swal").addEventListener("click", () => {
         Swal.fire({
           icon: "info",
           title: "SweetAlert2 activo",
-          text: "La interfaz del proyecto ya usa alertas modernas y feedback visual."
+          text: "Abre el módulo completo para probar el playground, animaciones y wizard de 3 pasos.",
+          confirmButtonText: "Entendido"
         });
       });
+
+      // Architecture Visualizer
+      const layers = [
+        {
+          title: "01 · Cliente (Navegador)",
+          desc: "Renderiza la estructura semántica HTML5, aplica diseño responsivo con CSS3 / Bootstrap 5 y captura eventos del usuario (clics, formularios y filtros).",
+          code: "fetch('/api/db/cursos').then(res => res.json());",
+          pct: "25%"
+        },
+        {
+          title: "02 · Protocolo HTTP / JSON",
+          desc: "Las peticiones viajan como GET, POST o DELETE hacia endpoints REST. El servidor responde con códigos de estado HTTP (200, 201, 400, 409) y datos en JSON.",
+          code: "POST /api/db/matricular\nContent-Type: application/json\n{ \"id_usuario\": 5, \"id_curso\": 2 }",
+          pct: "50%"
+        },
+        {
+          title: "03 · Backend Node.js",
+          desc: "Valida parámetros, sirve archivos estáticos desde frontend/public y administra un pool de conexiones reutilizable con mysql2/promise y variables .env.",
+          code: "await pool.query('CALL sp_matricular_usuario(?, ?)', [idUsuario, idCurso]);",
+          pct: "75%"
+        },
+        {
+          title: "04 · Base de datos MySQL / MariaDB",
+          desc: "Garantiza integridad referencial con llaves primarias/foráneas, constraints, triggers, vistas (vw_resumen_cursos) y procedimientos almacenados.",
+          code: "SELECT titulo, total_matriculas, ingresos_aprobados\nFROM vw_resumen_cursos;",
+          pct: "100%"
+        }
+      ];
+
+      const nodes = document.querySelectorAll(".arch-node");
+      const flowFill = document.getElementById("flow-fill");
+      const layerTitle = document.getElementById("layer-title");
+      const layerDesc = document.getElementById("layer-desc");
+      const layerCode = document.getElementById("layer-code");
+
+      function selectLayer(idx) {
+        nodes.forEach((n, i) => n.classList.toggle("active", i === idx));
+        const info = layers[idx];
+        layerTitle.textContent = info.title;
+        layerDesc.textContent = info.desc;
+        layerCode.textContent = info.code;
+        flowFill.style.width = info.pct;
+      }
+
+      nodes.forEach((node) => {
+        node.addEventListener("click", () => selectLayer(Number(node.dataset.layer)));
+        node.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectLayer(Number(node.dataset.layer));
+          }
+        });
+      });
+
+      let flowTimer = null;
+      document.getElementById("play-flow").addEventListener("click", () => {
+        clearInterval(flowTimer);
+        let step = 0;
+        selectLayer(step);
+        flowTimer = setInterval(() => {
+          step += 1;
+          if (step >= layers.length) {
+            clearInterval(flowTimer);
+            return;
+          }
+          selectLayer(step);
+        }, 950);
+      });
+
+      // Interactive Checklist
+      const STORAGE_KEY = "tw_study_progress_v1";
+      const savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const checkItems = document.querySelectorAll(".check-item");
+      const progressBar = document.getElementById("study-progress-bar");
+      const progressBadge = document.getElementById("progress-badge");
+
+      function updateProgress(triggerToast = false) {
+        let done = 0;
+        const state = {};
+        checkItems.forEach((item) => {
+          const cb = item.querySelector("input");
+          const key = item.dataset.step;
+          state[key] = cb.checked;
+          item.classList.toggle("completed", cb.checked);
+          if (cb.checked) done += 1;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const total = checkItems.length;
+        const pct = Math.round((done / total) * 100);
+        progressBar.style.width = `${pct}%`;
+        progressBadge.textContent = `${done} / ${total} (${pct}%)`;
+
+        if (triggerToast && done === total) {
+          Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: "success",
+            title: "¡Ruta completa al 100%! Excelente trabajo.",
+            showConfirmButton: false,
+            timer: 3200,
+            timerProgressBar: true
+          });
+        }
+      }
+
+      checkItems.forEach((item) => {
+        const cb = item.querySelector("input");
+        cb.checked = Boolean(savedChecks[item.dataset.step]);
+        cb.addEventListener("change", () => updateProgress(true));
+      });
+      updateProgress(false);
     </script>
   </body>
 </html>

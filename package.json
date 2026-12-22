@@ -5,7 +5,8 @@
   "main": "backend/src/server.js",
   "scripts": {
     "start": "node backend/src/server.js",
-    "dev": "node --watch backend/src/server.js"
+    "dev": "node --watch backend/src/server.js",
+    "db:setup": "node backend/src/setup-db.js"
   },
   "keywords": [
     "tutorial",

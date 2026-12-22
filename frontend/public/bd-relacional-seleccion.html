@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guia Profesional de Bases de Datos Relacionales</title>
+    <title>Laboratorio Interactivo de Bases de Datos Relacionales</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -16,12 +16,16 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
       :root {
-        --ink: #111827;
-        --muted: #4b5563;
-        --line: #d1d5db;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #cbd5e1;
         --paper: rgba(255, 255, 255, 0.9);
         --accent-a: #0f766e;
         --accent-b: #f59e0b;
@@ -32,51 +36,36 @@
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
         color: var(--ink);
         font-family: "Manrope", "Segoe UI", sans-serif;
         background:
-          radial-gradient(circle at 8% 12%, rgba(245, 158, 11, 0.26), transparent 28%),
-          radial-gradient(circle at 92% 0%, rgba(15, 118, 110, 0.22), transparent 32%),
-          radial-gradient(circle at 80% 85%, rgba(11, 59, 99, 0.18), transparent 30%),
-          linear-gradient(160deg, #fffef7 0%, #f8fafc 46%, #ecfeff 100%);
+          radial-gradient(circle at 8% 12%, rgba(245, 158, 11, 0.2), transparent 32%),
+          radial-gradient(circle at 92% 0%, rgba(15, 118, 110, 0.22), transparent 34%),
+          radial-gradient(circle at 80% 85%, rgba(11, 59, 99, 0.16), transparent 32%),
+          linear-gradient(160deg, #fffef7 0%, #f8fafc 48%, #ecfeff 100%);
         min-height: 100vh;
       }
 
-      h1,
-      h2,
-      h3,
-      .display-font {
+      h1, h2, h3, h4, .display-font {
         font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
       }
 
       .app-shell {
-        max-width: 1280px;
+        max-width: 1320px;
       }
 
-      .hero,
-      .panel {
+      .hero, .panel {
         background: var(--paper);
-        border: 1px solid rgba(75, 85, 99, 0.25);
-        border-radius: 1.1rem;
-        backdrop-filter: blur(8px);
-        box-shadow: 0 16px 42px rgba(17, 24, 39, 0.12);
-      }
-
-      .hero {
-        overflow: hidden;
-        position: relative;
-      }
-
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: auto -18% -40% auto;
-        width: 320px;
-        height: 320px;
-        border-radius: 999px;
-        background: radial-gradient(circle, rgba(245, 158, 11, 0.25), transparent 65%);
+        border: 1px solid rgba(100, 116, 139, 0.25);
+        border-radius: 1.15rem;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09);
       }
 
       .badge-live {
@@ -88,69 +77,73 @@
         top: 1rem;
       }
 
-      .step-card,
-      .endpoint-card,
-      .query-card {
+      .kpi-card {
         border: 1px solid var(--line);
-        border-radius: 0.9rem;
+        border-radius: 1rem;
         background: #ffffff;
-        transition: transform 0.22s ease, box-shadow 0.22s ease;
+        padding: 1rem 1.15rem;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
       }
 
-      .step-card:hover,
-      .endpoint-card:hover,
-      .query-card:hover {
+      .kpi-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+      }
+
+      .kpi-val {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 1.85rem;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      /* Interactive ER Schema Grid */
+      .er-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .er-table {
+        border: 2px solid var(--line);
+        border-radius: 0.85rem;
+        background: #ffffff;
+        padding: 0.7rem 0.85rem;
+        cursor: pointer;
+        transition: all 0.24s ease;
+      }
+
+      .er-table:hover {
+        border-color: var(--accent-a);
+        transform: translateY(-3px);
+      }
+
+      .er-table.active {
+        border-color: var(--accent-c);
+        background: #f0f9ff;
+        box-shadow: 0 0 0 4px rgba(11, 59, 99, 0.14);
+      }
+
+      .er-table.related {
+        border-color: var(--accent-b);
+        background: #fffbeb;
+      }
+
+      .er-table-name {
+        font-family: Consolas, monospace;
+        font-size: 0.86rem;
+        font-weight: 700;
       }
 
       .codebox {
         background: #0b1220;
         color: #dbeafe;
-        border-radius: 0.75rem;
+        border-radius: 0.8rem;
         padding: 0.9rem;
-        margin-bottom: 0;
-        font-size: 0.85rem;
-        line-height: 1.45;
+        margin: 0;
+        font-size: 0.84rem;
         overflow-x: auto;
         font-family: Consolas, "Courier New", monospace;
-      }
-
-      .timeline {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .timeline li {
-        padding-left: 1.2rem;
-        position: relative;
-        margin-bottom: 0.55rem;
-        color: var(--muted);
-      }
-
-      .timeline li::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.48rem;
-        width: 0.55rem;
-        height: 0.55rem;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--accent-b), var(--accent-a));
-      }
-
-      .kbd {
-        font-family: Consolas, "Courier New", monospace;
-        font-size: 0.78rem;
-        border: 1px solid #94a3b8;
-        border-radius: 6px;
-        padding: 0.1rem 0.4rem;
-        background: #f8fafc;
-      }
-
-      .query-toolbar button {
-        border-radius: 0.8rem;
       }
 
       .output-box {
@@ -159,36 +152,50 @@
         border: 1px solid #1e293b;
         border-radius: 0.8rem;
         padding: 0.95rem;
-        min-height: 220px;
+        min-height: 180px;
+        max-height: 360px;
         font-family: Consolas, "Courier New", monospace;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         margin: 0;
         overflow: auto;
       }
 
-      .fade-lift {
+      .reveal {
         opacity: 0;
-        transform: translateY(14px);
-        animation: fadeLift 0.55s ease forwards;
+        transform: translateY(18px);
+        transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .fade-lift.delay-1 {
-        animation-delay: 0.08s;
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
       }
 
-      .fade-lift.delay-2 {
-        animation-delay: 0.16s;
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+        background: #f59e0b;
       }
 
-      .fade-lift.delay-3 {
-        animation-delay: 0.24s;
+      .status-dot.ok {
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
       }
 
-      @keyframes fadeLift {
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .status-dot.err {
+        background: #ef4444;
+        box-shadow: 0 0 8px #ef4444;
+      }
+
+      .course-pill {
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .course-pill:hover {
+        transform: translateY(-2px);
       }
 
       @media (max-width: 991px) {
@@ -200,189 +207,212 @@
   </head>
   <body>
     <main class="container app-shell py-4 py-md-5">
-      <header class="hero p-4 p-md-5 mb-4 fade-lift">
-        <span class="badge badge-live rounded-pill mb-3">Nuevo modulo profesional</span>
-        <h1 class="display-5 fw-bold mb-3">Bases de datos relacionales: de modelo a conexion real</h1>
-        <p class="lead mb-4">
-          Esta guia te enseña una ruta completa para clase: conceptos clave, script SQL de ejemplo,
-          conexion con Node.js y pruebas en endpoints para validar todo en vivo.
+      <!-- Header -->
+      <header class="hero p-4 p-md-5 mb-4 reveal visible">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <span class="badge badge-live rounded-pill px-3 py-2">Módulo 04 · Laboratorio SQL en vivo</span>
+          <span class="badge text-bg-light border px-3 py-2 d-inline-flex align-items-center gap-2" id="db-live-pill">
+            <span class="status-dot" id="db-dot"></span>
+            <span id="db-status-label">Comprobando MySQL / MariaDB...</span>
+          </span>
+        </div>
+        <h1 class="display-5 fw-bold mb-3">Bases de datos relacionales: de modelo ER a conexión real</h1>
+        <p class="lead text-secondary mb-4">
+          Explora las 10 tablas de <strong>plataforma_cursos</strong>, inspecciona llaves PK/FK, ejecuta consultas reales en vista Tabla o JSON,
+          recorre módulos y lecciones y prueba el procedimiento almacenado <code>sp_matricular_usuario</code>.
         </p>
         <div class="d-flex flex-wrap gap-2">
-          <a href="/" class="btn btn-dark">Volver al inicio</a>
-          <button class="btn btn-outline-success query-action" data-query="health">Probar estado DB</button>
-          <button class="btn btn-outline-primary query-action" data-query="cursos">Cargar cursos</button>
+          <a href="/" class="btn btn-dark"><i class="bi bi-arrow-left me-1"></i>Volver al inicio</a>
+          <button class="btn btn-success query-action" data-query="cursos"><i class="bi bi-table me-1"></i>Cargar cursos</button>
+          <button class="btn btn-outline-primary" id="btn-refresh-all"><i class="bi bi-arrow-clockwise me-1"></i>Actualizar datos</button>
         </div>
       </header>
 
+      <!-- DB Pending Notice (hidden automatically when DB is online) -->
+      <div class="alert alert-warning d-none mb-4 shadow-sm" id="db-pending-banner" role="alert">
+        <div class="d-flex align-items-start gap-2">
+          <i class="bi bi-exclamation-triangle-fill fs-5 mt-1"></i>
+          <div>
+            <strong>Base de datos pendiente de inicialización en el servidor.</strong>
+            <span id="db-pending-detail">El explorador ER visual y los ejemplos SQL siguen disponibles; en cuanto se cree el usuario y se importe <code>ejemplo_mysql_plataforma_cursos.sql</code>, los KPIs y el laboratorio se activarán en vivo.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated KPI Cards -->
+      <section class="row g-3 mb-4 reveal visible">
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="small text-secondary mb-1"><i class="bi bi-journal-code text-primary me-1"></i>Cursos</div>
+            <div class="kpi-val text-primary" id="kpi-cursos">—</div>
+            <small class="text-secondary" id="kpi-cursos-sub">publicados / total</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="small text-secondary mb-1"><i class="bi bi-people-fill text-success me-1"></i>Estudiantes</div>
+            <div class="kpi-val text-success" id="kpi-estudiantes">—</div>
+            <small class="text-secondary">rol estudiante</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="small text-secondary mb-1"><i class="bi bi-card-checklist text-info me-1"></i>Matrículas</div>
+            <div class="kpi-val text-info-emphasis" id="kpi-matriculas">—</div>
+            <small class="text-secondary" id="kpi-progreso-sub">progreso promedio</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="small text-secondary mb-1"><i class="bi bi-cash-coin text-warning me-1"></i>Ingresos aprobados</div>
+            <div class="kpi-val text-warning-emphasis" id="kpi-ingresos">—</div>
+            <small class="text-secondary" id="kpi-pagos-sub">pagos aprobados</small>
+          </div>
+        </div>
+      </section>
+
       <div class="row g-4">
-        <aside class="col-12 col-xl-3 fade-lift delay-1">
+        <aside class="col-12 col-xl-3">
           <nav class="panel sticky-menu p-3">
-            <h2 class="h5 mb-3">Indice</h2>
-            <ul class="mb-3">
-              <li><a href="#conceptos">1. Conceptos base</a></li>
-              <li><a href="#tutorial">2. Tutorial paso a paso</a></li>
-              <li><a href="#conexion">3. Conexion en Node.js</a></li>
-              <li><a href="#endpoints">4. Endpoints de prueba</a></li>
-              <li><a href="#consultas">5. Consultas utiles</a></li>
+            <h2 class="h5 mb-3 fw-bold">Índice</h2>
+            <ul class="list-unstyled d-grid gap-2 small mb-3">
+              <li><a class="text-decoration-none" href="#er">1. Explorador ER interactivo</a></li>
+              <li><a class="text-decoration-none" href="#consola">2. Consola en vivo (Tabla / JSON)</a></li>
+              <li><a class="text-decoration-none" href="#drilldown">3. Drill-down Cursos → Lecciones</a></li>
+              <li><a class="text-decoration-none" href="#lab-sp">4. Lab sp_matricular_usuario</a></li>
+              <li><a class="text-decoration-none" href="#sql-ejemplos">5. Consultas útiles</a></li>
             </ul>
-            <p class="small mb-0 text-secondary">
-              Recomendado para exposición: 20 a 30 minutos con demo en vivo.
+            <p class="small text-secondary mb-0">
+              Script fuente: <code>docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql</code>
             </p>
           </nav>
         </aside>
 
-        <section class="col-12 col-xl-9">
-          <article id="conceptos" class="panel p-3 p-md-4 mb-3 fade-lift delay-1">
-            <h2 class="h4 mb-3">1) Conceptos base de una BD relacional</h2>
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <div class="step-card h-100 p-3">
-                  <h3 class="h6">Entidades y tablas</h3>
-                  <p class="mb-0">Cada entidad del negocio se representa como una tabla: usuarios, cursos, pagos, matriculas.</p>
-                </div>
+        <section class="col-12 col-xl-9 d-flex flex-column gap-4">
+          <!-- Interactive ER Schema Explorer -->
+          <article id="er" class="panel p-4 reveal visible">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h2 class="h4 fw-bold mb-0">1) Explorador visual del esquema ER (10 tablas)</h2>
+                <small class="text-secondary">Haz clic en cualquier tabla para resaltar sus llaves foráneas y relaciones.</small>
               </div>
-              <div class="col-12 col-md-6">
-                <div class="step-card h-100 p-3">
-                  <h3 class="h6">PK y FK</h3>
-                  <p class="mb-0">La llave primaria identifica cada fila y las llaves foraneas conectan tablas con integridad referencial.</p>
-                </div>
+              <span class="badge text-bg-dark">PK = Primaria · FK = Foránea</span>
+            </div>
+
+            <div class="er-grid mb-3" id="er-grid"></div>
+
+            <div class="border rounded-3 p-3 bg-white" id="er-detail">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <h3 class="h6 fw-bold mb-0" id="er-detail-title">Selecciona una tabla</h3>
+                <span class="badge text-bg-secondary" id="er-detail-rel">Sin relaciones seleccionadas</span>
               </div>
-              <div class="col-12 col-md-6">
-                <div class="step-card h-100 p-3">
-                  <h3 class="h6">Normalizacion</h3>
-                  <p class="mb-0">Separa datos para evitar duplicados, reducir errores y mantener consistencia a largo plazo.</p>
-                </div>
-              </div>
-              <div class="col-12 col-md-6">
-                <div class="step-card h-100 p-3">
-                  <h3 class="h6">Indices y rendimiento</h3>
-                  <p class="mb-0">Crea indices en columnas de filtros y joins para mejorar tiempos de respuesta en consultas reales.</p>
-                </div>
+              <div class="table-responsive">
+                <table class="table table-sm mb-0 align-middle" id="er-detail-table">
+                  <thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th></tr></thead>
+                  <tbody></tbody>
+                </table>
               </div>
             </div>
           </article>
 
-          <article id="tutorial" class="panel p-3 p-md-4 mb-3 fade-lift delay-2">
-            <h2 class="h4 mb-3">2) Tutorial: crear la base de datos en MySQL</h2>
-            <ol class="timeline mb-3">
-              <li>Abre MySQL Workbench o tu cliente SQL favorito.</li>
-              <li>Ejecuta el script completo del proyecto para crear esquema, tablas, vistas y datos semilla.</li>
-              <li>Verifica que exista la base <strong>plataforma_cursos</strong>.</li>
-              <li>Prueba la vista <strong>vw_resumen_cursos</strong> con un SELECT.</li>
-            </ol>
-            <pre class="codebox"><code>-- 1) Crear base y poblarla
-SOURCE docs/04-base-datos/ejemplo_mysql_plataforma_cursos.sql;
-
--- 2) Validar tablas principales
-SHOW TABLES;
-
--- 3) Ver resumen de cursos
-SELECT * FROM vw_resumen_cursos;</code></pre>
-          </article>
-
-          <article id="conexion" class="panel p-3 p-md-4 mb-3 fade-lift delay-2">
-            <h2 class="h4 mb-3">3) Conexion con Node.js (backend actual)</h2>
-            <p class="mb-2">El proyecto ya usa un pool con <strong>mysql2/promise</strong> y variables de entorno con <strong>dotenv</strong>.</p>
-            <div class="row g-3">
-              <div class="col-12 col-lg-6">
-                <div class="query-card p-3 h-100">
-                  <h3 class="h6">Archivo .env</h3>
-                  <pre class="codebox"><code>PORT=3000
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=tu_password
-DB_NAME=plataforma_cursos</code></pre>
-                </div>
+          <!-- Live Query Console with Table / JSON toggle -->
+          <article id="consola" class="panel p-4 reveal">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h2 class="h4 fw-bold mb-0">2) Consola de consultas en vivo</h2>
+                <small class="text-secondary" id="query-meta">Pulsa un botón para ejecutar el endpoint real.</small>
               </div>
-              <div class="col-12 col-lg-6">
-                <div class="query-card p-3 h-100">
-                  <h3 class="h6">Comandos rapidos</h3>
-                  <pre class="codebox"><code>copy .env.example .env
-npm install
-npm start</code></pre>
-                  <p class="small text-secondary mb-0 mt-2">En PowerShell puedes usar <span class="kbd">copy .env.example .env</span>.</p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article id="endpoints" class="panel p-3 p-md-4 mb-3 fade-lift delay-3">
-            <h2 class="h4 mb-3">4) Endpoints para demostrar la conexion</h2>
-            <div class="row g-3">
-              <div class="col-12 col-md-6 col-lg-3">
-                <div class="endpoint-card p-3 h-100">
-                  <h3 class="h6">Estado DB</h3>
-                  <p class="small mb-2">Confirma si MySQL responde desde Node.</p>
-                  <p class="mb-0"><strong>GET</strong> /api/db/health</p>
-                </div>
-              </div>
-              <div class="col-12 col-md-6 col-lg-3">
-                <div class="endpoint-card p-3 h-100">
-                  <h3 class="h6">Cursos</h3>
-                  <p class="small mb-2">Consulta la vista con métricas de negocio.</p>
-                  <p class="mb-0"><strong>GET</strong> /api/db/cursos</p>
-                </div>
-              </div>
-              <div class="col-12 col-md-6 col-lg-3">
-                <div class="endpoint-card p-3 h-100">
-                  <h3 class="h6">Top estudiantes</h3>
-                  <p class="small mb-2">Muestra progreso por curso.</p>
-                  <p class="mb-0"><strong>GET</strong> /api/db/estudiantes-top</p>
-                </div>
-              </div>
-              <div class="col-12 col-md-6 col-lg-3">
-                <div class="endpoint-card p-3 h-100">
-                  <h3 class="h6">Ingresos aprobados</h3>
-                  <p class="small mb-2">Suma pagos aprobados y cuenta transacciones.</p>
-                  <p class="mb-0"><strong>GET</strong> /api/db/ingresos</p>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge text-bg-dark" id="query-status">Listo</span>
+                <div class="btn-group btn-group-sm" role="group">
+                  <button class="btn btn-primary active" id="view-table" type="button">Tabla</button>
+                  <button class="btn btn-outline-primary" id="view-json" type="button">JSON</button>
                 </div>
               </div>
             </div>
 
-            <div class="query-card p-3 mt-3">
-              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-                <div>
-                  <h3 class="h6 mb-1">Consultas en vivo</h3>
-                  <p class="small mb-0 text-secondary">Pulsa un botón para ejecutar el endpoint y ver resultado + query asociada.</p>
-                </div>
-                <span class="badge text-bg-dark" id="query-status">Sin ejecutar</span>
-              </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6 col-md-3"><button class="btn btn-outline-success w-100 btn-sm query-action" data-query="health">Estado DB</button></div>
+              <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 btn-sm query-action" data-query="cursos">Vista Cursos</button></div>
+              <div class="col-6 col-md-3"><button class="btn btn-outline-secondary w-100 btn-sm query-action" data-query="top">Top Estudiantes</button></div>
+              <div class="col-6 col-md-3"><button class="btn btn-outline-dark w-100 btn-sm query-action" data-query="ingresos">Ingresos</button></div>
+            </div>
 
-              <div class="row g-2 query-toolbar mb-3">
-                <div class="col-12 col-md-6 col-lg-3">
-                  <button class="btn btn-outline-success w-100 query-action" data-query="health">Estado DB</button>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                  <button class="btn btn-outline-primary w-100 query-action" data-query="cursos">Cursos</button>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                  <button class="btn btn-outline-secondary w-100 query-action" data-query="top">Estudiantes Top</button>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                  <button class="btn btn-outline-dark w-100 query-action" data-query="ingresos">Ingresos</button>
-                </div>
-              </div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <small class="fw-semibold text-secondary" id="query-title">SQL de referencia</small>
+              <button class="btn btn-sm btn-link text-decoration-none p-0" id="btn-copy-sql" type="button"><i class="bi bi-clipboard me-1"></i>Copiar SQL</button>
+            </div>
+            <pre id="query-sql" class="codebox mb-3">Selecciona una consulta para ver el SQL.</pre>
 
-              <div class="mb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <h4 class="h6 mb-0" id="query-title">Query seleccionada</h4>
-                <small class="text-secondary" id="query-meta">Sin datos</small>
-              </div>
-              <pre id="query-sql" class="codebox mb-3">Selecciona una consulta para ver el SQL de referencia.</pre>
+            <div id="result-table-wrap" class="table-responsive d-none border rounded-3 bg-white p-2"></div>
+            <pre id="output" class="output-box">Haz clic en un botón para consultar el backend.</pre>
+          </article>
 
-              <div class="mb-2 d-flex justify-content-between align-items-center">
-                <h4 class="h6 mb-0">Resultado del backend</h4>
-              </div>
-              <pre id="output" class="output-box">Haz clic en un botón para mostrar aquí la respuesta JSON de la BD.</pre>
+          <!-- Relational Course Drill-down -->
+          <article id="drilldown" class="panel p-4 reveal">
+            <h2 class="h4 fw-bold mb-1">3) Drill-down relacional: Curso → Módulos → Lecciones</h2>
+            <p class="small text-secondary mb-3">Consulta <code>GET /api/db/curso-detalle?id=N</code> con JOIN entre <code>cursos</code>, <code>modulos</code> y <code>lecciones</code>.</p>
+            <div class="d-flex flex-wrap gap-2 mb-3" id="course-buttons">
+              <span class="small text-secondary">Cargando cursos desde la base de datos...</span>
+            </div>
+            <div id="drilldown-content" class="border rounded-3 bg-white p-3 small text-secondary">
+              Elige un curso arriba para explorar sus módulos y lecciones.
             </div>
           </article>
 
-          <article id="consultas" class="panel p-3 p-md-4 fade-lift delay-3">
-            <h2 class="h4 mb-3">5) Consultas SQL útiles para clase</h2>
+          <!-- Stored Procedure Lab -->
+          <article id="lab-sp" class="panel p-4 reveal">
+            <h2 class="h4 fw-bold mb-1">4) Laboratorio interactivo: <code>CALL sp_matricular_usuario</code></h2>
+            <p class="small text-secondary mb-3">
+              Prueba reglas de negocio reales en MySQL / MariaDB: intentar matricular en un curso en <strong>borrador</strong> dispara un <code>SIGNAL SQLSTATE '45000'</code>;
+              repetir una matrícula dispara la restricción <code>UNIQUE</code>.
+            </p>
+
+            <form id="sp-form" class="row g-3 mb-3 align-items-end">
+              <div class="col-12 col-md-4">
+                <label class="form-label small fw-semibold" for="sp-user">Estudiante</label>
+                <select id="sp-user" class="form-select form-select-sm"></select>
+              </div>
+              <div class="col-12 col-md-5">
+                <label class="form-label small fw-semibold" for="sp-course">Curso</label>
+                <select id="sp-course" class="form-select form-select-sm"></select>
+              </div>
+              <div class="col-12 col-md-3">
+                <button class="btn btn-success btn-sm w-100" type="submit">
+                  <i class="bi bi-play-fill me-1"></i>Ejecutar SP
+                </button>
+              </div>
+            </form>
+
+            <pre class="codebox mb-3" id="sp-output">// Aquí aparecerá la respuesta real de CALL sp_matricular_usuario(...)</pre>
+
+            <h3 class="h6 fw-bold mb-2">Matrículas activas (ajusta progreso o elimina demos ID &gt; 3)</h3>
+            <div class="table-responsive border rounded-3 bg-white">
+              <table class="table table-sm table-hover align-middle mb-0" id="matriculas-table">
+                <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>Estudiante</th>
+                    <th>Curso</th>
+                    <th>Estado</th>
+                    <th style="min-width: 190px">Progreso</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="6" class="text-center text-secondary py-3">Sin datos cargados todavía.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- SQL Snippets -->
+          <article id="sql-ejemplos" class="panel p-4 reveal">
+            <h2 class="h4 fw-bold mb-3">5) Consultas SQL útiles</h2>
             <div class="row g-3">
               <div class="col-12 col-lg-6">
-                <div class="query-card p-3 h-100">
-                  <h3 class="h6">Cursos por categoria</h3>
+                <div class="border rounded-3 bg-white p-3 h-100">
+                  <h3 class="h6 fw-bold">Cursos por categoría</h3>
                   <pre class="codebox"><code>SELECT cat.nombre AS categoria, COUNT(*) AS total
 FROM cursos c
 JOIN categorias cat ON cat.id_categoria = c.id_categoria
@@ -391,18 +421,11 @@ ORDER BY total DESC;</code></pre>
                 </div>
               </div>
               <div class="col-12 col-lg-6">
-                <div class="query-card p-3 h-100">
-                  <h3 class="h6">Ingreso total aprobado</h3>
+                <div class="border rounded-3 bg-white p-3 h-100">
+                  <h3 class="h6 fw-bold">Ingreso total aprobado</h3>
                   <pre class="codebox"><code>SELECT ROUND(SUM(monto), 2) AS ingresos
 FROM pagos
 WHERE estado = 'aprobado';</code></pre>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="query-card p-3">
-                  <h3 class="h6">Invocar procedimiento de matricula</h3>
-                  <pre class="codebox"><code>CALL sp_matricular_usuario(5, 2);
-SELECT * FROM matriculas WHERE id_usuario = 5;</code></pre>
                 </div>
               </div>
             </div>
@@ -411,92 +434,332 @@ SELECT * FROM matriculas WHERE id_usuario = 5;</code></pre>
       </div>
     </main>
 
+    <footer class="border-top bg-white bg-opacity-75 py-4 mt-5">
+      <div class="container app-shell d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
+        <span class="text-secondary">Laboratorio <strong>Node.js + MySQL / MariaDB</strong> · <strong>Eduardo Parra Márquez</strong></span>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a class="text-decoration-none" href="https://github.com/Eduardomqz21" target="_blank" rel="noopener noreferrer"><i class="bi bi-github me-1"></i>@Eduardomqz21</a>
+          <a class="text-decoration-none" href="https://www.lalolab.dev" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe2 me-1"></i>lalolab.dev</a>
+          <a class="text-decoration-none" href="https://www.linkedin.com/in/eduardo-isaias-parra-m%C3%A1rquez-532667456" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>
+          <a class="text-decoration-none" href="mailto:edy21_@outlook.com"><i class="bi bi-envelope-fill me-1"></i>edy21_@outlook.com</a>
+        </div>
+      </div>
+    </footer>
+
     <script>
-      const output = document.getElementById("output");
-      const querySql = document.getElementById("query-sql");
-      const queryStatus = document.getElementById("query-status");
-      const queryTitle = document.getElementById("query-title");
-      const queryMeta = document.getElementById("query-meta");
-      const queryButtons = document.querySelectorAll(".query-action");
-
-      const queryMap = {
-        health: {
-          title: "Estado de conexion",
-          endpoint: "/api/db/health",
-          sql: "-- Verifica conectividad del pool\nSELECT 1 AS ok;"
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
         },
-        cursos: {
-          title: "Resumen de cursos",
-          endpoint: "/api/db/cursos",
-          sql: "SELECT id_curso, titulo, nivel, precio, estado, instructor, categoria, total_matriculas, progreso_promedio, ingresos_aprobados\nFROM vw_resumen_cursos\nORDER BY id_curso;"
-        },
-        top: {
-          title: "Top estudiantes",
-          endpoint: "/api/db/estudiantes-top",
-          sql: "SELECT u.id_usuario, CONCAT(u.nombre, ' ', u.apellido) AS estudiante, c.titulo AS curso, m.progreso_porcentaje\nFROM matriculas m\nJOIN usuarios u ON u.id_usuario = m.id_usuario\nJOIN cursos c ON c.id_curso = m.id_curso\nWHERE u.id_rol = 3\nORDER BY m.progreso_porcentaje DESC;"
-        },
-        ingresos: {
-          title: "Ingresos aprobados",
-          endpoint: "/api/db/ingresos",
-          sql: "SELECT ROUND(COALESCE(SUM(monto), 0), 2) AS ingresos_aprobados, COUNT(*) AS total_pagos_aprobados\nFROM pagos\nWHERE estado = 'aprobado';"
-        }
-      };
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll(".reveal:not(.visible)").forEach((el) => observer.observe(el));
 
-      async function loadEndpoint(queryKey) {
-        const queryConfig = queryMap[queryKey];
-        if (!queryConfig) {
-          return;
-        }
+      // Interactive ER Schema
+      const schema = [
+        { name: "roles", icon: "bi-shield", related: ["usuarios"], cols: [["id_rol", "TINYINT UNSIGNED", "PK"], ["nombre", "VARCHAR(30)", "UQ"], ["creado_en", "TIMESTAMP", ""]] },
+        { name: "categorias", icon: "bi-tags", related: ["cursos"], cols: [["id_categoria", "INT UNSIGNED", "PK"], ["nombre", "VARCHAR(80)", "UQ"], ["activa", "TINYINT(1)", ""]] },
+        { name: "usuarios", icon: "bi-person", related: ["roles", "perfiles_usuario", "cursos", "matriculas"], cols: [["id_usuario", "BIGINT UNSIGNED", "PK"], ["id_rol", "TINYINT UNSIGNED", "FK → roles"], ["email", "VARCHAR(150)", "UQ"], ["estado", "ENUM", ""]] },
+        { name: "perfiles_usuario", icon: "bi-person-vcard", related: ["usuarios"], cols: [["id_usuario", "BIGINT UNSIGNED", "PK / FK → usuarios"], ["bio", "VARCHAR(500)", ""], ["github_url", "VARCHAR(255)", ""], ["linkedin_url", "VARCHAR(255)", ""]] },
+        { name: "cursos", icon: "bi-journal-code", related: ["categorias", "usuarios", "modulos", "matriculas"], cols: [["id_curso", "BIGINT UNSIGNED", "PK"], ["id_categoria", "INT UNSIGNED", "FK → categorias"], ["id_instructor", "BIGINT UNSIGNED", "FK → usuarios"], ["estado", "ENUM", ""]] },
+        { name: "modulos", icon: "bi-collection", related: ["cursos", "lecciones"], cols: [["id_modulo", "BIGINT UNSIGNED", "PK"], ["id_curso", "BIGINT UNSIGNED", "FK → cursos"], ["titulo", "VARCHAR(150)", ""], ["orden", "INT UNSIGNED", "UQ"]] },
+        { name: "lecciones", icon: "bi-play-btn", related: ["modulos", "progreso_lecciones"], cols: [["id_leccion", "BIGINT UNSIGNED", "PK"], ["id_modulo", "BIGINT UNSIGNED", "FK → modulos"], ["tipo", "ENUM", ""], ["duracion_minutos", "SMALLINT", ""]] },
+        { name: "matriculas", icon: "bi-card-checklist", related: ["usuarios", "cursos", "progreso_lecciones", "pagos"], cols: [["id_matricula", "BIGINT UNSIGNED", "PK"], ["id_usuario", "BIGINT UNSIGNED", "FK → usuarios"], ["id_curso", "BIGINT UNSIGNED", "FK → cursos"], ["progreso_porcentaje", "DECIMAL(5,2)", "CHECK"]] },
+        { name: "progreso_lecciones", icon: "bi-check2-square", related: ["matriculas", "lecciones"], cols: [["id_progreso", "BIGINT UNSIGNED", "PK"], ["id_matricula", "BIGINT UNSIGNED", "FK → matriculas"], ["id_leccion", "BIGINT UNSIGNED", "FK → lecciones"], ["completada", "TINYINT(1)", ""]] },
+        { name: "pagos", icon: "bi-credit-card", related: ["matriculas"], cols: [["id_pago", "BIGINT UNSIGNED", "PK"], ["id_matricula", "BIGINT UNSIGNED", "FK → matriculas"], ["referencia_externa", "VARCHAR(80)", "UQ"], ["monto", "DECIMAL(10,2)", "CHECK"], ["estado", "ENUM", ""]] }
+      ];
 
+      const erGrid = document.getElementById("er-grid");
+      const erTitle = document.getElementById("er-detail-title");
+      const erRel = document.getElementById("er-detail-rel");
+      const erTbody = document.querySelector("#er-detail-table tbody");
+
+      function selectTable(tableName) {
+        const t = schema.find((item) => item.name === tableName) || schema[4];
+        erGrid.querySelectorAll(".er-table").forEach((el) => {
+          const n = el.dataset.table;
+          el.classList.toggle("active", n === t.name);
+          el.classList.toggle("related", n !== t.name && t.related.includes(n));
+        });
+        erTitle.textContent = `Tabla: ${t.name}`;
+        erRel.textContent = `Relacionada con: ${t.related.join(", ")}`;
+        erTbody.innerHTML = t.cols
+          .map(([c, type, key]) => `<tr><td><code>${c}</code></td><td class="text-secondary small">${type}</td><td>${key ? `<span class="badge ${key.includes("PK") ? "text-bg-primary" : key.includes("FK") ? "text-bg-warning" : "text-bg-light border text-dark"}">${key}</span>` : ""}</td></tr>`)
+          .join("");
+      }
+
+      schema.forEach((t) => {
+        const card = document.createElement("div");
+        card.className = "er-table";
+        card.dataset.table = t.name;
+        card.innerHTML = `<div class="er-table-name"><i class="bi ${t.icon} me-1 text-success"></i>${t.name}</div><small class="text-secondary">${t.cols.length} cols · ${t.related.length} rel</small>`;
+        card.addEventListener("click", () => selectTable(t.name));
+        erGrid.appendChild(card);
+      });
+      selectTable("cursos");
+
+      // Count-up animation
+      function animateNumber(el, target, prefix = "", suffix = "") {
         const start = performance.now();
-        queryTitle.textContent = queryConfig.title;
-        querySql.textContent = queryConfig.sql;
-        queryStatus.textContent = "Ejecutando";
-        queryStatus.className = "badge text-bg-warning";
-        queryMeta.textContent = `Endpoint: ${queryConfig.endpoint}`;
-        output.textContent = "Consultando backend...";
+        const duration = 650;
+        function tick(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = target * eased;
+          el.textContent = `${prefix}${Number.isInteger(target) ? Math.round(val) : val.toFixed(2)}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
 
+      // Live DB State Loader
+      const dbDot = document.getElementById("db-dot");
+      const dbLabel = document.getElementById("db-status-label");
+      const pendingBanner = document.getElementById("db-pending-banner");
+      const pendingDetail = document.getElementById("db-pending-detail");
+
+      async function loadAllLive() {
         try {
-          const response = await fetch(queryConfig.endpoint);
-          const elapsedMs = Math.round(performance.now() - start);
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+          const healthRes = await fetch("/api/db/health");
+          const healthData = await healthRes.json();
+          if (!healthRes.ok) {
+            throw new Error(healthData.detail || healthData.message || "Sin conexión a BD");
           }
 
-          const data = await response.json();
-          output.textContent = JSON.stringify(data, null, 2);
-          queryStatus.textContent = "Completada";
-          queryStatus.className = "badge text-bg-success";
+          dbDot.className = "status-dot ok";
+          dbLabel.textContent = `Conectada: ${healthData.database || "plataforma_cursos"}`;
+          pendingBanner.classList.add("d-none");
 
-          const rows = Array.isArray(data) ? data.length : 1;
-          queryMeta.textContent = `${queryConfig.endpoint} | registros: ${rows} | ${elapsedMs} ms`;
+          const [resumenRes, catalogoRes] = await Promise.all([
+            fetch("/api/db/resumen"),
+            fetch("/api/db/catalogo")
+          ]);
+          const resumen = await resumenRes.json();
+          const catalogo = await catalogoRes.json();
 
-          Swal.fire({
-            icon: "success",
-            title: queryConfig.title,
-            text: `Consulta completada en ${queryConfig.endpoint}`,
-            confirmButtonText: "Perfecto"
-          });
-        } catch (error) {
-          output.textContent = `Error al consultar ${queryConfig.endpoint}: ${error.message}`;
-          queryStatus.textContent = "Error";
-          queryStatus.className = "badge text-bg-danger";
-          queryMeta.textContent = `${queryConfig.endpoint} | sin datos`;
+          animateNumber(document.getElementById("kpi-cursos"), resumen.total_cursos);
+          document.getElementById("kpi-cursos-sub").textContent = `${resumen.cursos_publicados} publicados`;
+          animateNumber(document.getElementById("kpi-estudiantes"), resumen.total_estudiantes);
+          animateNumber(document.getElementById("kpi-matriculas"), resumen.total_matriculas);
+          document.getElementById("kpi-progreso-sub").textContent = `${resumen.progreso_promedio}% promedio`;
+          animateNumber(document.getElementById("kpi-ingresos"), resumen.ingresos_aprobados, "$");
+          document.getElementById("kpi-pagos-sub").textContent = `${resumen.total_pagos_aprobados} pagos aprobados`;
 
-          Swal.fire({
-            icon: "error",
-            title: "Error de conexion",
-            text: `No se pudo consultar ${queryConfig.endpoint}: ${error.message}`
-          });
+          renderCatalogo(catalogo);
+        } catch (err) {
+          dbDot.className = "status-dot err";
+          dbLabel.textContent = "BD desconectada";
+          pendingBanner.classList.remove("d-none");
+          pendingDetail.textContent = ` (${err.message}). El explorador ER y los ejemplos SQL siguen disponibles.`;
         }
       }
 
-      queryButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          loadEndpoint(button.dataset.query);
+      function renderCatalogo(catalogo) {
+        const spUser = document.getElementById("sp-user");
+        const spCourse = document.getElementById("sp-course");
+        const courseButtons = document.getElementById("course-buttons");
+        const tbody = document.querySelector("#matriculas-table tbody");
+
+        spUser.innerHTML = catalogo.estudiantes
+          .map((u) => `<option value="${u.id_usuario}">${u.nombre_completo} (ID ${u.id_usuario})</option>`)
+          .join("");
+        spCourse.innerHTML = catalogo.cursos
+          .map((c) => `<option value="${c.id_curso}">${c.titulo} [${c.estado}]</option>`)
+          .join("");
+
+        courseButtons.innerHTML = catalogo.cursos
+          .map((c) => `<button class="btn btn-sm ${c.estado === "publicado" ? "btn-outline-primary" : "btn-outline-secondary"} course-pill" data-course-id="${c.id_curso}"><i class="bi bi-book me-1"></i>${c.titulo} <span class="badge text-bg-light text-dark ms-1">${c.estado}</span></button>`)
+          .join("");
+
+        courseButtons.querySelectorAll("[data-course-id]").forEach((btn) => {
+          btn.addEventListener("click", () => loadCourseDetail(btn.dataset.courseId));
+        });
+
+        tbody.innerHTML = catalogo.matriculas
+          .map((m) => `
+            <tr>
+              <td>${m.id_matricula}</td>
+              <td>${m.estudiante}</td>
+              <td>${m.curso}</td>
+              <td><span class="badge ${m.estado === "finalizada" ? "text-bg-success" : "text-bg-primary"}">${m.estado}</span></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <input type="range" class="form-range m-0 prog-slider" min="0" max="100" value="${Number(m.progreso_porcentaje)}" data-id="${m.id_matricula}" />
+                  <small class="fw-semibold prog-val">${Math.round(Number(m.progreso_porcentaje))}%</small>
+                </div>
+              </td>
+              <td>
+                ${m.id_matricula > 3 ? `<button class="btn btn-sm btn-outline-danger btn-del-mat" data-id="${m.id_matricula}" title="Eliminar demo"><i class="bi bi-trash3"></i></button>` : `<span class="badge text-bg-light border text-secondary">Seed</span>`}
+              </td>
+            </tr>
+          `)
+          .join("");
+
+        tbody.querySelectorAll(".prog-slider").forEach((slider) => {
+          const label = slider.parentElement.querySelector(".prog-val");
+          slider.addEventListener("input", () => (label.textContent = `${slider.value}%`));
+          slider.addEventListener("change", async () => {
+            await fetch("/api/db/progreso", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id_matricula: Number(slider.dataset.id), progreso_porcentaje: Number(slider.value) })
+            });
+            Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Progreso guardado", showConfirmButton: false, timer: 1600 });
+            loadAllLive();
+          });
+        });
+
+        tbody.querySelectorAll(".btn-del-mat").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const res = await fetch(`/api/db/matricula?id=${btn.dataset.id}`, { method: "DELETE" });
+            const data = await res.json();
+            Swal.fire({ toast: true, position: "top-end", icon: res.ok ? "success" : "error", title: data.message, showConfirmButton: false, timer: 2000 });
+            loadAllLive();
+          });
+        });
+      }
+
+      async function loadCourseDetail(id) {
+        const container = document.getElementById("drilldown-content");
+        container.innerHTML = "Consultando módulos y lecciones...";
+        try {
+          const res = await fetch(`/api/db/curso-detalle?id=${id}`);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message);
+          const { curso, modulos } = data;
+          const modsHtml = modulos.length
+            ? modulos.map((m) => `
+              <div class="border rounded-3 p-2 mb-2 bg-light">
+                <div class="fw-bold text-dark"><i class="bi bi-folder2-open text-primary me-1"></i>Módulo ${m.orden}: ${m.titulo}</div>
+                <ul class="mb-0 mt-1 small">
+                  ${m.lecciones.map((l) => `<li><strong>${l.titulo}</strong> <span class="badge text-bg-secondary">${l.tipo}</span> ${l.duracion_minutos} min ${l.es_gratis ? '<span class="badge text-bg-success">Gratis</span>' : ""}</li>`).join("") || '<li class="text-secondary">Sin lecciones</li>'}
+                </ul>
+              </div>`).join("")
+            : '<div class="alert alert-secondary mb-0">Este curso aún no tiene módulos cargados.</div>';
+
+          container.innerHTML = `
+            <div class="mb-2">
+              <h3 class="h6 fw-bold text-dark mb-1">${curso.titulo}</h3>
+              <p class="small mb-2">${curso.descripcion}</p>
+              <span class="badge text-bg-info me-1">${curso.categoria}</span>
+              <span class="badge text-bg-dark me-1">Instructor: ${curso.instructor}</span>
+              <span class="badge text-bg-success">$${curso.precio}</span>
+            </div>
+            ${modsHtml}
+          `;
+        } catch (err) {
+          container.innerHTML = `<div class="alert alert-danger mb-0">${err.message}</div>`;
+        }
+      }
+
+      // Stored Procedure Form
+      document.getElementById("sp-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id_usuario = Number(document.getElementById("sp-user").value);
+        const id_curso = Number(document.getElementById("sp-course").value);
+        const out = document.getElementById("sp-output");
+
+        const res = await fetch("/api/db/matricular", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id_usuario, id_curso })
+        });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+
+        Swal.fire({
+          icon: res.ok ? "success" : "warning",
+          title: res.ok ? "Matrícula creada" : "Regla SQL aplicada",
+          text: data.message
+        });
+        if (res.ok) loadAllLive();
+      });
+
+      // Query Console with Table / JSON toggle
+      const queryMap = {
+        health: { title: "Estado de conexión", endpoint: "/api/db/health", sql: "SELECT 1 AS ok;" },
+        cursos: { title: "Resumen de cursos (vw_resumen_cursos)", endpoint: "/api/db/cursos", sql: "SELECT * FROM vw_resumen_cursos ORDER BY id_curso;" },
+        top: { title: "Top estudiantes", endpoint: "/api/db/estudiantes-top", sql: "SELECT u.id_usuario, CONCAT(u.nombre,' ',u.apellido) AS estudiante, c.titulo AS curso, m.progreso_porcentaje FROM matriculas m JOIN usuarios u ON u.id_usuario=m.id_usuario JOIN cursos c ON c.id_curso=m.id_curso WHERE u.id_rol=3 ORDER BY m.progreso_porcentaje DESC;" },
+        ingresos: { title: "Ingresos aprobados", endpoint: "/api/db/ingresos", sql: "SELECT ROUND(COALESCE(SUM(monto),0),2) AS ingresos_aprobados, COUNT(*) AS total_pagos_aprobados FROM pagos WHERE estado='aprobado';" }
+      };
+
+      let lastData = null;
+      let viewMode = "table";
+      const output = document.getElementById("output");
+      const tableWrap = document.getElementById("result-table-wrap");
+      const querySql = document.getElementById("query-sql");
+      const queryTitle = document.getElementById("query-title");
+      const queryStatus = document.getElementById("query-status");
+      const queryMeta = document.getElementById("query-meta");
+
+      function renderResult() {
+        if (lastData === null) return;
+        output.textContent = JSON.stringify(lastData, null, 2);
+
+        const rows = Array.isArray(lastData) ? lastData : [lastData];
+        if (viewMode === "table" && rows.length && typeof rows[0] === "object") {
+          const cols = Object.keys(rows[0]);
+          tableWrap.innerHTML = `<table class="table table-sm table-striped mb-0"><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${cols.map((c) => `<td>${c.includes("progreso") ? `<div class="progress" style="height:14px;min-width:90px"><div class="progress-bar bg-success" style="width:${Number(r[c])}%">${r[c]}%</div></div>` : r[c] ?? ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+          tableWrap.classList.remove("d-none");
+          output.classList.add("d-none");
+        } else {
+          tableWrap.classList.add("d-none");
+          output.classList.remove("d-none");
+        }
+      }
+
+      document.getElementById("view-table").addEventListener("click", () => {
+        viewMode = "table";
+        document.getElementById("view-table").className = "btn btn-primary active";
+        document.getElementById("view-json").className = "btn btn-outline-primary";
+        renderResult();
+      });
+      document.getElementById("view-json").addEventListener("click", () => {
+        viewMode = "json";
+        document.getElementById("view-json").className = "btn btn-primary active";
+        document.getElementById("view-table").className = "btn btn-outline-primary";
+        renderResult();
+      });
+      document.getElementById("btn-copy-sql").addEventListener("click", () => {
+        navigator.clipboard?.writeText(querySql.textContent);
+        Swal.fire({ toast: true, position: "top-end", icon: "success", title: "SQL copiado", showConfirmButton: false, timer: 1600 });
+      });
+
+      document.querySelectorAll(".query-action").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const cfg = queryMap[btn.dataset.query];
+          const start = performance.now();
+          queryTitle.textContent = cfg.title;
+          querySql.textContent = cfg.sql;
+          queryStatus.textContent = "Ejecutando...";
+          queryStatus.className = "badge text-bg-warning";
+
+          try {
+            const res = await fetch(cfg.endpoint);
+            const data = await res.json();
+            const ms = Math.round(performance.now() - start);
+            lastData = data;
+            renderResult();
+            queryStatus.textContent = res.ok ? "Completada" : "Error";
+            queryStatus.className = `badge ${res.ok ? "text-bg-success" : "text-bg-danger"}`;
+            queryMeta.textContent = `${cfg.endpoint} · ${Array.isArray(data) ? data.length : 1} registro(s) · ${ms} ms`;
+          } catch (err) {
+            lastData = { error: err.message };
+            renderResult();
+            queryStatus.textContent = "Error";
+            queryStatus.className = "badge text-bg-danger";
+          }
         });
       });
+
+      document.getElementById("btn-refresh-all").addEventListener("click", loadAllLive);
+      loadAllLive();
     </script>
   </body>
 </html>
